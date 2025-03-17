@@ -88,7 +88,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-ACC|user-A
 
 
 //-------- Production ------//
-Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-PRO|user-PRO']], function () {
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-PRO|user-PRO|Staff-PRO']], function () {
     Route::get('/production', [ProductionController::class, 'Production'])->name('production');
     Route::get('/count-production', [ProductionController::class, 'FFBCountProduction'])->name('count-production');
     Route::get('/report-production', [ProductionController::class, 'reportPro'])->name('report-production');
