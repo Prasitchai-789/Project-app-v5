@@ -1,0 +1,115 @@
+<?php
+
+use App\Http\Controllers\QMR\DocumentActionRequestController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HRE\Employee;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\RPO\PalmPurchase;
+use App\Http\Controllers\CAR\CarController;
+use App\Http\Controllers\CAR\UseCarController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\MAR\SalesPlanController;
+use App\Http\Controllers\RPO\ReportRPOController;
+use App\Http\Controllers\PRO\ProductionController;
+use App\Http\Controllers\RPO\GraphPriceController;
+use App\Http\Controllers\Dashboard\GraphController;
+use App\Http\Controllers\MAR\SaleInvoiceController;
+use App\Http\Controllers\RPO\AveragePriceController;
+use App\Http\Controllers\RPO\SalesProductController;
+use App\Http\Controllers\ACC\PurchasePriceController;
+use App\Http\Controllers\Technician\WorkOrderController;
+use App\Http\Controllers\Dashboard\GraphTotalPalmController;
+use App\Http\Controllers\Dashboard\TableTotalPalmController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+])->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+});
+
+//-------- permissions ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin']], function () {
+    Route::resource('permissions', PermissionController::class);
+    Route::get('permissions/{permissionId}/delete', [App\Http\Controllers\PermissionController::class, 'destroy']);
+
+    Route::resource('roles', RoleController::class);
+    Route::get('roles/{roleId}/delete', [App\Http\Controllers\RoleController::class, 'destroy']);
+    Route::get('roles/{roleId}/give-permissions', [App\Http\Controllers\RoleController::class, 'addPermissionToRole']);
+    Route::put('roles/{roleId}/give-permissions', [App\Http\Controllers\RoleController::class, 'givePermissionToRole']);
+
+    Route::resource('users', UserController::class);
+    Route::get('users/{userId}/delete', [App\Http\Controllers\UserController::class, 'destroy']);
+});
+
+//-------- CAR ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user|staff']], function () {
+    Route::get('/car-request', [CarController::class, 'carRequest'])->name('car-request');
+    Route::get('/car-report', [CarController::class, 'carReport'])->name('car-report');
+    Route::get('/car-view/{carReportId}', [CarController::class, 'carView'])->name('car-view');
+    Route::get('/use-car', [UseCarController::class, 'useCar'])->name('use-car');
+});
+
+//-------- HRE ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM']], function () {
+    Route::get('/employee', [Employee::class, 'employee'])->name('employee');
+    Route::get('/time-log', [Employee::class, 'timeLog'])->name('time-log');
+});
+
+//-------- RPO ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-RPO']], function () {
+    Route::get('/palm-purchase', [PalmPurchase::class, 'palmPurchase'])->name('palm-purchase');
+    Route::get('/palm-plan', [PalmPurchase::class, 'palmPlan'])->name('palm-plan');
+    Route::get('/sales-product', [SalesProductController::class, 'salesProduct'])->name('sales-product');
+    Route::get('/report-palm-purchase', [PalmPurchase::class, 'reportPalmPurchase'])->name('report-palm-purchase');
+    Route::get('/average-price', [AveragePriceController::class, 'averagePrice'])->name('average-price');
+    Route::get('/graph-price', [GraphPriceController::class, 'graphPrice'])->name('graph-price');
+    Route::get('/report-purchase', [ReportRPOController::class, 'reportPOInv'])->name('report-purchase');
+});
+
+//-------- MAR ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user-RPO|user-MAR']], function () {
+    Route::get('/sales-plan', [SalesPlanController::class, 'salesPlan'])->name('sales-plan');
+    Route::get('/sales-invoice', [SaleInvoiceController::class, 'saleInvoice'])->name('sales-invoice');
+});
+
+//-------- ACC ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-ACC|user-ACC|admin-RPO']], function () {
+    Route::get('/purchase-price', [PurchasePriceController::class, 'purchasePrice'])->name('purchase-price');
+});
+
+
+//-------- Production ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-PRO|user-PRO']], function () {
+    Route::get('/production', [ProductionController::class, 'Production'])->name('production');
+    Route::get('/count-production', [ProductionController::class, 'FFBCountProduction'])->name('count-production');
+    Route::get('/report-production', [ProductionController::class, 'reportPro'])->name('report-production');
+    Route::get('/count-train', [ProductionController::class, 'countTrain'])->name('count-train');
+    Route::get('/set-shift', [ProductionController::class, 'setShift'])->name('set-shift');
+});
+
+//-------- Technician ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user']], function () {
+    Route::get('/work-order', [WorkOrderController::class, 'workOrder'])->name('work-order');
+});
+
+//-------- Dashboard ------//
+Route::group(['middleware' => ['auth', 'role:developer|GM']], function () {
+    Route::get('/graph-palm', [GraphController::class, 'graphPalmPuchase'])->name('graph-palm');
+    Route::get('/table-palm', [TableTotalPalmController::class, 'tableTotalPalm'])->name('table-palm');
+    Route::get('/graph-total-palm', [GraphTotalPalmController::class, 'graphTotalPalm'])->name('graph-total-palm');
+});
+
+//-------- QMR ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user']], function () {
+    Route::get('/document-action', [DocumentActionRequestController::class, 'documentAction'])->name('document-action');
+    Route::get('/master-list', [DocumentActionRequestController::class, 'masterList'])->name('master-list');
+});
