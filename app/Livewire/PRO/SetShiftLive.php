@@ -59,7 +59,6 @@ class SetShiftLive extends Component
     {
         $validatedData = $this->validate(
             [
-                'CTNo' => 'nullable',
                 'CTDateStart' => 'required',
                 'CTDateEnd' => 'required',
                 'CTTimeStart' => 'required',
@@ -70,8 +69,10 @@ class SetShiftLive extends Component
                 'CTRemarks' => 'nullable',
             ]
         );
-            CountTrainHD::create($validatedData);
-            
+        $latestCTID = CountTrainDT::max('CTID'); // ดึง CTID ที่มากที่สุด
+        $validatedData['CTID'] = $latestCTID ? $latestCTID + 1 : 1;
+        CountTrainHD::create($validatedData);
+
         $this->dispatch(
             'alert',
             position: "center",
@@ -151,7 +152,7 @@ class SetShiftLive extends Component
         if ($countTrainHD) {
             $this->dispatch(
                 'alertConfirmDelete',
-        [
+                [
                     'deleteId' => $this->deleteId,
                 ]
             );
