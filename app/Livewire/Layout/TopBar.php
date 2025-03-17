@@ -7,13 +7,13 @@ use Illuminate\Support\Facades\Auth;
 
 class TopBar extends Component
 {
-    public function logout()
+    public function logout() : void
     {
-        Auth::logout();
+        Auth::guard('web')->logout();
         session()->invalidate();
         session()->regenerateToken();
 
-        return redirect('/login');
+        $this->redirect('/');
     }
 
     public function render()

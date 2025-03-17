@@ -1,6 +1,6 @@
 <!-- Start Sidebar -->
 <aside id="logo-sidebar"
-    class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full pt-14 w-sidenav min-w-sidenav bg-skyline sm:translate-x-0 dark:bg-gray-800 dark:border-gray-700">
+    class="fixed top-0 left-0 z-40 w-64 h-full h-screen overflow-y-auto transition-transform -translate-x-full pt-14 w-sidenav min-w-sidenav bg-skyline sm:translate-x-0 dark:bg-gray-800 dark:border-gray-700">
     <div class="flex flex-col h-full">
         <div class="p-4 h-[calc(100%-theme('spacing.topbar'))] flex-grow">
             <!-- Menu -->
