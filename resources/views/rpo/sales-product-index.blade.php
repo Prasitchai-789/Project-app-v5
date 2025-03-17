@@ -1,7 +1,6 @@
 @extends('layouts.root')
 
 @section('css')
-@vite(['node_modules/jsvectormap/dist/css/jsvectormap.min.css'])
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 @endsection
 
@@ -13,24 +12,6 @@
 
 
 @section('script')
-{{-- <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const IBWeiInput = document.getElementById("IBWei");
-        const OBWeiInput = document.getElementById("OBWei");
-        const NetWeiInput = document.getElementById("NetWei");
-
-        function calculateNetWeight() {
-            let IBWei = parseFloat(IBWeiInput.value) || 0;
-            let OBWei = parseFloat(OBWeiInput.value) || 0;
-            let NetWei = OBWei - IBWei;
-
-            NetWeiInput.value = NetWei.toFixed(0); // แสดงผลลัพธ์เป็นทศนิยม 2 ตำแหน่ง
-        }
-
-        IBWeiInput.addEventListener("input", calculateNetWeight);
-        OBWeiInput.addEventListener("input", calculateNetWeight);
-    });
-</script> --}}
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
