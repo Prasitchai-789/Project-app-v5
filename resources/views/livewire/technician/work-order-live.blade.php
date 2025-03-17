@@ -536,28 +536,6 @@
         </div>
     </div>
     <!-- Loading Indicator -->
-    <div>
-        <input type="text" wire:model="message" placeholder="พิมพ์ข้อความ..." class="p-2 border">
-        <button wire:click="sendNotification" class="p-2 text-white bg-blue-500 rounded">
-            ส่งแจ้งเตือน
-        </button>
-
-        @if (session()->has('success'))
-        <p class="text-green-500">{{ session('success') }}</p>
-        @endif
-    </div>
-
-    @livewire('charts')
+   
 
 </div>
-
-<script>
-    const categories = @json($chartData['labels']);
-    const rawData = @json($chartData['data']);
-    const dataSeries = Array.isArray(rawData)
-        ? rawData.map(value => {
-            // ถ้าค่าที่ได้เป็น 0, null หรือ undefined จะเปลี่ยนเป็น null
-            return (value === null || value === undefined || value === 0) ? null : value;
-        })
-        : [];
-</script>
