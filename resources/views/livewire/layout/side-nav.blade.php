@@ -169,6 +169,7 @@
                                     <span class="menu-text">บันทึกการผลิต</span>
                                 </a>
                             </li>
+                            @can('delete PRO')
                             <li class="menu-item">
                                 <a href="{{ route('production') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
@@ -183,6 +184,7 @@
                                     <span class="menu-text">รายงานการผลิต</span>
                                 </a>
                             </li>
+                            @endcan
                             <li class="menu-item">
                                 <a href="{{ route('set-shift') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
