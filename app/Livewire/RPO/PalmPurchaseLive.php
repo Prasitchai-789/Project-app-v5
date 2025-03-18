@@ -61,6 +61,12 @@ class PalmPurchaseLive extends Component
     public $sumRamOfDate;
     public $sumAgrOfDate;
     public $countRamOfDate;
+    public $count10Wheels;
+    public $count6Wheels;
+    public $countPickup;
+    public $countEtcCars;
+    public $countSedan;
+    public $countTrailer;
     public $progressItem = 0;
     public $progressRam = 0;
     public $progressAgr = 0;
@@ -168,7 +174,7 @@ class PalmPurchaseLive extends Component
 
     public function getVendorCarName()
     {
-        $typeCarID = WebappPOInv::where('VendorCarID',$this->VendorCarID)->first();
+        $typeCarID = WebappPOInv::where('VendorCarID', $this->VendorCarID)->first();
         $this->TypeCarID = $typeCarID ? $typeCarID->TypeCarID : null;
     }
     public function setDate()
@@ -189,18 +195,31 @@ class PalmPurchaseLive extends Component
 
     public function render()
     {
-        // Carbon::setLocale('th');
         $latestDate = WebappPOInv::max('DocuDate'); // ค้นหาวันที่ล่าสุด
+
         // โหลดข้อมูลที่ใช้ซ้ำหลายครั้ง
-        $webappPOInvQuery = WebappPOInv::whereDate('DocuDate', $this->selectedDate);
+        $webappPOInvQuery = WebappPOInv::whereDate('DocuDate', $this->selectedDate)->get();
 
-        $this->ItemOfDate = (clone $webappPOInvQuery)->whereNull('Amnt2')->count();
+        // นับจำนวน Item ที่ไม่มีค่า Amnt2
+        $this->ItemOfDate = $webappPOInvQuery->whereNull('Amnt2')->count();
 
-        // คำนวณค่าต่าง ๆ และเก็บเป็น property เพื่อลดการประมวลผลซ้ำ
+        // คำนวณค่าต่าง ๆ จาก Collection ลดการ Query ซ้ำ
         $this->totalPalmOfDate = $webappPOInvQuery->sum('GoodNet');
         $this->totalItemOfDate = $webappPOInvQuery->count();
         $this->sumRamOfDate = $webappPOInvQuery->where('VendorCode', 'like', '97%')->sum('GoodNet');
-        $this->countRamOfDate = $webappPOInvQuery->whereIn('TypeCarID', ['10Wheels', '6Wheels', 'Trailer'])->count();
+
+        // นับจำนวนตามประเภทของรถ
+        $carCounts = $webappPOInvQuery->groupBy('TypeCarID')->map->count();
+
+        $this->countRamOfDate = ($carCounts['10Wheels'] ?? 0) + ($carCounts['6Wheels'] ?? 0) + ($carCounts['Trailer'] ?? 0);
+        $this->count10Wheels = $carCounts['10Wheels'] ?? 0;
+        $this->count6Wheels = $carCounts['6Wheels'] ?? 0;
+        $this->countTrailer = $carCounts['Trailer'] ?? 0;
+        $this->countSedan = $carCounts['Sedan'] ?? 0;
+        $this->countPickup = $carCounts['Pickup'] ?? 0;
+        $this->countEtcCars = $carCounts['EtcCars'] ?? 0;
+
+
         // โหลดค่าแผนการผลิต
         $palmPlanData = PalmPlan::whereDate('created_at', $this->selectedDate)->first();
         $palmPlan = (int) ($palmPlanData->palm_plan ?? 0);
