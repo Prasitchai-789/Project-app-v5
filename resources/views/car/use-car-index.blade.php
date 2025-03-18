@@ -5,7 +5,6 @@
     integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
 
-@vite(['node_modules/jsvectormap/dist/css/jsvectormap.min.css'])
 @endsection
 
 @section('content')
