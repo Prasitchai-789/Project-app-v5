@@ -146,33 +146,45 @@
                             type="date" id="selectedDate" wire:model="selectedDate" wire:change="setDate">
                     </div>
                     <div class="grid w-full grid-cols-2 gap-3 font-bold md:grid-cols-3 sm:flex sm:flex-wrap sm:justify-center font-anuphan">
-                        <button class="relative flex items-center justify-center w-full gap-1.5 px-4 py-2 text-sm text-white transition bg-orange-500 rounded-lg shadow-lg hover:bg-orange-400 sm:w-auto">
+                        <button class="relative flex items-center justify-center w-full gap-1.5 px-4 py-2 text-sm text-red-800 transition bg-red-100 rounded-lg shadow-lg hover:bg-orange-400 sm:w-auto">
+                            @if ($countTrailer > 0)
                             <span class="absolute flex items-center justify-center w-5 h-5 text-xs font-semibold text-white bg-red-500 rounded-full -top-2 -right-3 ">{{$countTrailer}}</span>
+                            @endif
                             <img src="{{ asset('images/truck.png') }}" alt="ISANPALM Logo" class="w-6 h-5 md:w-8 md:h-5">
                             รถพ่วง
                         </button>
-                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-white transition bg-green-500 rounded-lg shadow-lg hover:bg-green-400 sm:w-auto">
+                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-yellow-800 transition bg-yellow-100 rounded-lg shadow-lg hover:bg-green-400 sm:w-auto">
+                            @if ($count10Wheels > 0)
                             <span class="absolute flex items-center justify-center w-5 h-5 text-xs font-semibold text-white bg-red-500 rounded-full -top-2 -right-3 ">{{$count10Wheels}}</span>
+                            @endif
                             <i class="text-lg fa-solid fa-truck-moving"></i>
                             10 ล้อ
                         </button>
-                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-white transition bg-blue-500 rounded-lg shadow-lg hover:bg-blue-400 sm:w-auto">
+                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-green-800 transition bg-green-100 rounded-lg shadow-lg hover:bg-blue-400 sm:w-auto">
+                            @if ($count6Wheels > 0)
                             <span class="absolute flex items-center justify-center w-5 h-5 text-xs font-semibold text-white bg-red-500 rounded-full -top-2 -right-3 ">{{$count6Wheels}}</span>
+                            @endif
                             <i class="text-lg fa-solid fa-truck"></i>
                             6 ล้อ
                         </button>
-                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-white transition bg-blue-500 rounded-lg shadow-lg hover:bg-blue-400 sm:w-auto">
+                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-blue-800 transition rounded-lg shadow-lg bg-primary/25 hover:bg-blue-400 sm:w-auto">
+                            @if ($countPickup > 0)
                             <span class="absolute flex items-center justify-center w-5 h-5 text-xs font-semibold text-white bg-red-500 rounded-full -top-2 -right-3 ">{{$countPickup}}</span>
+                            @endif
                             <i class="text-lg fa-solid fa-truck-pickup"></i>
                             กระบะ
                         </button>
-                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-white transition bg-blue-500 rounded-lg shadow-lg hover:bg-blue-400 sm:w-auto">
+                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-indigo-800 transition bg-indigo-100 rounded-lg shadow-lg hover:bg-blue-400 sm:w-auto">
+                            @if ($countSedan > 0)
                             <span class="absolute flex items-center justify-center w-5 h-5 text-xs font-semibold text-white bg-red-500 rounded-full -top-2 -right-3 ">{{$countSedan}}</span>
+                            @endif
                             <i class="text-lg fa-solid fa-car-side"></i>
                             เก๋ง
                         </button>
-                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-white transition bg-gray-500 rounded-lg shadow-lg hover:bg-gray-400 sm:w-auto">
+                        <button class="relative flex items-center justify-center w-full gap-2 px-4 py-2 text-sm text-purple-800 transition bg-purple-100 rounded-lg shadow-lg hover:bg-gray-400 sm:w-auto">
+                            @if ($countEtcCars > 0)
                             <span class="absolute flex items-center justify-center w-5 h-5 text-xs font-semibold text-white bg-red-500 rounded-full -top-2 -right-3 ">{{$countEtcCars}}</span>
+                            @endif
                             <i class="text-lg fa-solid fa-cart-plus"></i>
                             อื่นๆ
                         </button>
@@ -184,15 +196,15 @@
                 <!-- ส่วนของปุ่มต่างๆ -->
                 <div class="flex flex-col items-center w-full space-y-2 font-bold sm:flex-row sm:w-auto sm:space-y-0 sm:space-x-2 font-anuphan">
                     <button type="button"
-                        class="w-full px-4 py-3 text-sm text-white transition bg-orange-500 rounded-lg hover:bg-orange-400 sm:w-auto" wire:click='openModalTableSet'>
+                        class="w-full px-4 py-3 text-sm text-white transition bg-orange-500 rounded-lg shadow-lg hover:bg-orange-400 sm:w-auto" wire:click='openModalTableSet'>
                         ตารางราคา
                     </button>
                     <button type="button"
-                        class="w-full px-4 py-3 text-sm text-white transition rounded-lg bg-success hover:bg-green-500 sm:w-auto" wire:click='openModalSet'>
+                        class="w-full px-4 py-3 text-sm text-white transition rounded-lg shadow-lg bg-success hover:bg-green-500 sm:w-auto" wire:click='openModalSet'>
                         กำหนดราคาและเครื่องชั่ง
                     </button>
                     <button type="button"
-                        class="w-full px-4 py-3 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500 sm:w-auto" wire:click='openModal'>
+                        class="w-full px-4 py-3 text-sm text-white transition rounded-lg shadow-lg bg-primary hover:bg-blue-500 sm:w-auto" wire:click='openModal'>
                         CREATE
                     </button>
                 </div>
