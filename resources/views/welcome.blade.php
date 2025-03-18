@@ -1214,8 +1214,8 @@
 
     <div class="space-y-6 text-center text-white">
         <!-- โลโก้ -->
-        <img src="{{ asset('images/apple-touch-icon.png') }}" alt="ISANPALM Logo"
-            class="w-32 mx-auto md:w-40 lg:w-48 drop-shadow-lg animate-fade-in">
+        <img src="{{ asset('images/isp-touch-icon.png') }}" alt="ISANPALM Logo"
+            class="w-32 mx-auto md:w-40 lg:w-48 animate-fade-in">
         <h1 class="text-4xl font-bold md:text-6xl animate-fade-in">Welcome to ISANPALM</h1>
         <p class="text-lg font-semibold md:text-xl opacity-80 animate-fade-in font-anuphan">ทำงานอย่างมีความสุข
             สนุกกับการทำงาน</p>
@@ -1224,18 +1224,18 @@
         <div class="flex justify-center space-x-4">
             @auth
             <a href="{{ url('/dashboard') }}"
-                class="px-6 py-3 text-lg font-semibold text-white transition bg-green-500 rounded-lg shadow-lg hover:bg-green-600">
+                class="px-6 py-3 text-lg font-semibold text-white transition bg-blue-500 rounded-lg shadow-lg hover:bg-blue-600">
                 Dashboard
             </a>
             @else
             <a href="{{ route('login') }}"
-                class="px-6 py-3 text-lg font-semibold text-white transition bg-blue-500 rounded-lg shadow-lg hover:bg-blue-600">
+                class="px-6 py-3 text-lg font-semibold text-white transition bg-green-500 rounded-lg shadow-lg hover:bg-green-600">
                 Log in
             </a>
 
             @if (Route::has('register'))
             <a href="{{ route('register') }}"
-                class="px-6 py-3 text-lg font-semibold text-white transition bg-purple-500 rounded-lg shadow-lg hover:bg-purple-600">
+                class="px-6 py-3 text-lg font-semibold text-white transition bg-pink-500 rounded-lg shadow-lg hover:bg-pink-600">
                 Register
             </a>
             @endif

@@ -35,7 +35,7 @@
 
                         <x-slot name="content">
                             <div class="px-4 py-3" role="none">
-                                    <div class="text-sm text-blue-900 dark:text-white" x-data="{{ json_encode(['name' => auth()->user()->name]) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
+                                    <div class="text-sm text-blue-900" x-data="{{ json_encode(['name' => auth()->user()->name]) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
 
                                     <div x-data="{{ json_encode(['name' => auth()->user()->email]) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
                            

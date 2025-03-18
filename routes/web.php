@@ -109,7 +109,7 @@ Route::group(['middleware' => ['auth', 'role:developer|GM']], function () {
 });
 
 //-------- QMR ------//
-Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user']], function () {
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user|admin-QMR|user-QMR']], function () {
     Route::get('/document-action', [DocumentActionRequestController::class, 'documentAction'])->name('document-action');
     Route::get('/master-list', [DocumentActionRequestController::class, 'masterList'])->name('master-list');
 });
