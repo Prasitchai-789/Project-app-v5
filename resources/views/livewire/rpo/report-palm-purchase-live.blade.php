@@ -1,5 +1,6 @@
 <div>
     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายจัดซื้อปาล์ม', 'title' => 'รายงานการรับซื้อผลปาล์ม'])
+    
     <div class="grid gap-5 mb-2 xl:grid-cols-4 md:grid-cols-2">
         <div class="card">
             <div class="card-body">
@@ -155,7 +156,7 @@
         </div>
         <div class="grid grid-cols-1 gap-5 mb-5 md:grid-cols-2 xl:grid-cols-3">
             <div class="mx-4 mt-6">
-                <div class="mb-4 card border-left-blue">
+                <div class="mb-4 shadow-md card border-left-blue">
                     <div class="card-body">
                         <div class="mb-4">
                             <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
@@ -169,7 +170,7 @@
                     </div>
                 </div>
 
-                <div class="mb-4 card border-left-green">
+                <div class="mb-4 shadow-md card border-left-green">
                     <div class="card-body">
                         <div class="mb-4">
                             <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
@@ -183,7 +184,7 @@
                     </div>
                 </div>
 
-                <div class="mb-4 card border-left-red">
+                <div class="mb-4 shadow-md card border-left-red">
                     <div class="card-body">
                         <div class="mb-4">
                             <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-success bg-success/20 float-end">Daily</span>

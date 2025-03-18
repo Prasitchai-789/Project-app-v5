@@ -160,7 +160,7 @@
                 <h1 class="text-xl font-bold text-center font-anuphan text-default-700">การรับซื้อผลปาล์มประจำเดือน <span class="text-blue-500">
                     {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('F Y') }}
                 </span></h1>
-                <div class="mt-4 mb-4 card border-left-blue">
+                <div class="mt-4 mb-4 shadow-md card border-left-blue">
                     <div class="card-body">
                         <div class="mb-4">
                             <span class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-blue-500 bg-primary/20 float-end">Wins Of Month</span>
@@ -174,7 +174,7 @@
                     </div>
                 </div>
 
-                <div class="mb-4 card border-left-green">
+                <div class="mb-4 shadow-md card border-left-green">
                     <div class="card-body">
                         <div class="mb-4">
                             <span class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-blue-500 bg-primary/20 float-end">Wins Of Month</span>
@@ -188,7 +188,7 @@
                     </div>
                 </div>
 
-                <div class="mb-4 card border-left-red">
+                <div class="mb-4 shadow-md card border-left-red">
                     <div class="card-body">
                         <div class="mb-4">
                             <span class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-blue-500 bg-primary/20 float-end">Wins Of Month</span>
