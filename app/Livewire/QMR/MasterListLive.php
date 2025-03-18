@@ -2,6 +2,7 @@
 
 namespace App\Livewire\QMR;
 
+use DateTime;
 use App\Models\QMR\DAR;
 use Livewire\Component;
 use App\Models\QMR\DocType;
@@ -11,6 +12,7 @@ use App\Models\WIN\WebappDept;
 use Illuminate\Support\Facades\Log;
 use Rap2hpoutre\FastExcel\FastExcel;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\Notify\Telegram;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class MasterListLive extends Component
@@ -197,7 +199,6 @@ class MasterListLive extends Component
                 throw new \Exception("ไม่พบข้อมูล DAR ที่ต้องการอัปเดต");
             }
 
-            // แจ้งเตือนสำเร็จ
             $this->dispatch(
                 'alert',
                 position: "center",
@@ -207,7 +208,41 @@ class MasterListLive extends Component
                 timer: 1500
             );
 
+            
+            if ($this->Status == 3) {
+                $header = "❌ แจ้งแก้ไข DAR ❌";
+            } else {
+                $header = "✅ แจ้งอนุมัติ DAR ✅";
+            }
+
+            $date = new DateTime($this->created_at);
+            $created_at = $date->format('d/m/Y');
+            $ISO = $this->ISO;
+            $DocType = $this->DocType;
+            $DocName = $this->DocName;
+            $DocCode = $this->DocCode;
+            $Copy = $this->Copy;
+            $Revise = $this->Revise;
+            $newDateOfEnactment = new DateTime($this->DateOfEnactment);
+            $DateOfEnactment = $newDateOfEnactment->format('d/m/Y');
+            $Department = $this->Department;
+
+            $message = $header .
+                "\n" . "📝 รหัสเอกสาร : "  . $DocCode .
+                "\n" . "📋 ชื่อเอกสาร : "  . $DocName .
+                "\n" . "🔵 ฝ่าย : "  . $Department .
+                "\n" . "⏰ วันที่แจ้ง : " . $created_at .
+                "\n" . "🗃️ มาตรฐาน : " . $ISO .
+                "\n" . "🗂️ ประเภทเอกสาร : "  . $DocType .
+                "\n" . "📑 แก้ไขครั้งที่ : " . $Revise .
+                "\n" . "⏰ วันที่บังคับใช้ : " . $DateOfEnactment;
+
+            $Telegram = new Telegram();
+            $Telegram->sendToTelegramDAR($message);
+            
+
             $this->closeModal();
+
         } catch (\Illuminate\Validation\ValidationException $e) {
             $this->dispatch(
                 'alert',
@@ -323,7 +358,5 @@ class MasterListLive extends Component
             });
             $this->isLoading = false;
         }, sprintf('dar-%s-%s.xlsx', date('Y-m-d'), uniqid()));
-
-
     }
 }

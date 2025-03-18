@@ -13,6 +13,7 @@ use Illuminate\Http\UploadedFile;
 use function Laravel\Prompts\error;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\Notify\Telegram;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class DocumentActionRequestLive extends Component
@@ -198,8 +199,7 @@ class DocumentActionRequestLive extends Component
             $validatedData['DARNumber'] = sprintf('%04d', $DARNumber);
             $validatedData['Status'] = 1;
             // บันทึกข้อมูล
-            // dd($validatedData);
-            DAR::create($validatedData);
+            // DAR::create($validatedData);
 
             // ดึงข้อมูล DAR และ DocType
             $DARs = DAR::orderBy('id', 'DESC')->get();
@@ -214,6 +214,35 @@ class DocumentActionRequestLive extends Component
             } else {
                 throw new \Exception("No DocTypes available.");
             }
+
+            $this->TypeNameTH = $DocType->TypeNameTH;
+            $header = "แจ้งขอขึ้นทะเบียนเอกสาร";
+            $date = new DateTime($this->created_at);
+            $created_at = $date->format('d/m/Y');
+            $ISO = $this->ISO;
+            $DocType = $this->TypeNameTH;
+            $DocName = $this->DocName;
+            $DocCode = $this->DocCode;
+            $Copy = $this->Copy;
+            $Revise = $this->Revise;
+            $newDateOfEnactment = new DateTime($this->DateOfEnactment);
+            $DateOfEnactment = $newDateOfEnactment->format('d/m/Y');
+            $Department = $this->Department;
+            $Path = (asset('storage/' . $filePath));
+
+            $message = $header .
+                "\n" . "⏰ วันที่แจ้ง : " . $created_at .
+                "\n" . "🗃️ มาตรฐาน : " . $ISO .
+                "\n" . "🗂️ ประเภทเอกสาร : "  . $DocType .
+                "\n" . "📝 รหัสเอกสาร : " . $DocCode .
+                "\n" . "📋 ชื่อเอกสาร : "  . $DocName .
+                "\n" . "📑 แก้ไขครั้งที่ : " . $Revise .
+                "\n" . "⏰ วันที่บังคับใช้ : " . $DateOfEnactment .
+                "\n" . "🔵 ฝ่าย : "  . $Department;
+                "\n" . "📂 เอกสาร : "  . $Path;
+
+            $Telegram = new Telegram();
+            $Telegram->sendToTelegramDARRequest($message);
 
             // แจ้งเตือนสำเร็จ
             $this->dispatch(
@@ -404,9 +433,9 @@ class DocumentActionRequestLive extends Component
         $DAR = DAR::find($this->deleteId);
         if ($DAR) {
             // ตรวจสอบและลบไฟล์เดิม ถ้ามีไฟล์อยู่จริง
-        if ($DAR->File && Storage::disk('public')->exists($DAR->File)) {
-            Storage::disk('public')->delete($DAR->File);
-        }
+            if ($DAR->File && Storage::disk('public')->exists($DAR->File)) {
+                Storage::disk('public')->delete($DAR->File);
+            }
             $DAR->delete();
             $this->dispatch(
                 'alert',

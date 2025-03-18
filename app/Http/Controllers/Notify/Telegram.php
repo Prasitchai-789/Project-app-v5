@@ -102,4 +102,26 @@ class Telegram extends Controller
             'text' => $message,
         ]);
     }
+
+    public function sendToTelegramDARRequest($message)
+    {
+        $telegram = new Api('7578266293:AAEliuzApJRAnGpdenTdfjNsVntftyLk1IU');
+        $chatId = -4669248453 ;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
+
+    public function sendToTelegramDAR($message)
+    {
+        $telegram = new Api('7839618642:AAEtzTdu1MeuYdAF9Rx1Mb84eZcouSIbNi4');
+        $chatId = -4695191448 ;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
 }
