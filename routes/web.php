@@ -21,6 +21,7 @@ use App\Http\Controllers\ACC\PurchasePriceController;
 use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
+use App\Http\Controllers\HRE\IdCardController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -62,6 +63,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user|staff']], f
 Route::group(['middleware' => ['auth', 'role:developer|admin|GM']], function () {
     Route::get('/employee', [Employee::class, 'employee'])->name('employee');
     Route::get('/time-log', [Employee::class, 'timeLog'])->name('time-log');
+    Route::get('/id-card', [IdCardController::class, 'idCard'])->name('id-card');
 });
 
 //-------- RPO ------//
