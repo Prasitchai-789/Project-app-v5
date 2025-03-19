@@ -9,7 +9,6 @@ class CountTrainHD extends Model
 {
     use HasFactory;
     protected $table = 'Webapp_CountTrainHD';
-    protected $primaryKey = 'CTID';
     protected $fillable = [
         'CTID',
         'CTNo',

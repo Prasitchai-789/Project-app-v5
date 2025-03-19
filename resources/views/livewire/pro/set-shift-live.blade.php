@@ -80,12 +80,12 @@
                                     <td class="p-2 font-semibold text-center text-blue-500 truncate border">{{
                                         $setShift->CTAmnt }} กะบะ</td>
                                     <td class="p-2 text-center truncate border">
-                                        <a href="javascript:void(0)" wire:click='confirmEdit({{ $setShift->CTID   }})'>
+                                        <a href="javascript:void(0)" wire:click='confirmEdit({{ $setShift->id   }})'>
                                             <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
                                                 style="font-size: 16px; vertical-align: middle;"></i>
                                         </a>
                                         @can('delete IT')
-                                        <a href="javascript:void(0)" wire:click='confirmDelete({{ $setShift->CTID  }})'>
+                                        <a href="javascript:void(0)" wire:click='confirmDelete({{ $setShift->id  }})'>
                                             <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
                                                 style="font-size: 16px; vertical-align: middle;"></i>
                                         </a>

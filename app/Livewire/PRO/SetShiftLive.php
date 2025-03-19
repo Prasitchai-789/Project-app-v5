@@ -46,11 +46,24 @@ class SetShiftLive extends Component
     public function closeModal()
     {
         $this->showModal = false;
+        $this->resetInputFields();
+    }
+
+    public function resetInputFields()
+    {
+        $this->CTDateStart = '';
+        $this->CTDateEnd = '';
+        $this->CTTimeStart = '';
+        $this->CTTimeEnd = '';
+        $this->CTAmnt = '';
+        $this->CTGroupWork = '';
+        $this->CTShift = '';
+        $this->CTRemarks = '';
     }
 
     public function render()
     {
-        $setShifts = CountTrainHD::orderBy('CTID', 'DESC')->paginate(10);
+        $setShifts = CountTrainHD::orderBy('id', 'DESC')->paginate(10);
         return view('livewire.pro.set-shift-live', [
             'setShifts' => $setShifts,
         ]);
@@ -69,7 +82,7 @@ class SetShiftLive extends Component
                 'CTRemarks' => 'nullable',
             ]
         );
-        $latestCTID = CountTrainDT::max('CTID'); // ดึง CTID ที่มากที่สุด
+        $latestCTID = CountTrainDT::latest('id')->value('CTID');
         $validatedData['CTID'] = $latestCTID ? $latestCTID + 1 : 1;
         CountTrainHD::create($validatedData);
 
@@ -119,7 +132,7 @@ class SetShiftLive extends Component
                     'CTRemarks' => 'nullable',
                 ]
             );
-            $validatedData['CTAmnt'] = CountTrainDT::where('CTID', $this->updateId)->count();
+            $validatedData['CTAmnt'] = CountTrainDT::where('id', $this->updateId)->count();
             $countTrainHD = CountTrainHD::where('CTID', $this->updateId)->first();
             $countTrainHD->update($validatedData);
             $this->dispatch(
