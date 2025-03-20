@@ -206,7 +206,10 @@ class PalmPurchaseLive extends Component
         // คำนวณค่าต่าง ๆ จาก Collection ลดการ Query ซ้ำ
         $this->totalPalmOfDate = $webappPOInvQuery->sum('GoodNet');
         $this->totalItemOfDate = $webappPOInvQuery->count();
-        $this->sumRamOfDate = $webappPOInvQuery->where('VendorCode', 'like', '97%')->sum('GoodNet');
+        // $this->sumRamOfDate = $webappPOInvQuery->where('VendorCode', 'like', '97%')->sum('GoodNet');
+        $this->sumRamOfDate = WebappPOInv::whereDate('DocuDate', $this->selectedDate)
+        ->where('VendorCode', 'like', '97%')
+        ->sum('GoodNet');
 
         // นับจำนวนตามประเภทของรถ
         $carCounts = $webappPOInvQuery->groupBy('TypeCarID')->map->count();
