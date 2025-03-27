@@ -19,10 +19,12 @@
     },
     "dependencies": {
         "@floating-ui/dom": "^1.6.13",
+        "@zxing/library": "^0.21.3",
         "apexcharts": "^4.5.0",
         "chart.js": "^4.4.8",
         "datatables.net-dt": "^2.2.2",
         "datatables.net-responsive": "^3.0.4",
+        "html5-qrcode": "^2.2.7",
         "jquery": "^3.7.1",
         "node-waves": "^0.7.6",
         "preline": "^3.0.0",

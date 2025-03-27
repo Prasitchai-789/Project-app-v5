@@ -7,6 +7,9 @@ import Swal from "sweetalert2";
 import Pusher from 'pusher-js';
 import 'flowbite';
 import Chart from 'chart.js/auto';
+import { Html5Qrcode } from "html5-qrcode";
+
+
 window.Chart = Chart;
 
 
@@ -17,6 +20,9 @@ Waves.init();
 Waves.attach(".waves-button", ["waves-effect", "waves-light"]); // ใช้กับปุ่มที่ต้องการ
 
 import SimpleBar from "simplebar";
+
+   
+
 
 class App {
     constructor() {

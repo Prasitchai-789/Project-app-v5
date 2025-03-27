@@ -1223,9 +1223,9 @@
         @if (Route::has('login'))
         <div class="flex justify-center space-x-4">
             @auth
-            <a href="{{ url('/dashboard') }}"
+            <a href="{{ url('/home') }}"
                 class="px-6 py-3 text-lg font-semibold text-white transition bg-blue-500 rounded-lg shadow-lg hover:bg-blue-600">
-                Dashboard
+                Home
             </a>
             @else
             <a href="{{ route('login') }}"

@@ -1,6 +1,7 @@
 @extends('layouts.root')
 
 @section('css')
+
 @endsection
 
 @section('content')
@@ -12,5 +13,7 @@
 
 
 @section('script')
+
+
 
 @endsection

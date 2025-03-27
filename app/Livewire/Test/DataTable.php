@@ -52,4 +52,6 @@ class DataTable extends Component
             $this->sortDirection = 'asc';
         }
     }
+
+
 }
