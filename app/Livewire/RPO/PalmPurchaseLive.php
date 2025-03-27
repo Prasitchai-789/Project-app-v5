@@ -5,6 +5,7 @@ namespace App\Livewire\RPO;
 use DateTime;
 use Carbon\Carbon;
 use Livewire\Component;
+use App\Events\PusherPickup;
 use App\Models\RPO\PalmPlan;
 use App\Models\WIN\EMVendor;
 use Livewire\WithPagination;
@@ -334,6 +335,16 @@ class PalmPurchaseLive extends Component
 
             $Telegram = new Telegram();
             $Telegram->sendToTelegramFFB($message);
+
+            event(new PusherPickup([
+                'position' => "center",
+                 'icon' => "error",
+                 // 'title' => "พบรายการขอนุญาตใช้รถ",
+                //  'text' => "พบรายการขอนุญาตใช้รถ",
+                 'showConfirmButton' => false,
+                 'timer' => 2500
+             ]));
+             
             $this->closeModal();
         } catch (\Illuminate\Validation\ValidationException $e) {
             $this->dispatch(
