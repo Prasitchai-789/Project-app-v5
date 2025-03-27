@@ -24,12 +24,11 @@ class PusherBroadcast implements ShouldBroadcastNow
 
     public function broadcastOn()
     {
-
         return new Channel('notification');
     }
     public function broadcastAs()
     {
-        return 'test.notification';
+        return 'form-submit';
     }
 
     public function broadcastWith(): array

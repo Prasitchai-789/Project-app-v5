@@ -141,10 +141,10 @@ class CarRequestLive extends Component
                 "\n" . "🚘 : " . "http://isanpalm.dyndns.info:8000/car-request";
 
             event(new PusherBroadcast([
-                'position' => "center",
+               'position' => "center",
                 'icon' => "error",
-                'title' => "ไม่พบข้อมูล",
-                'text' => "ไม่สามารถเลือกวันที่มากกว่าวันปัจจุบันได้ !",
+                // 'title' => "พบรายการขอนุญาตใช้รถ",
+                'text' => "พบรายการขอนุญาตใช้รถ",
                 'showConfirmButton' => false,
                 'timer' => 2500
             ]));
@@ -217,8 +217,8 @@ class CarRequestLive extends Component
             event(new PusherBroadcast([
                 'position' => "center",
                 'icon' => "error",
-                'title' => "ไม่พบข้อมูล",
-                'text' => "ไม่สามารถเลือกวันที่มากกว่าวันปัจจุบันได้ !",
+                // 'title' => "พบรายการขอนุญาตใช้รถ",
+                'text' => "อนุญาตใช้รถ",
                 'showConfirmButton' => false,
                 'timer' => 2500
             ]));
