@@ -326,7 +326,7 @@ class SalesProductLive extends Component
 
 
             $Telegram = new Telegram();
-            $Telegram->sendToTelegramTest($message);
+            $Telegram->sendToTelegramSales($message);
         } catch (\Illuminate\Validation\ValidationException $e) {
             $this->dispatch(
                 'alert',
