@@ -9,7 +9,7 @@ use Livewire\WithPagination;
 use App\Models\CAR\CarReport;
 use App\Models\CAR\CarRequest;
 use App\Models\WIN\WebappDept;
-use App\Events\NotifyProcessed;
+use App\Events\PusherBroadcast;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Notify\Discord;
 use App\Http\Controllers\Notify\Telegram;
@@ -140,7 +140,7 @@ class CarRequestLive extends Component
                 "\n" . "🚘 : " . $carReports[0]->car_number . " " . $carReports[0]->province->ProvinceName .
                 "\n" . "🚘 : " . "http://isanpalm.dyndns.info:8000/car-request";
 
-            event(new NotifyProcessed([
+            event(new PusherBroadcast([
                 'position' => "center",
                 'icon' => "error",
                 'title' => "ไม่พบข้อมูล",
@@ -214,7 +214,7 @@ class CarRequestLive extends Component
                 'status_request' => 1,
                 'approver_request' => Auth::user()->name,
             ]);
-            event(new NotifyProcessed([
+            event(new PusherBroadcast([
                 'position' => "center",
                 'icon' => "error",
                 'title' => "ไม่พบข้อมูล",
