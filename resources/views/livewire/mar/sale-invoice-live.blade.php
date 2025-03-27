@@ -53,29 +53,45 @@
                         <th scope="col" class="px-4 py-2 sm:px-6 sm:py-3">น้ำหนักตาชั่ง</th>
                         <th scope="col" class="px-4 py-2 sm:px-6 sm:py-3">น้ำหนักปลายทาง</th>
                         <th scope="col" class="px-4 py-2 sm:px-6 sm:py-3">ยอดรวม</th>
+                        <th scope="col" class="px-4 py-2 sm:px-6 sm:py-3">ตัดน้ำหนัก</th>
+                        <th scope="col" class="px-4 py-2 sm:px-6 sm:py-3">ลดหนี้</th>
                         <th scope="col" class="px-4 py-2 text-center sm:px-6 sm:py-3">ราคาเฉลี่ย</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-default-200">
                     @foreach ($monthlySummary as $data)
-                    <tr>
-                        <td class="px-4 py-2 text-sm whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
-                            {{ Carbon\Carbon::parse($data['month'])->translatedFormat('F Y') }}
-                        </td>
-                        <td class="px-4 py-2 text-sm whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
-                            {{ number_format($data['total_weight'], 2) }}
-                        </td>
-                        <td class="px-4 py-2 text-sm whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
-                            {{ number_format($data['quantity'], 2) }}
-                        </td>
-                        <td class="px-4 py-2 text-sm whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
-                            {{ number_format($data['total_amount'], 2) }}
-                        </td>
-                        <td class="px-4 py-2 text-sm text-center whitespace-nowrap text-default-800 sm:px-6 sm:py-2.5">
-                            {{ number_format($data['avg_price'], 2) }}
-                        </td>
-                    </tr>
+                        @php
+                            // ค้นหาข้อมูล reducedSummary ที่ตรงกับเดือนปัจจุบัน
+                            $reducedData = collect($reducedSummary)->firstWhere('month', $data['month']);
+                        @endphp
+                        <tr>
+                            <td class="px-4 py-2 text-sm whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
+                                {{ Carbon\Carbon::parse($data['month'])->translatedFormat('F Y') }}
+                            </td>
+                            <td class="px-4 py-2 text-sm whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
+                                {{ number_format($data['total_weight'], 2) }}
+                            </td>
+                            <td class="px-4 py-2 text-sm whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
+                                {{ number_format($data['quantity'], 2) }}
+                            </td>
+                            <td class="px-4 py-2 text-sm whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
+                                {{ number_format($data['total_amount'], 2) }}
+                            </td>
+                            
+                            {{-- เพิ่มข้อมูลของ reducedSummary --}}
+                            <td class="px-4 py-2 text-sm text-center whitespace-nowrap text-red-600 sm:px-6 sm:py-2.5 text-end">
+                                {{ $reducedData ? number_format($reducedData['quantity'], 2) : '-' }}
+                            </td>
+                            <td class="px-4 py-2 text-sm text-center whitespace-nowrap text-red-600 sm:px-6 sm:py-2.5 text-end">
+                                {{ $reducedData ? number_format($reducedData['total_amount'], 2) : '-' }}
+                            </td>
+
+                            <td class="px-4 py-2 text-sm text-center whitespace-nowrap text-default-800 sm:px-6 sm:py-2.5">
+                                {{ number_format($data['avg_price'] ?? 0, 2) }}
+                            </td>
+                        </tr>
                     @endforeach
+                
                     <tr class="text-base font-bold text-end">
                         <td class="px-4 py-2 whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5 font-anuphan">
                             ยอดรวม
@@ -89,11 +105,19 @@
                         <td class="px-4 py-2 whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
                             {{ number_format($yearlySummary['total_amount'], 2) }}
                         </td>
+                        <td class="px-4 py-2 whitespace-nowrap  text-end sm:px-6 sm:py-2.5 text-red-600">
+                            {{ number_format($yearlyReducedSummary['quantity'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 whitespace-nowrap  text-end sm:px-6 sm:py-2.5 text-red-600">
+                            {{ number_format($yearlyReducedSummary['total_amount'], 2) }}
+                        </td>
                         <td class="px-4 py-2 text-center whitespace-nowrap text-default-800 sm:px-6 sm:py-2.5">
                             {{ number_format($yearlySummary['avg_price'], 2) }}
                         </td>
                     </tr>
                 </tbody>
+                
+                
             </table>
         </div>
     </div>

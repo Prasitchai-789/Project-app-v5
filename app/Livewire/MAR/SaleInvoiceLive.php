@@ -25,7 +25,9 @@ class SaleInvoiceLive extends Component
     public $startDate;
     public $endDate;
     public $monthlySummary;
+    public $reducedSummary;
     public $yearlySummary;
+    public $yearlyReducedSummary;
     public $productName;
     public bool $isLoading = false;
 
@@ -176,22 +178,48 @@ class SaleInvoiceLive extends Component
     })->first();
     return $product ? $product->GoodName : 'ไม่พบชื่อสินค้า';
 }
+
     public function loadData()
-    {
-        $this->isLoading = true;
-        $this->productName = $this->getProductNameByCode($this->goodCode);
-        $this->monthlySummary = $this->getMonthlySummaryWithInvoices($this->goodCode, $this->startDate, $this->endDate,[107, 108]);
-        $this->yearlySummary = $this->getYearlySummaryWithInvoices($this->goodCode, $this->startDate, $this->endDate,[107, 108]);
-        // sleep(1);
-        $this->isLoading = false;
+{
+    $this->isLoading = true;
+    $this->productName = $this->getProductNameByCode($this->goodCode);
+    $this->monthlySummary = $this->getMonthlySummaryWithInvoices($this->goodCode, $this->startDate, $this->endDate,[107, 108]);
+    $this->reducedSummary = $this->getMonthlySummaryWithInvoices($this->goodCode, $this->startDate, $this->endDate,[109]);
+    $this->yearlySummary = $this->getYearlySummaryWithInvoices($this->goodCode, $this->startDate, $this->endDate,[107, 108]);
+    $this->yearlyReducedSummary = $this->getYearlySummaryWithInvoices($this->goodCode, $this->startDate, $this->endDate,[109]);
+
+    // 🟢 ใช้ keyBy เพื่อจับคู่ข้อมูล reducedSummary ตามเดือน
+    $indexedReduced = collect($this->reducedSummary)->keyBy('month');
+
+    // 🟢 รวมข้อมูลของ reducedSummary เข้าไปใน monthlySummary
+    foreach ($this->monthlySummary as &$data) {
+        $month = $data['month'];
+    
+        // ค่าที่ต้องการนำมาหักลบ
+        $reducedWeight = $indexedReduced[$month]['total_weight'] ?? 0;
+        $reducedQuantity = $indexedReduced[$month]['quantity'] ?? 0;
+        $reducedAmount = $indexedReduced[$month]['total_amount'] ?? 0;
+    
+        // คำนวณค่าหลังหักลบ
+        $data['reduced_weight'] = $reducedWeight;
+        $data['reduced_quantity'] = $reducedQuantity;
+        $data['reduced_amount'] = $reducedAmount;
+        
+        // คำนวณ avg_price ใหม่ โดยใช้ total_amount - reduced_amount และ total_weight - reduced_weight
+        $adjustedWeight = $data['total_weight'];
+        $data['adjusted_avg_price'] = ($data['total_amount'] - $reducedAmount) / $adjustedWeight;
     }
+
+    $this->isLoading = false;
+}
 
     public function render()
     {
-
         return view('livewire.mar.sale-invoice-live', [
             'monthlySummary' => $this->monthlySummary,
             'yearlySummary' => $this->yearlySummary,
+            'reducedSummary' => $this->reducedSummary,
+            'yearlyReducedSummary' => $this->yearlyReducedSummary,
         ]);
     }
 }

@@ -199,7 +199,7 @@ class DocumentActionRequestLive extends Component
             $validatedData['DARNumber'] = sprintf('%04d', $DARNumber);
             $validatedData['Status'] = 1;
             // บันทึกข้อมูล
-            // DAR::create($validatedData);
+            DAR::create($validatedData);
 
             // ดึงข้อมูล DAR และ DocType
             $DARs = DAR::orderBy('id', 'DESC')->get();

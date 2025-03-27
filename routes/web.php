@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\QMR\DocumentActionRequestController;
+use App\Livewire\Test\DataTable;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HRE\Employee;
 use App\Http\Controllers\RoleController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
 use App\Http\Controllers\HRE\IdCardController;
+use App\Http\Controllers\test\DataTableController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -115,3 +117,5 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user|admin-QMR|u
     Route::get('/document-action', [DocumentActionRequestController::class, 'documentAction'])->name('document-action');
     Route::get('/master-list', [DocumentActionRequestController::class, 'masterList'])->name('master-list');
 });
+
+Route::get('/table-user', [DataTableController::class, 'dataTable'])->name('table-user');

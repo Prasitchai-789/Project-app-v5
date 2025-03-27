@@ -138,7 +138,7 @@ class CarRequestLive extends Component
                 "\n" . "🙎‍♂️ :"  . $empName[0]->EmpName .
                 "\n" . "💼 : "  . $this->job_request .
                 "\n" . "🚘 : " . $carReports[0]->car_number . " " . $carReports[0]->province->ProvinceName .
-                "\n" . "🚘 : " . "http://isanpalm.dyndns.info:8002/car-request";
+                "\n" . "🚘 : " . "http://isanpalm.dyndns.info:8000/car-request";
 
             event(new NotifyProcessed([
                 'position' => "center",

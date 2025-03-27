@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Http\Controllers\test;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class DataTableController extends Controller
+{
+    public function dataTable()
+    {
+        return view('test.data-table-index');
+    }
+}

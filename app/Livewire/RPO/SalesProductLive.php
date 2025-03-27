@@ -281,6 +281,8 @@ class SalesProductLive extends Component
         $this->NetWei = number_format($this->salesPlan->NetWei, 0, '.', ',');
         $this->Remarks = $this->salesPlan->Remarks;
     }
+
+   
     public function saveWeight()
     {
 
@@ -299,6 +301,9 @@ class SalesProductLive extends Component
             $salesPlan = SalesPlan::find($this->updateId);
 
             $salesPlan->update($validatedData);
+            $totalNetWei = SalesPlan::where('GoodName', $salesPlan->GoodName)
+                ->whereDate('SOPDate', $salesPlan->SOPDate)
+                ->sum('NetWei') ;
 
             $this->dispatch(
                 'alert',
@@ -315,12 +320,13 @@ class SalesProductLive extends Component
             $message = "โหลดสินค้า: " . $salesPlan->GoodName .
                 "\n" . "📆 วันที่: "  . \Carbon\Carbon::parse($salesPlan->SOPDate)->locale('th')->translatedFormat('d F Y') .
                 "\n" . "🚘 ทะเบียน: "  . $salesPlan->NumberCar .
-                "\n" . "🛢️ น้ำหนักสุทธิ: "  .  number_format($validatedData['NetWei'], 0, '.', ',') . " กิโลกรัม";
+                "\n" . "🛢️ น้ำหนักสุทธิ: "  .  number_format($validatedData['NetWei'], 0, '.', ',') . " กิโลกรัม".
+                "\n" . "📊 น้ำหนักรวม: " . number_format($totalNetWei, 0, '.', ',') . " กิโลกรัม";
 
 
 
             $Telegram = new Telegram();
-            $Telegram->sendToTelegramSales($message);
+            $Telegram->sendToTelegramTest($message);
         } catch (\Illuminate\Validation\ValidationException $e) {
             $this->dispatch(
                 'alert',
