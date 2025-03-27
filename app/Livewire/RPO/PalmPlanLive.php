@@ -51,14 +51,14 @@ class PalmPlanLive extends Component
     }
     public function notify()
     {
-        event(new NotifyProcessed([
-                'position' => "center",
-                'icon' => "error",
-                'title' => "ไม่พบข้อมูล",
-                'text' => "ไม่สามารถเลือกวันที่มากกว่าวันปัจจุบันได้ !",
-                'showConfirmButton' => false,
-                'timer' => 2500
-        ]));
+        // event(new NotifyProcessed([
+        //         'position' => "center",
+        //         'icon' => "error",
+        //         'title' => "ไม่พบข้อมูล",
+        //         'text' => "ไม่สามารถเลือกวันที่มากกว่าวันปัจจุบันได้ !",
+        //         'showConfirmButton' => false,
+        //         'timer' => 2500
+        // ]));
     }
 
     public function render()

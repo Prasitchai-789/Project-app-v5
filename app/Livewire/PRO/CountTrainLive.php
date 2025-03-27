@@ -3,6 +3,7 @@
 namespace App\Livewire\PRO;
 
 use Livewire\Component;
+use App\Events\PusherPickup;
 use Livewire\WithPagination;
 use App\Models\PRO\CountTrainDT;
 use App\Models\PRO\CountTrainHD;
@@ -112,6 +113,15 @@ class CountTrainLive extends Component
             $validatedAmnt['CTAmnt'] = $this->count;
             $Amnt = CountTrainHD::where('CTID', $this->CTID)->first();
             $Amnt->update($validatedAmnt);
+
+            event(new PusherPickup([
+                'position' => "center",
+                 'icon' => "error",
+                 // 'title' => "พบรายการขอนุญาตใช้รถ",
+                //  'text' => "พบรายการขอนุญาตใช้รถ",
+                 'showConfirmButton' => false,
+                 'timer' => 2500
+             ]));
         } else {
             // ถ้า CTID ว่าง ให้แสดงโมดัลเพื่อแจ้งเตือนให้เลือกกะทำงาน
             $this->showModal = true;
