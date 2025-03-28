@@ -3,23 +3,37 @@
         <div class="card">
             <div class="card-body">
                 <div class="mb-4">
-                    <span
-                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
-                    <h5 class="truncate card-title font-prompt">ยอดรวมปริมาณผลปาล์ม</h5>
-                </div>
-
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-3xl font-medium text-default-800">{{ number_format($totalPalmOfDate, 0, '.', ',') }}
-                        <span class="text-sm"> kg.</span>
-                    </h2>
-                    <span class="flex items-center">
-                        <span class="text-sm text-default-400">{{ number_format($progressGoodNet, 0, '.', ',') }} %</span>
+                    <span class="flex items-center float-end">
+                        <span class="text-sm text-default-400">{{ number_format($progressGoodNet, 0, '.', ',') }}
+                            %</span>
                         @if ($progressGoodNet > 70)
                         <i class="fa-solid fa-arrow-up text-success ms-2"></i>
                         @else
                         <i class="fa-solid fa-arrow-down text-danger ms-2"></i>
                         @endif
                     </span>
+                    <h5 class="truncate card-title font-prompt">ปริมาณผลปาล์ม</h5>
+                </div>
+
+                <div class="mb-2">
+                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($totalPalmOfDate, 0,
+                        '.', ',') }}
+                        <span class="text-sm"> kg.</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan">{{ number_format($FFBRemain, 0,
+                        '.', ',') }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">ยอดยกมา</p>
+                    </div>
+                    <div class="w-[1px] h-8 bg-default-400"></div>
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan"> {{ number_format($sumPalms, 0,
+                        '.', ',') }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">ผลปาล์มรับเข้า</p>
+                    </div>
                 </div>
 
                 <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
@@ -34,15 +48,15 @@
 
         <div class="card">
             <div class="card-body">
-                <div class="mb-4">
+                <div class="mb-10">
                     <span
                         class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
                     <h5 class="truncate card-title font-prompt">ปริมาณผลปาล์มคงเหลือ</h5>
                 </div>
 
-                <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center justify-between mb-11">
                     <h2 class="text-3xl font-medium text-default-800">{{ number_format($ramFFB, 0, '.', ',') }}
-                        <span class="text-sm"> กะบะ</span>
+                        <span class="text-sm"> kg.</span>
                     </h2>
                     {{-- <span class="flex items-center">
                         <span class="text-sm text-default-400">{{ number_format($progressAgr, 0) }}%</span>
@@ -56,8 +70,7 @@
 
                 <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
                     <div class="flex flex-col justify-center overflow-hidden rounded-full bg-danger" role="progressbar"
-                        aria-valuenow="" aria-valuemin="0" aria-valuemax="100"
-                        style="width: %;">
+                        aria-valuenow="" aria-valuemin="0" aria-valuemax="100" style="width: %;">
                     </div>
                 </div>
             </div>
@@ -66,13 +79,13 @@
 
         <div class="card">
             <div class="card-body">
-                <div class="mb-4">
+                <div class="mb-10">
                     <span
                         class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
                     <h5 class="truncate card-title font-prompt">จำนวนกะบะ</h5>
                 </div>
 
-                <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center justify-between mb-11">
                     <h2 class="text-3xl font-medium text-default-800">{{ number_format($sumPickup, 0, '.', ',') }}
                         <span class="text-sm"> กะบะ</span>
                     </h2>
@@ -98,18 +111,19 @@
 
         <div class="card">
             <div class="card-body">
-                <div class="mb-4">
+                <div class="mb-10">
                     <span
                         class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
                     <h5 class="truncate card-title font-prompt">ปริมาณการผลิต</h5>
                 </div>
 
-                <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center justify-between mb-11">
                     <h2 class="text-3xl font-medium text-default-800">{{ number_format($sumFFBProcess, 0, '.', ',') }}
                         <span class="text-sm">kg.</span>
                     </h2>
                     <span class="flex items-center">
-                        <span class="text-sm text-default-400">{{ number_format($progressFFBProcess, 0, '.', ',') }}%</span>
+                        <span class="text-sm text-default-400">{{ number_format($progressFFBProcess, 0, '.', ',')
+                            }}%</span>
                         @if (0 > 0)
                         <i class="fa-solid fa-arrow-up text-success ms-2"></i>
                         @else
@@ -128,4 +142,17 @@
             <!--end card body-->
         </div>
     </div>
+    <div class="grid gap-5 mb-2 xl:grid-cols-2 md:grid-cols-2">
+        <div class="p-6 card">
+            <h4 class="card-title">Bar Chart</h4>
+
+            <div id="bar_chart" class="apex-charts" dir="ltr"></div>
+        </div>
+        <div class="p-6 card">
+            <h4 class="card-title">Bar Chart</h4>
+
+            <div id="bar_chart" class="apex-charts" dir="ltr"></div>
+        </div>
+    </div><!--end card-->
+    
 </div>

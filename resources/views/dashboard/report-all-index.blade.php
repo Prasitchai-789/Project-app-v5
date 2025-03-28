@@ -25,7 +25,6 @@
 
     var channel = pusher.subscribe('notificationPickup');
 channel.bind('form-submit', function(data) {  
-    console.log('data', data);
     
     Swal.fire({
         position: 'center',
@@ -50,7 +49,7 @@ channel.bind('form-submit', function(data) {
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-{{-- @vite(['resources/js/pages/graph-palm.js']) --}}
+@vite(['resources/js/charts/product-charts-apex.js'])
 
 
 @endsection

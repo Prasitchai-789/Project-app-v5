@@ -39,13 +39,13 @@
                     </div>
                     <div class="text-center">
                         <p class="text-xl font-medium font-bold text-default-800">{{ $FFBPurchase}}<span
-                                class="text-sm font-anuphan"> ตัน</span< /p>
-                                <p class="text-sm text-default-500 font-anuphan">ผลปาล์มรับเข้า</p>
+                                class="text-sm font-anuphan"> ตัน </span> </p>
+                        <p class="text-sm text-default-500 font-anuphan">ผลปาล์มรับเข้า</p>
                     </div>
                     <div class="text-center">
                         <p class="text-xl font-medium font-bold text-default-800">{{ $TotalFFB}}<span
-                                class="text-sm font-anuphan"> ตัน</span< /p>
-                                <p class="text-sm text-default-500 font-anuphan">ยอดรวมผลปาล์ม</p>
+                                class="text-sm font-anuphan"> ตัน</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">ยอดรวมผลปาล์ม</p>
                     </div>
                 </div>
                 <table class="w-full border border-collapse border-gray-200">

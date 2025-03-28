@@ -251,7 +251,7 @@ class ProductionLive extends Component
         $this->showModal = true;
         $this->edit = true;
         $this->updateId = $id;
-        $this->production = Production::find($id);
+        $this->production = Production::where('id', $id)->first();
         if ($this->production) {
             $this->Date = date_format(date_create($this->production->Date), "Y-m-d");
         }

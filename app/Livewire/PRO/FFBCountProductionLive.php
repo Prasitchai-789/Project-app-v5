@@ -222,7 +222,7 @@ class FFBCountProductionLive extends Component
         $this->showModal = true;
         $this->edit = true;
         $this->updateId = $id;
-        $this->ffbCountProduction = FFBCountProduction::find($id);
+        $this->ffbCountProduction = FFBCountProduction::where('id', $id)->first();
         if ($this->ffbCountProduction) {
             $this->Date = date_format(date_create($this->ffbCountProduction->Date), "Y-m-d");
         }

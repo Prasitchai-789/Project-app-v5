@@ -246,7 +246,7 @@ class SalesProductLive extends Component
         $this->showModal = true;
         $this->edit = false;
         $this->updateId = $id;
-        $this->salesPlan = SalesPlan::find($id);
+        $this->salesPlan = SalesPlan::where('SOPID', $id)->first();
         if ($this->salesPlan) {
             $this->SOPDate = date_format(date_create($this->salesPlan->BeginWorkDate), "Y-m-d");
         }
@@ -265,7 +265,7 @@ class SalesProductLive extends Component
         $this->showModal = true;
         $this->edit = true;
         $this->updateId = $id;
-        $this->salesPlan = SalesPlan::find($id);
+        $this->salesPlan = SalesPlan::where('SOPID', $id)->first();
         if ($this->salesPlan) {
             $this->SOPDate = date_format(date_create($this->salesPlan->BeginWorkDate), "Y-m-d");
         }

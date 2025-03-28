@@ -209,7 +209,7 @@ class WorkOrderLive extends Component
 
     public function showEdit($id)
     {
-        $this->workOrder = WorkOrder::find($id);
+        $this->workOrder = WorkOrder::where('id', $id)->first();
         $this->NameOfInformant = $this->workOrder->NameOfInformant;
         // $this->Status = $this->workOrder->Status;
         $this->created_at = $this->workOrder->created_at;

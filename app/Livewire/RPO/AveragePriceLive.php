@@ -123,7 +123,7 @@ class AveragePriceLive extends Component
         $this->showModal = true;
         $this->edit = true;
         $this->updateId = $id;
-        $this->averagePrice = AveragePrice::find($id);
+        $this->averagePrice = AveragePrice::where('id', $id)->first();
         if ($this->averagePrice) {
             $this->created_at = date_format(date_create($this->averagePrice->created_at), "Y-m-d");
         }

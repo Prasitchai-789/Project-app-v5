@@ -336,14 +336,14 @@ class PalmPurchaseLive extends Component
             $Telegram = new Telegram();
             $Telegram->sendToTelegramFFB($message);
 
-            event(new PusherPickup([
-                'position' => "center",
-                 'icon' => "error",
-                 // 'title' => "พบรายการขอนุญาตใช้รถ",
-                //  'text' => "พบรายการขอนุญาตใช้รถ",
-                 'showConfirmButton' => false,
-                 'timer' => 2500
-             ]));
+            // event(new PusherPickup([
+            //     'position' => "center",
+            //      'icon' => "error",
+            //      // 'title' => "พบรายการขอนุญาตใช้รถ",
+            //     //  'text' => "พบรายการขอนุญาตใช้รถ",
+            //      'showConfirmButton' => false,
+            //      'timer' => 2500
+            //  ]));
              
             $this->closeModal();
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -368,7 +368,7 @@ class PalmPurchaseLive extends Component
         $this->showModal = true;
         $this->edit = true;
         $this->updateId = $id;
-        $this->webappPOInv = WebappPOInv::find($id);
+        $this->webappPOInv = WebappPOInv::where('POInvID', $id)->first();
         // $this->POInvID = $this->webappPOInv->POInvID;
         $this->DocuDate = $this->webappPOInv->DocuDate;
         $this->BillID = $this->webappPOInv->BillID;

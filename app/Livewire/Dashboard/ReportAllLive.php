@@ -25,6 +25,7 @@ class ReportAllLive extends Component
     public $progressFFBProcess = 0;
     public $ramFFB = 0;
     public $FFBRemain = 0;
+    public $sumPalms = 0;
     public function render()
     {
         $this->selectedDate = date('Y-m-d');
@@ -48,6 +49,7 @@ class ReportAllLive extends Component
 
         // คำนวณค่าต่าง ๆ จาก Collection ลดการ Query ซ้ำ
         $this->totalPalmOfDate = $webappPOInvQuery->sum('GoodNet') + $this->FFBRemain;
+        $this->sumPalms = $webappPOInvQuery->sum('GoodNet');
 
         $this->sumPickup = CountTrainHD::whereDate('created_at', $this->selectedDate)->sum('CTAmnt') ?? 0;
         $dailySumPickup = CountTrainHD::selectRaw("CONVERT(DATE, created_at) as created_at, SUM(CTAmnt) as total")
