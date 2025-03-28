@@ -31,4 +31,5 @@ export default {
         require('@tailwindcss/typography'),
         require('flowbite/plugin'),
     ],
+
 };

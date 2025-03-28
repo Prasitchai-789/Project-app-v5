@@ -24,14 +24,16 @@
 
                 <div class="flex items-center justify-between mb-4">
                     <div class="mx-6 text-center">
-                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan">{{ number_format($FFBRemain, 0,
-                        '.', ',') }}</span></p>
+                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan">{{
+                                number_format($FFBRemain, 0,
+                                '.', ',') }}</span></p>
                         <p class="text-sm text-default-500 font-anuphan">ยอดยกมา</p>
                     </div>
                     <div class="w-[1px] h-8 bg-default-400"></div>
                     <div class="mx-6 text-center">
-                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan"> {{ number_format($sumPalms, 0,
-                        '.', ',') }}</span></p>
+                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan"> {{
+                                number_format($sumPalms, 0,
+                                '.', ',') }}</span></p>
                         <p class="text-sm text-default-500 font-anuphan">ผลปาล์มรับเข้า</p>
                     </div>
                 </div>
@@ -79,24 +81,36 @@
 
         <div class="card">
             <div class="card-body">
-                <div class="mb-10">
-                    <span
-                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
-                    <h5 class="truncate card-title font-prompt">จำนวนกะบะ</h5>
-                </div>
-
-                <div class="flex items-center justify-between mb-11">
-                    <h2 class="text-3xl font-medium text-default-800">{{ number_format($sumPickup, 0, '.', ',') }}
-                        <span class="text-sm"> กะบะ</span>
-                    </h2>
-                    <span class="flex items-center">
-                        <span class="text-sm text-default-400">{{ number_format($progressCTAmnt, 0) }}%</span>
-                        @if ($progressCTAmnt > 80)
+                <div class="mb-4">
+                    <span class="flex items-center float-end">
+                        <span class="text-sm text-default-400">{{ number_format($progressCTAmnt, 0, '.', ',') }}
+                            %</span>
+                        @if ($progressCTAmnt > 70)
                         <i class="fa-solid fa-arrow-up text-success ms-2"></i>
                         @else
                         <i class="fa-solid fa-arrow-down text-danger ms-2"></i>
                         @endif
                     </span>
+                    <h5 class="truncate card-title font-prompt">จำนวนกะบะ</h5>
+                </div>
+
+                <div class="mb-2">
+                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($sumPickup, 0,
+                        '.', ',') }}
+                        <span class="text-sm"> กะบะ</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan">{{ $startTime ? \Carbon\Carbon::parse($startTime)->format('H:i') : '-' }} น.</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">เริ่มงาน</p>
+                    </div>
+                    <div class="w-[1px] h-8 bg-default-400"></div>
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan"> {{ $formattedTime }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">ชั่วโมงการทำงาน</p>
+                    </div>
                 </div>
 
                 <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
@@ -142,17 +156,63 @@
             <!--end card body-->
         </div>
     </div>
-    <div class="grid gap-5 mb-2 xl:grid-cols-2 md:grid-cols-2">
-        <div class="p-6 card">
-            <h4 class="card-title">Bar Chart</h4>
-
-            <div id="bar_chart" class="apex-charts" dir="ltr"></div>
-        </div>
-        <div class="p-6 card">
-            <h4 class="card-title">Bar Chart</h4>
-
-            <div id="bar_chart" class="apex-charts" dir="ltr"></div>
-        </div>
-    </div><!--end card-->
+    <div class="grid grid-cols-1 gap-5 xl:grid-cols-2 md:grid-cols-1">
+        <div class="flex items-start w-full p-6 card">
+            <div class="flex w-full ">
+                <div class="flex-1">
+                    <h4 class="mb-4 text-lg font-bold card-title font-anuphan">ข้อมูลการผลิต</h4>
+                    <!-- กราฟ -->
+                    <div id="bar_chart" class="w-full h-[400px] apex-charts mb-0" dir="ltr"></div>
+                </div>
     
+                <!-- ตาราง -->
+                <div class="w-[200px] mr-8 mb-0">
+                    <table class="w-full mt-8 text-right">
+                        <thead>
+                            <tr>
+                                <th class="py-2 text-lg font-bold font-anuphan">ปริมาณ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="py-4 text-lg font-bold font-anuphan">{{ number_format($cpo, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-lg font-bold font-anuphan">{{ number_format($pkn, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-lg font-bold font-anuphan">{{ number_format($shell, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-lg font-bold font-anuphan">{{ number_format($efb, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!--end card-->
+
 </div>
+
+<script>
+    const categories = @json($categories);
+    const rawData = @json($dataSeries);
+    const dataSeries = Array.isArray(rawData)
+        ? rawData.map(value => {
+            // ถ้าค่าที่ได้เป็น 0, null หรือ undefined จะเปลี่ยนเป็น null
+            return (value === null || value === undefined || value === 0) ? null : value;
+        })
+        : [];
+</script>
