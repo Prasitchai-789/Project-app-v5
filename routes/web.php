@@ -24,6 +24,7 @@ use App\Http\Controllers\Dashboard\GraphTotalPalmController;
 use App\Http\Controllers\Dashboard\ReportAllController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
 use App\Http\Controllers\HRE\IdCardController;
+use App\Http\Controllers\HRE\StockHREController;
 use App\Http\Controllers\test\DataTableController;
 
 Route::get('/', function () {
@@ -67,6 +68,9 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM']], function () 
     Route::get('/employee', [Employee::class, 'employee'])->name('employee');
     Route::get('/time-log', [Employee::class, 'timeLog'])->name('time-log');
     Route::get('/id-card', [IdCardController::class, 'idCard'])->name('id-card');
+    Route::get('/material', [StockHREController::class, 'material'])->name('material');
+    Route::get('/stock-report', [StockHREController::class, 'stockReport'])->name('stock-report');
+    Route::get('/stock-card', [StockHREController::class, 'stockCard'])->name('stock-card');
 });
 
 //-------- RPO ------//

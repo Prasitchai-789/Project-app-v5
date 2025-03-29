@@ -288,6 +288,27 @@
                                     <span class="menu-text">ข้อมูลบัตร</span>
                                 </a>
                             </li>
+                            <li class="menu-item">
+                                <a href="{{ route('stock-card') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">รายการเบิกวัสดุอุปกรณ์</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ route('material') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">รายการวัสดุอุปกรณ์</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ route('stock-report') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">รายงานเบิก</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>

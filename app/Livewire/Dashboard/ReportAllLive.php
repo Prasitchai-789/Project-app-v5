@@ -73,10 +73,10 @@ class ReportAllLive extends Component
             ->first();  // ใช้ first() เพื่อดึงแถวแรกจากการเรียงลำดับตามวันที่
            
 
-        $this->startTime = $this->startTime ? Carbon::parse($this->startTime)->format('H:i:s') : '-';
+        $this->startTime = $this->startTime ? Carbon::parse($this->startTime)->format('H:i:s') : '00:00:00';
 
         $this->startTime = Carbon::parse($this->startTime); // แปลง startTime ให้เป็น Carbon instance
-        $this->endTime = Carbon::parse($endTime->created_at); // แปลง startTime ให้เป็น Carbon instance
+        $this->endTime = $endTime ? Carbon::parse($endTime->created_at) : null; // แปลง startTime ให้เป็น Carbon instance
 
         $diffInHours = $this->startTime->diffInHours(Carbon::now()); // คำนวณความแตกต่างเป็นชั่วโมง
         // $diffInHours = $this->startTime->diffInHours($this->endTime); // คำนวณความแตกต่างเป็นชั่วโมง

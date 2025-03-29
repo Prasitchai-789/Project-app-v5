@@ -75,7 +75,7 @@ class IdCardLive extends Component
             'photo' => 'nullable|image|max:1024',
         ]);
 
-        $photoPath = $this->photo ? $this->photo->store('photos', 'public') : null;
+        // $photoPath = $this->photo ? $this->photo->store('photos', 'public') : null;
 
         IdCard::create([
             'citizen_id' => $this->citizen_id,
@@ -96,7 +96,7 @@ class IdCardLive extends Component
             'religion' => $this->religion,
             'age' => $this->age,
             'phone' => $this->phone,
-            'photo' => $photoPath,
+            // 'photo' => $photoPath,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
         ]);
