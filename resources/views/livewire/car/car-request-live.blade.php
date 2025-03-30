@@ -1,7 +1,7 @@
 <div>
     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายทรัพยากรบุคคล', 'title' => 'ขออนุญาตใช้รถ'])
 
-    <div class="overflow-hidden card">
+    <div class="hidden overflow-hidden card md:block">
         <div class="px-6 pt-4 pb-0">
             <div class="flex items-center justify-end">
                 <!-- ส่วนของปุ่มต่างๆ -->
@@ -66,15 +66,18 @@
                                     </span>
                                     @else
                                     <button
-                                        class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-blue-100 text-blue-800 min-w-[80px] max-w-[80px]" wire:click.prevent='confirmApprove({{$carRequest->id}})'>
-                                        <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                                        class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-blue-100 text-blue-800 min-w-[80px] max-w-[80px]"
+                                        wire:click.prevent='confirmApprove({{$carRequest->id}})'>
+                                        <span
+                                            class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
                                         รออนุมัติ
                                     </button>
                                     @endif
                                 </td>
                                 @endcan
                                 <td class="p-2.5 text-center min-w-[60px] max-w-[70px] truncate">
-                                    {{ \Carbon\Carbon::parse($carRequest->created_at)->locale('th')->translatedFormat('d F Y') }}</td>
+                                    {{ \Carbon\Carbon::parse($carRequest->created_at)->locale('th')->translatedFormat('d
+                                    F Y') }}</td>
                                 <td class="min-w-[60px] max-w-[80px] truncate">{{ $carRequest->employee->EmpName ??
                                     'N/A' }}</td>
                                 <td class="min-w-[60px] max-w-[150px] truncate">{{ $carRequest->job_request }}</td>
@@ -122,10 +125,13 @@
             </div>
             <!-- End Table -->
         </div>
+    </div>
 
+    <div>
         <!-- Model ADD  -->
         <x-modal title="ขออนุญาตใช้รถ" wire:model="showModal" maxWidth="md" zIndex="20" closeModal="closeModal">
-            <form class="form " wire:submit.prevent="{{ $edit ? 'updateCarRequest' : 'saveCarRequest' }}" id="formAddCarRequest">
+            <form class="form " wire:submit.prevent="{{ $edit ? 'updateCarRequest' : 'saveCarRequest' }}"
+                id="formAddCarRequest">
 
                 <div class="grid grid-cols-1 m-4 mb-6 md:grid-cols-1 font-prompt">
                     <label for="user_request"
@@ -168,8 +174,7 @@
 
                 <div class="grid grid-cols-1 m-4 mb-3 md:grid-cols-1 font-prompt">
                     <div class="">
-                        <label for="job_request"
-                            class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                        <label for="job_request" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                             ภารกิจ
                         </label>
                         <div class="flex">
@@ -190,7 +195,7 @@
                         <input class="form-switch" type="checkbox" role="switch" id="use_check"
                             wire:model.live="use_check">
                         <label class=" ms-1.5" for="use_check">
-                        ใช้รถ
+                            ใช้รถ
                         </label>
                     </div>
                 </div>
@@ -209,7 +214,8 @@
                             id="car_request" name="car_request" wire:model="car_request">
                             <option selected value="">เลือก...</option>
                             @foreach ($carReports as $carReport )
-                            <option value="{{ $carReport->id }}">{{ $carReport->car_number }} {{$carRequest->carReport->province->ProvinceName ?? 'N/A'}}</option>
+                            <option value="{{ $carReport->id }}">{{ $carReport->car_number }}
+                                {{$carRequest->carReport->province->ProvinceName ?? 'N/A'}}</option>
                             @endforeach
                         </select>
                     </div>
@@ -224,7 +230,139 @@
             </form>
         </x-modal>
         <!-- End Model ADD  -->
+    </div>
 
+    <!-- Mobile View (แสดงเฉพาะบนมือถือ) -->
+    <div class="block space-y-2 md:hidden">
+        <div class="pt-2 pb-0 ">
+            <div class="flex items-center justify-end">
+                <!-- ส่วนของปุ่มต่างๆ -->
+
+                <button type="button"
+                    class="px-4 py-2 text-sm font-bold text-white transition rounded-lg bg-primary hover:bg-blue-500 font-anuphan hover:shadow-lg hover:scale-105 btn"
+                    wire:click='openModal'>
+                    ขออนุญาต
+                </button>
+            </div>
+        </div>
+        @forelse($carRequests as $carRequest)
+        <div x-data="{ expanded: false }" class="overflow-hidden bg-white border border-gray-200 rounded-lg shadow-sm">
+            <!-- Header - Clickable Area -->
+            @if ( $carRequest->status_request == 1 || $carRequest->status_request == 2)
+            <button @click="expanded = !expanded"
+                class="flex items-center justify-between w-full px-4 py-3 text-left transition-colors hover:bg-gray-50 font-anuphan">
+                <div>
+                    <h3 class="font-bold text-gray-900">{{ $carRequest->employee->EmpName ?? 'N/A' }}</h3>
+                    <p class="text-sm text-gray-600">{{ $carRequest->job_request ?? 'N/A' }}</p>
+                </div>
+                <svg x-bind:class="{ 'transform rotate-180': expanded }"
+                    class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            @else
+            <button @click="expanded = !expanded"
+                class="flex items-center justify-between w-full px-4 py-3 text-left transition-colors bg-red-50 hover:bg-red-100 font-anuphan">
+                <div>
+                    <h3 class="font-bold text-gray-900 "> {{ $carRequest->employee->EmpName ?? 'N/A' }}</h3>
+                    <p class="text-sm text-gray-600">{{ $carRequest->job_request ?? 'N/A' }}</p>
+                </div>
+                <svg x-bind:class="{ 'transform rotate-180': expanded }"
+                    class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            @endif
+
+            <!-- Expandable Content -->
+            <div x-show="expanded" x-collapse class="px-4 pt-2 pb-4 border-t border-gray-100">
+                <div class="grid grid-cols-2 gap-4 ">
+                    <div>
+                        <p class="text-xs font-medium text-gray-500 font-anuphan">ฝ่าย</p>
+                        <p class="text-sm text-gray-800 font-anuphan">{{ $carRequest->employee->webDept->DeptName ??
+                            'N/A'}}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-gray-500 font-anuphan">วันที่</p>
+                        <p class="text-sm font-anuphan">
+                            {{\Carbon\Carbon::parse($carRequest->created_at)->locale('th')->translatedFormat('d F Y') }}
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-gray-500 font-anuphan">ทะเบียนรถ</p>
+                        <p class="text-sm font-anuphan">{{$carRequest->carReport->car_number ??
+                            'N/A' }} {{ $carRequest->carReport->province->ProvinceName ?? 'N/A'}}</p>
+                    </div>
+                    <div class="mt-2">
+                        @can('approver_car')
+                        @if ( $carRequest->status_request == 1)
+                        <span
+                            class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[80px] max-w-[80px]">
+                            <span class="w-1.5 h-1.5 inline-block bg-green-400 rounded-full"></span>
+                            อนุมัติ
+                        </span>
+                        @elseif ($carRequest->status_request == 2)
+                        <span
+                            class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-red-100 text-red-800 min-w-[80px] max-w-[80px]">
+                            <span class="w-1.5 h-1.5 inline-block bg-red-400 rounded-full"></span>
+                            ไม่อนุมัติ
+                        </span>
+                        @else
+                        <button
+                            class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-blue-100 text-blue-800 min-w-[80px] max-w-[80px]"
+                            wire:click.prevent='confirmApprove({{$carRequest->id}})'>
+                            <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                            รออนุมัติ
+                        </button>
+                        @endif
+                        @endcan
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        @empty
+        <div class="p-4 text-center text-gray-500 bg-white rounded-lg shadow">
+            No employees found
+        </div>
+        @endforelse
+    </div>
+    <!-- สำหรับ Mobile -->
+    <div class="block mt-2 md:hidden">
+        <div class="flex items-center justify-between px-4 py-4 bg-white border-t border-gray-200 rounded-lg shadow-sm">
+            <!-- Previous Button -->
+            @if($carRequests->onFirstPage())
+            <span
+                class="px-3 py-1 text-sm font-medium text-gray-400 bg-gray-100 rounded-md cursor-not-allowed font-anuphan">
+                ก่อนหน้า
+            </span>
+            @else
+            <button wire:click="previousPage" wire:loading.attr="disabled"
+                class="px-3 py-1 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 font-anuphan">
+                ก่อนหน้า
+            </button>
+            @endif
+
+            <!-- Page Info -->
+            <span class="text-sm text-gray-700 font-anuphan">
+                หน้า {{ $carRequests->currentPage() }} จาก {{ $carRequests->lastPage() }}
+            </span>
+
+            <!-- Next Button -->
+            @if($carRequests->hasMorePages())
+            <button wire:click="nextPage" wire:loading.attr="disabled"
+                class="px-3 py-1 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 font-anuphan">
+                ถัดไป
+            </button>
+            @else
+            <span
+                class="px-3 py-1 text-sm font-medium text-gray-400 bg-gray-100 rounded-md cursor-not-allowed font-anuphan">
+                ถัดไป
+            </span>
+            @endif
+        </div>
     </div>
 </div>
-

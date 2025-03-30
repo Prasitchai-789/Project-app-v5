@@ -5,9 +5,6 @@
         <div class="shadow card border-left-blue">
             <div class="card-body">
                 <div class="mb-4">
-                    <span {{--
-                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
-                    --}}
                     <h5 class="truncate card-title font-prompt">รอดำเนินการ</h5>
                 </div>
 
@@ -131,7 +128,7 @@
         </div>
     </div>
 
-    <div class="page-header">
+    <div class="hidden overflow-hidden card md:block">
         <div class="page-header">
             <div class="p-6 bg-white rounded-lg shadow-lg">
                 <div class="flex items-center justify-end mb-2">
@@ -234,8 +231,9 @@
                 </div>
                 <!-- End Table -->
             </div>
-
-
+        </div>
+    </div>
+    <div>
             <!-- Model ADD  -->
             <x-modal title="บันทึกการแจ้งซ่อม" wire:model="showModal" maxWidth="2xl" zIndex="20"
                 closeModal="closeModal">
@@ -532,10 +530,197 @@
                 </form>
             </x-modal>
             <!-- End Model Technician  -->
+    </div>
 
+    <!-- Mobile View (แสดงเฉพาะบนมือถือ) -->
+    <div class="block space-y-2 md:hidden">
+        <div class="flex items-center justify-end mb-2">
+            <!-- ส่วนของปุ่มต่างๆ -->
+            <button type="button"
+                class="px-4 py-2 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500 hover:shadow-lg hover:scale-105"
+                wire:click='openModal'>
+                CREATE
+            </button>
+        </div>
+        @forelse($workOrders as $workOrder)
+        <div x-data="{ expanded: false }" class="overflow-hidden bg-white border border-gray-200 rounded-lg shadow-sm">
+            <!-- Header - Clickable Area -->
+            @if ( $workOrder->Status == 1)
+            <button @click="expanded = !expanded"
+                class="flex items-center justify-between w-full px-4 py-3 text-left transition-colors bg-blue-100 hover:bg-blue-200 font-anuphan">
+                <div>
+                    <h3 class="font-bold text-gray-900 ">{{
+                        \Carbon\Carbon::parse($workOrder->created_at)->locale('th')->translatedFormat('d/m/Y')
+                        }} {{  $workOrder->MachineName ?? 'N/A'}}</h3>
+                    <p class="text-sm text-gray-600">{{ $workOrder->Detail ?? 'N/A' }}</p>
+                </div>
+                <svg x-bind:class="{ 'transform rotate-180': expanded }"
+                    class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            @elseif ( $workOrder->Status == 2)
+            <button @click="expanded = !expanded"
+                class="flex items-center justify-between w-full px-4 py-3 text-left transition-colors bg-yellow-50 hover:bg-yellow-100 font-anuphan">
+                <div>
+                    <h3 class="font-bold text-gray-900 ">{{
+                        \Carbon\Carbon::parse($workOrder->created_at)->locale('th')->translatedFormat('d/m/Y')
+                        }} {{  $workOrder->MachineName ?? 'N/A'}}</h3>
+                    <p class="text-sm text-gray-600">{{ $workOrder->Detail ?? 'N/A' }}</p>
+                </div>
+                <svg x-bind:class="{ 'transform rotate-180': expanded }"
+                    class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            @elseif ( $workOrder->Status == 3)
+            <button @click="expanded = !expanded"
+                class="flex items-center justify-between w-full px-4 py-3 text-left transition-colors bg-yellow-50 hover:bg-yellow-100 font-anuphan">
+                <div>
+                    <h3 class="font-bold text-gray-900 ">{{
+                        \Carbon\Carbon::parse($workOrder->created_at)->locale('th')->translatedFormat('d/m/Y')
+                        }} {{  $workOrder->MachineName ?? 'N/A'}}</h3>
+                    <p class="text-sm text-gray-600">{{ $workOrder->Detail ?? 'N/A' }}</p>
+                </div>
+                <svg x-bind:class="{ 'transform rotate-180': expanded }"
+                    class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            @elseif ( $workOrder->Status == 4)
+             <button @click="expanded = !expanded"
+                class="flex items-center justify-between w-full px-4 py-3 text-left transition-colors bg-green-50 hover:bg-green-100 font-anuphan">
+                <div>
+                    <h3 class="font-bold text-gray-900 ">{{
+                        \Carbon\Carbon::parse($workOrder->created_at)->locale('th')->translatedFormat('d/m/Y')
+                        }} {{  $workOrder->MachineName ?? 'N/A'}}</h3>
+                    <p class="text-sm text-gray-600">{{ $workOrder->Detail ?? 'N/A' }}</p>
+                </div>
+                <svg x-bind:class="{ 'transform rotate-180': expanded }"
+                    class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            @else
+            
+            @endif
+
+            <!-- Expandable Content -->
+            <div x-show="expanded" x-collapse class="px-4 pt-2 pb-4 border-t border-gray-100">
+                <div class="grid grid-cols-2 gap-4 ">
+                    <div>
+                        <p class="text-xs font-medium text-gray-500 font-anuphan">ชื่อผู้แจ้ง</p>
+                        <p class="text-gray-900 text-md font-anuphan">{{ $workOrder->NameOfInformant }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-gray-500 font-anuphan">สถานที่</p>
+                        <p class="text-gray-900 text-md font-anuphan">{{ $workOrder->Location }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-gray-500 font-anuphan">เบอร์ติดต่อ</p>
+                        <p class="text-gray-900 text-md font-anuphan">{{ $workOrder->Telephone }}</p>
+                    </div>
+                    <div class="mt-2">
+                        @if ($workOrder->Status == 1)
+                        <button type="button"
+                            class="px-3 py-1 text-white rounded-full btn bg-blue-500 min-w-[150px] max-w-[150px] hover:bg-blue-600 hover:text-white hover:shadow-lg hover:scale-105 font-anuphan"
+                            wire:click='changeStatus({{ $workOrder->id }})'> <i
+                                class="fa-solid fa-hourglass-start"></i> รอดำเนินการ
+                        </button>
+                        @elseif ($workOrder->Status == 2)
+                        <button type="button"
+                            class="px-3 py-1 text-white rounded-full btn bg-yellow-500 min-w-[150px] max-w-[150px] hover:bg-yellow-600 hover:text-white hover:shadow-lg hover:scale-105 font-anuphan"
+                            wire:click='changeStatus({{ $workOrder->id }})'>
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            กำลังดำเนินการ
+                        </button>
+                        @elseif ($workOrder->Status == 3)
+                        <button type="button"
+                            class="px-3 py-1 text-white rounded-full btn bg-orange-500 min-w-[150px] max-w-[150px] hover:bg-orange-600 hover:text-white hover:shadow-lg hover:scale-105 font-anuphan"
+                            wire:click='changeStatus({{ $workOrder->id }})'>
+                            <i class="fa-regular fa-paper-plane"></i>
+                            ส่งซ่อมภายนอก
+                        </button>
+                        @elseif ($workOrder->Status == 4)
+                        <span
+                            class="px-3 py-1 text-white rounded-full btn bg-green-500 min-w-[150px] max-w-[150px] font-anuphan">
+                            <i class="fa-regular fa-circle-check"></i>
+                            ดำเนินการเสร็จ</span>
+                        @else
+                        <span
+                            class="px-3 py-1 text-white rounded-full btn bg-red-500 min-w-[150px] max-w-[150px] font-anuphan">
+                            <i class="fa-solid fa-ban"></i>
+                            ยกเลิก</span>
+                        @endif
+                    </div>
+                    <div>
+                        @if($workOrder->TypeWork == 1)
+                        <a href="#" wire:click='generatePdf({{ $workOrder->id }})' <i
+                            class="text-blue-500 me-4 fa-solid fa-copy hover:text-blue-600 hover:scale-110"
+                            style="font-size: 16px; vertical-align: middle;"></i>
+                        </a>
+                        @endif
+                        <a href="#" wire:click='confirmEdit({{ $workOrder->id  }})'>
+                            <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
+                                style="font-size: 16px; vertical-align: middle;"></i>
+                        </a>
+                        @can('delete user')
+                        <a href="#" wire:click='confirmDelete({{ $workOrder->id }})'>
+                            <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
+                                style="font-size: 16px; vertical-align: middle;"></i>
+                        </a>
+                        @endcan
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        @empty
+        <div class="p-4 text-center text-gray-500 bg-white rounded-lg shadow">
+            No employees found
+        </div>
+        @endforelse
+    </div>
+    <!-- สำหรับ Mobile -->
+    <div class="block mt-2 md:hidden">
+        <div class="flex items-center justify-between px-4 py-4 bg-white border-t border-gray-200 rounded-lg shadow-sm">
+            <!-- Previous Button -->
+            @if($workOrders->onFirstPage())
+            <span
+                class="px-3 py-1 text-sm font-medium text-gray-400 bg-gray-100 rounded-md cursor-not-allowed font-anuphan">
+                ก่อนหน้า
+            </span>
+            @else
+            <button wire:click="previousPage" wire:loading.attr="disabled"
+                class="px-3 py-1 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 font-anuphan">
+                ก่อนหน้า
+            </button>
+            @endif
+
+            <!-- Page Info -->
+            <span class="text-sm text-gray-700 font-anuphan">
+                หน้า {{ $workOrders->currentPage() }} จาก {{ $workOrders->lastPage() }}
+            </span>
+
+            <!-- Next Button -->
+            @if($workOrders->hasMorePages())
+            <button wire:click="nextPage" wire:loading.attr="disabled"
+                class="px-3 py-1 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 font-anuphan">
+                ถัดไป
+            </button>
+            @else
+            <span
+                class="px-3 py-1 text-sm font-medium text-gray-400 bg-gray-100 rounded-md cursor-not-allowed font-anuphan">
+                ถัดไป
+            </span>
+            @endif
         </div>
     </div>
-    <!-- Loading Indicator -->
    
 
 </div>

@@ -125,3 +125,4 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user|admin-QMR|u
 });
 
 Route::get('/table-user', [DataTableController::class, 'dataTable'])->name('table-user');
+Route::get('/employee/table', [DataTableController::class, 'employeeTable'])->name('employee/table');
