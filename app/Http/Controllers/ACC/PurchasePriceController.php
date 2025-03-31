@@ -11,4 +11,9 @@ class PurchasePriceController extends Controller
     {
         return view('acc.purchase-price-index');
     }
+
+    public function receivePrice()
+    {
+        return view('acc.receive-price-index');
+    }
 }

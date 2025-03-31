@@ -9,6 +9,7 @@ use App\Models\WIN\EMVendor;
 use Livewire\WithPagination;
 use App\Models\WIN\POInvDTCar;
 use App\Models\WIN\WebappPOInv;
+use App\Models\ACC\ReceivePrice;
 use App\Models\RPO\SetPriceScaler;
 
 class PurchasePriceLive extends Component
@@ -65,7 +66,16 @@ class PurchasePriceLive extends Component
     public $progressAvg = 0;
     public $progressFFB = 0;
     public $avgPrice2 = 0;
+    public $sumPriceฺBelieve = 0;
+    public $sumPriceฺFresh = 0;
     public $vendorCarID;
+    public $previous_balance = 0;
+    public $receive_amount = 0;
+    public $current_balance = 0;
+    public $current_balanceMB = 0;
+    public $ฺfreshBalance = 0;
+    public $progressFresh = 0;
+    public $progressBalance = 0;
 
     public bool $isLoading = false;
 
@@ -130,6 +140,9 @@ class PurchasePriceLive extends Component
         $this->totalAmnt2OfDate = $webappPOInvQuery->sum('Amnt2') / 1000000;
         $this->totalItemOfDate = $webappPOInvQuery->count();
         $this->totalPalmOfAmnt2 = (clone $webappPOInvQuery)->where('Amnt2', '!=', 0)->sum('GoodNet');
+        $this->sumPriceฺBelieve = (clone $webappPOInvQuery)->where('DocuType', '=', 309)->sum('Amnt2');
+        $this->sumPriceฺFresh = (clone $webappPOInvQuery)->where('DocuType', '=', 312)->sum('Amnt2');
+
 
         // ดึงข้อมูลเฉพาะที่ต้องใช้เงื่อนไขใหม่
         $this->sumRamOfDate = WebappPOInv::whereDate('DocuDate', $this->selectedDate)
@@ -162,6 +175,24 @@ class PurchasePriceLive extends Component
         $this->progressMaxPrice2 = ($this->AvgPrice > 0) ? ($this->AvgPrice / $maxPrice2) * 100 : 0;
         $this->progressAvg = ($this->progressMaxPrice2 > 0) ? (100 - $this->progressMaxPrice2) : 0;
         $this->progressItem = ($listPlan > 0) ? ($this->countRamOfDate / $listPlan) * 100 : 0;
+
+        $receivePrice = ReceivePrice::where('id', ReceivePrice::max('id'))->first();
+
+        if ($receivePrice) {
+            $this->previous_balance = $receivePrice->previous_balance ?? 0;
+            $this->receive_amount = $receivePrice->receive_amount ?? 0;
+            $this->current_balance = $receivePrice->current_balance  ?? 0;
+            $this->current_balanceMB = $receivePrice->current_balance /1000000 ?? 0;
+        } else {
+            $this->previous_balance = 0;
+            $this->receive_amount = 0;
+            $this->current_balance = 0;
+        }
+
+        $this->ฺfreshBalance = (($this->current_balance ) - $this->sumPriceฺFresh)/1000000;
+
+        $this->progressFresh = ($this->sumPriceฺFresh > 0) ? ($this->sumPriceฺFresh / $this->current_balance) * 100 : 0;
+        $this->progressBalance = ($this->current_balance > 0) ? 100 -  $this->progressFresh : 0;
 
         // โหลดข้อมูลที่จำเป็น
         $webappPOInvs = WebappPOInv::whereDate('DocuDate', $this->selectedDate)
@@ -210,7 +241,7 @@ class PurchasePriceLive extends Component
         $this->showModal = true;
         $this->edit = true;
         $this->updateId = $id;
-        $this->webappPOInv = WebappPOInv::find($id);
+        $this->webappPOInv = WebappPOInv::where('POInvID', $id)->first();
         $this->POInvID = $this->webappPOInv->POInvID;
         $this->DocuDate = $this->webappPOInv->DocuDate;
         $this->BillID = $this->webappPOInv->BillID;
@@ -234,6 +265,27 @@ class PurchasePriceLive extends Component
     public function updatePurchasePrice()
     {
         $this->Price2 = str_replace(',', '', $this->Price2);
+
+        if ($this->DocuType == 312) {
+            $Price2 = str_replace(',', '', $this->Price2);
+            $GoodNet = str_replace(',', '', $this->GoodNet);
+            $PriceAmnt = $Price2 * $GoodNet;
+            $maxId = ReceivePrice::max('id'); // ค่ามากที่สุดของ id
+            $receivePrice = ReceivePrice::find($maxId); // ดึง object ที่มี id นั้น
+
+            if ($receivePrice) {
+                $currentBalance = $receivePrice->current_balance - $PriceAmnt;
+                $paymentAmount = $receivePrice->payment_amount + $PriceAmnt;
+                $data = [
+                    'payment_amount' => (float) str_replace(',', '', $paymentAmount),
+                    'current_balance' => (float) str_replace(',', '', $currentBalance),
+                ];
+                ReceivePrice::find($maxId)->update($data);
+            } else {
+                // ถ้าไม่พบข้อมูลใน ReceivePrice
+                $currentBalance = $receivePrice->current_balance; // หรือกำหนดค่าเริ่มต้นที่ต้องการ
+            }
+        }
 
         try {
             $validatedData = $this->validate(

@@ -5,65 +5,51 @@
         <div class="card">
             <div class="card-body">
                 <div class="mb-4">
-                    <span
-                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
-                    <h5 class="truncate card-title font-prompt">จำนวนรายการ</h5>
-                </div>
-
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-3xl font-medium text-default-800">
-                        @if ($ItemOfDate < $totalItemOfDate)
-                        <span class="text-xl font-medium text-green-800">
-                        {{ number_format($ItemOfDate, 0, '.', ',') }}</span> <span class="text-3xl font-medium text-default-800">/</span>
-                        @endif
-                        {{ number_format($totalItemOfDate, 0, '.', ',') }}
-                        <span class="text-sm"> รายการ</span>
-                    </h2>
-                    <span class="flex items-center">
-                        <span class="text-sm text-default-400">{{ number_format($progressItem, 0) }}%</span>
-                        @if ($progressItem > 70)
-                        <i class="fa-solid fa-arrow-up text-success ms-2"></i>
-                        @else
-                        <i class="fa-solid fa-arrow-down text-danger ms-2"></i>
-                        @endif
-                    </span>
-                </div>
-
-                <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
-                    <div class="flex flex-col justify-center overflow-hidden rounded-full bg-primary" role="progressbar"
-                        aria-valuenow="{{ $progressItem }}" aria-valuemin="0" aria-valuemax="100"
-                        style="width: {{ $progressItem }}%;">
-                    </div>
-                </div>
-            </div>
-            <!--end card body-->
-        </div>
-        <div class="card">
-            <div class="card-body">
-                <div class="mb-4">
-                    <span
-                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
-                    <h5 class="truncate card-title font-prompt">ปริมาณผลปาล์ม</h5>
-                </div>
-
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-3xl font-medium text-default-800">{{ number_format($totalPalmOfDate, 0, '.', ',') }}
-                        <span class="text-sm">kg.</span>
-                    </h2>
-                    <span class="flex items-center">
-                        <span class="text-sm text-default-400">{{ number_format($progressFFB, 0) }}%</span>
+                    <span class="flex items-center float-end">
+                        <span class="text-sm text-default-400">{{ number_format($progressFFB, 0, '.', ',') }}
+                            %</span>
                         @if ($progressFFB > 70)
                         <i class="fa-solid fa-arrow-up text-success ms-2"></i>
                         @else
                         <i class="fa-solid fa-arrow-down text-danger ms-2"></i>
                         @endif
                     </span>
+                    <h5 class="truncate card-title font-prompt">ปริมาณผลปาล์ม</h5>
+                </div>
+
+                <div class="mb-2">
+                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($totalPalmOfDate, 0,
+                        '.', ',') }}
+                        <span class="text-sm"> kg.</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold text-default-900">
+                            <span class="text-sm font-anuphan">
+                                @if ($ItemOfDate < $totalItemOfDate) <span class="text-xl font-medium text-green-800">
+                                    {{ number_format($ItemOfDate, 0, '.', ',') }}</span>
+                            <span class="font-medium text-default-800">/</span>
+                            @endif
+                            {{ number_format($totalItemOfDate, 0, '.', ',') }}
+                            </span>
+                        </p>
+                        <p class="text-sm text-default-500 font-anuphan">รายการ</p>
+                    </div>
+                    <div class="w-[1px] h-8 bg-default-400"></div>
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-lg text-red-900 font-anuphan"> {{
+                                number_format($AvgPrice, 2,
+                                '.', ',') }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">ราคาเฉลี่ย</p>
+                    </div>
                 </div>
 
                 <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
                     <div class="flex flex-col justify-center overflow-hidden rounded-full bg-success" role="progressbar"
-                        aria-valuenow="{{ $progressFFB }}" aria-valuemin="0" aria-valuemax="100"
-                        style="width: {{ $progressFFB }}%;">
+                        aria-valuenow="{{$progressFFB}}" aria-valuemin="0" aria-valuemax="100"
+                        style="width: {{$progressFFB}}%;">
                     </div>
                 </div>
             </div>
@@ -73,67 +59,147 @@
         <div class="card">
             <div class="card-body">
                 <div class="mb-4">
-                    <span
-                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
-                    <h5 class="truncate card-title font-prompt">ราคาเฉลี่ย</h5>
-                </div>
-
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-3xl font-medium text-default-800">{{ number_format($AvgPrice, 2, '.', ',') }}
-                        <span class="text-sm"> บาท/kg.</span>
-                    </h2>
-                    <span class="flex items-center">
-                        <span class="text-sm text-default-400">{{ number_format($progressMaxPrice2, 0) }}%</span>
-                        @if ($progressMaxPrice2 < $avgPrice2)
-                        <i class="fa-solid fa-arrow-down text-success ms-2"></i>
-                        @else
-                        <i class="fa-solid fa-arrow-up text-danger ms-2"></i>
-                        @endif
+                    <span class="flex items-center float-end">
+                        <span class="flex items-center">
+                            <span class="text-sm text-default-400">{{ number_format($progressMaxPrice2, 0) }}%</span>
+                            @if ($progressMaxPrice2 < $avgPrice2) <i class="fa-solid fa-arrow-down text-success ms-2">
+                                </i>
+                                @else
+                                <i class="fa-solid fa-arrow-up text-danger ms-2"></i>
+                                @endif
+                        </span>
                     </span>
-                </div>
-
-                <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
-                    <div class="flex flex-col justify-center overflow-hidden rounded-full bg-danger" role="progressbar"
-                        aria-valuenow="{{ $progressMaxPrice2 }}" aria-valuemin="0" aria-valuemax="100"
-                        style="width: {{ $progressMaxPrice2 }}%;">
-                    </div>
-                </div>
-            </div>
-            <!--end card body-->
-        </div>
-
-        <div class="card">
-            <div class="card-body">
-                <div class="mb-4">
-                    <span
-                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
                     <h5 class="truncate card-title font-prompt">ยอดเงิน</h5>
                 </div>
 
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-3xl font-medium text-default-800">{{ number_format($totalAmnt2OfDate, 3, '.', ',') }}
+                <div class="mb-2">
+                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($totalAmnt2OfDate, 3,
+                        '.', ',') }}
                         <span class="text-sm"> MB.</span>
                     </h2>
-                    <span class="flex items-center">
-                        <span class="text-sm text-default-400">{{ number_format($progressMaxPrice2, 0) }}%</span>
-                        @if ($progressMaxPrice2 > 91)
-                        <i class="fa-solid fa-arrow-down text-success ms-2"></i>
-                        @else
-                        <i class="fa-solid fa-arrow-up text-danger ms-2"></i>
-                        @endif
-                    </span>
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold"><span class="text-lg text-green-900 font-anuphan"> {{
+                                number_format($sumPriceฺFresh, 0,
+                                '.', ',') }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">ซื้อสด</p>
+                    </div>
+                    <div class="w-[1px] h-8 bg-default-400"></div>
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold"><span class="text-lg text-red-800 font-anuphan"> {{
+                                number_format($sumPriceฺBelieve, 0,
+                                '.', ',') }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">ซื้อเชื่อ</p>
+                    </div>
                 </div>
 
                 <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
-                    <div class="flex flex-col justify-center overflow-hidden rounded-full bg-warning" role="progressbar"
-                        aria-valuenow="{{ $progressMaxPrice2 }}" aria-valuemin="0" aria-valuemax="100"
-                        style="width: {{ $progressMaxPrice2 }}%;">
+                    <div class="flex flex-col justify-center overflow-hidden rounded-full bg-blue" role="progressbar"
+                        aria-valuenow="{{$progressMaxPrice2}}" aria-valuemin="0" aria-valuemax="100"
+                        style="width: {{$progressMaxPrice2}}%;">
                     </div>
                 </div>
             </div>
             <!--end card body-->
         </div>
 
+        <div class="card">
+            <div class="card-body">
+                <div class="mb-4">
+                    <span class="flex items-center float-end">
+                        <span class="flex items-center">
+                            <span class="text-sm text-default-400">{{ number_format($progressFresh, 0) }}%</span>
+                            @if ($progressFresh < 70) <i class="fa-solid fa-arrow-down text-success ms-2">
+                                </i>
+                                @else
+                                <i class="fa-solid fa-arrow-up text-danger ms-2"></i>
+                                @endif
+                        </span>
+                    </span>
+                    <h5 class="truncate card-title font-prompt">เงินสด</h5>
+                </div>
+
+                <div class="mb-2">
+                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($current_balanceMB, 3,
+                        '.', ',') }}
+                        <span class="text-sm"> MB.</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold"><span class="text-sm text-green-900 font-anuphan"> {{
+                                number_format($previous_balance, 2,
+                                '.', ',') }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">ยอดยกมา</p>
+                    </div>
+                    <div class="w-[1px] h-8 bg-default-400"></div>
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold"><span class="text-sm text-red-800 font-anuphan"> {{
+                                number_format($receive_amount, 0,
+                                '.', ',') }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">ยอดรับเข้า</p>
+                    </div>
+                </div>
+
+                <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
+                    <div class="flex flex-col justify-center overflow-hidden rounded-full bg-yellow" role="progressbar"
+                        aria-valuenow="{{$progressFresh}}" aria-valuemin="0" aria-valuemax="100"
+                        style="width: {{$progressFresh}}%;">
+                    </div>
+                </div>
+            </div>
+            <!--end card body-->
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <div class="mb-4">
+                    <span class="flex items-center float-end">
+                        <span class="flex items-center">
+                            <span class="text-sm text-default-400">{{ number_format($progressBalance, 0) }}%</span>
+                            @if ($progressBalance < 30) 
+                            <i class="fa-solid fa-arrow-down text-danger ms-2"></i>
+                                @else
+                                <i class="fa-solid fa-arrow-up text-success ms-2"></i>
+                                @endif
+                        </span>
+                    </span>
+                    <h5 class="truncate card-title font-prompt">เงินสดคงเหลือ</h5>
+                </div>
+
+                <div class="mb-2">
+                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($ฺfreshBalance, 3,
+                        '.', ',') }}
+                        <span class="text-sm"> MB.</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold"><span class="text-lg text-green-900 font-anuphan"> {{
+                                number_format($sumPriceฺFresh, 0,
+                                '.', ',') }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">จ่ายออก</p>
+                    </div>
+                    <div class="w-[1px] h-8 bg-default-400"></div>
+                    <div class="mx-6 text-center">
+                        <p class="text-xl font-medium font-bold"><span class="text-sm text-red-800 font-anuphan"> </span></p>
+                        <p class="text-sm text-default-500 font-anuphan"></p>
+                    </div>
+                </div>
+
+                <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
+                    <div class="flex flex-col justify-center overflow-hidden rounded-full bg-red" role="progressbar"
+                        aria-valuenow="{{$progressBalance}}" aria-valuemin="0" aria-valuemax="100"
+                        style="width: {{$progressBalance}}%;">
+                    </div>
+                </div>
+            </div>
+            <!--end card body-->
+        </div>
 
     </div>
     <div class="page-header">
@@ -187,9 +253,11 @@
                                         optional($webappPOInv->empVendor)->VendorName }}
                                     </td>
                                     <td class="p-3 border">{{$webappPOInv->VendorCarID}}</td>
-                                    <td class="p-3 border text-end">{{ number_format($webappPOInv->GoodIB, 0, '.', ',') }}
+                                    <td class="p-3 border text-end">{{ number_format($webappPOInv->GoodIB, 0, '.', ',')
+                                        }}
                                     </td>
-                                    <td class="p-3 border text-end">{{ number_format($webappPOInv->GoodOB, 0, '.', ',') }}
+                                    <td class="p-3 border text-end">{{ number_format($webappPOInv->GoodOB, 0, '.', ',')
+                                        }}
                                     </td>
                                     <td class="p-3 font-bold border text-end">{{ number_format($webappPOInv->GoodNet, 0,
                                         '.', ',') }}</td>
@@ -201,22 +269,23 @@
                                         '.', ',') }}</td>
                                     <td class="p-3 text-center border">
                                         @if($webappPOInv->DocuType == 309)
-                                        <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-pink-100 text-pink-800">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-pink-100 text-pink-800">
                                             <span class="w-1.5 h-1.5 inline-block bg-pink-400 rounded-full"></span>
                                             ซื้อเชื่อ
                                         </span>
                                         @elseif($webappPOInv->DocuType == 312)
-                                        <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800">
                                             <span class="w-1.5 h-1.5 inline-block bg-green-400 rounded-full"></span>
                                             ซื้อสด
                                         </span>
                                         @else
-                                            -
+                                        -
                                         @endif
                                     </td>
 
-                                    <td
-                                        class="p-2 text-center border  min-w-[100px] max-w-[100px] relative">
+                                    <td class="p-2 text-center border  min-w-[100px] max-w-[100px] relative">
                                         <a href="#" wire:click='confirmEdit({{ $webappPOInv->POInvID  }})'>
                                             <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
                                                 style="font-size: 16px; vertical-align: middle;"></i>
@@ -380,4 +449,3 @@
         <!-- End Model ADD Palm -->
     </div>
 </div>
-

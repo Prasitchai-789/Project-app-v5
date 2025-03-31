@@ -55,12 +55,12 @@ class ReportAllLive extends Component
 
         $webappPOInvQuery = WebappPOInv::whereDate('DocuDate', $this->selectedDate)->get();
 
-        $this->FFBRemain = (int) Production::whereDate('Date', $this->subDate)->value('FFBRemain') ?? 0;
+        $this->FFBRemain = (int) Production::whereDate('Date', $this->subDate)->value('FFBRemain') * 1000 ?? 0;
         // นับจำนวน Item ที่ไม่มีค่า Amnt2
         $this->ItemOfDate = $webappPOInvQuery->whereNull('Amnt2')->count();
 
         // คำนวณค่าต่าง ๆ จาก Collection ลดการ Query ซ้ำ
-        $this->totalPalmOfDate = $webappPOInvQuery->sum('GoodNet') + $this->FFBRemain;
+        $this->totalPalmOfDate = $webappPOInvQuery->sum('GoodNet') + ($this->FFBRemain);
         $this->sumPalms = $webappPOInvQuery->sum('GoodNet');
 
         $this->sumPickup = CountTrainHD::whereDate('created_at', $this->selectedDate)->sum('CTAmnt') ?? 0;

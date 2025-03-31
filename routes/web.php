@@ -26,6 +26,8 @@ use App\Http\Controllers\Dashboard\TableTotalPalmController;
 use App\Http\Controllers\HRE\IdCardController;
 use App\Http\Controllers\HRE\StockHREController;
 use App\Http\Controllers\test\DataTableController;
+use App\Livewire\ACC\ReceivePriceTable;
+use App\Livewire\ACC\ReceivePriceLive;
 
 Route::get('/', function () {
     return view('welcome');
@@ -71,6 +73,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM']], function () 
     Route::get('/material', [StockHREController::class, 'material'])->name('material');
     Route::get('/stock-report', [StockHREController::class, 'stockReport'])->name('stock-report');
     Route::get('/stock-card', [StockHREController::class, 'stockCard'])->name('stock-card');
+    Route::get('/show/employee', [Employee::class, 'showEmployee'])->name('show/employee');
 });
 
 //-------- RPO ------//
@@ -93,6 +96,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user-RPO|user-MA
 //-------- ACC ------//
 Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-ACC|user-ACC|admin-RPO']], function () {
     Route::get('/purchase-price', [PurchasePriceController::class, 'purchasePrice'])->name('purchase-price');
+    Route::get('/receive-price', [PurchasePriceController::class, 'receivePrice'])->name('receive-price');
 });
 
 
@@ -126,3 +130,4 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user|admin-QMR|u
 
 Route::get('/table-user', [DataTableController::class, 'dataTable'])->name('table-user');
 Route::get('/employee/table', [DataTableController::class, 'employeeTable'])->name('employee/table');
+

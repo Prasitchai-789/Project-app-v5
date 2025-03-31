@@ -16,4 +16,8 @@ class Employee extends Controller
     {
         return view('hre.time-log-index');
     }
+    public function showEmployee()
+    {
+        return view('hre.show-employee-index');
+    }
 }
