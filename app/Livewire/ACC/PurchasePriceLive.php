@@ -188,10 +188,11 @@ class PurchasePriceLive extends Component
             $this->receive_amount = 0;
             $this->current_balance = 0;
         }
+        $sumPriceReceive = $this->previous_balance + $this->receive_amount;
 
         $this->ฺfreshBalance = (($this->current_balance ) - $this->sumPriceฺFresh)/1000000;
 
-        $this->progressFresh = ($this->sumPriceฺFresh > 0) ? ($this->sumPriceฺFresh / $this->current_balance) * 100 : 0;
+        $this->progressFresh = ($this->sumPriceฺFresh > 0) ? ($this->sumPriceฺFresh / $sumPriceReceive) * 100 : 0;
         $this->progressBalance = ($this->current_balance > 0) ? 100 -  $this->progressFresh : 0;
 
         // โหลดข้อมูลที่จำเป็น

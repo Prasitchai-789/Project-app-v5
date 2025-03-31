@@ -122,9 +122,9 @@
                 </div>
 
                 <div class="mb-2">
-                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($current_balanceMB, 3,
+                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($sumPriceฺFresh, 0,
                         '.', ',') }}
-                        <span class="text-sm"> MB.</span>
+                        <span class="text-sm font-anuphan"> บาท</span>
                     </h2>
                 </div>
 
@@ -171,9 +171,9 @@
                 </div>
 
                 <div class="mb-2">
-                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($ฺfreshBalance, 3,
+                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($current_balance, 0,
                         '.', ',') }}
-                        <span class="text-sm"> MB.</span>
+                        <span class="text-sm"> บาท</span>
                     </h2>
                 </div>
 
@@ -242,9 +242,11 @@
                                 <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
                                     <td class="p-3 text-center border">{{ ($webappPOInvs->firstItem() + $loop->index) }}
                                     </td>
-                                    <td class="p-3 border">{{
+                                    <td class="p-3 border">
+                                        {{-- {{
                                         \Carbon\Carbon::parse($webappPOInv->DocuDate)->locale('th')->translatedFormat('d/m/Y')
-                                        }}</td>
+                                        }} --}}
+                                    </td>
                                     <td class="p-3 border">{{$webappPOInv->BillID}}</td>
                                     <td class="p-3 border">
                                         {{ optional($webappPOInv->empVendor)->VendorTitle ?
