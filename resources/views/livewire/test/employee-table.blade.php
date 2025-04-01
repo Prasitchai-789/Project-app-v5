@@ -1,4 +1,5 @@
-<div class="container px-4 py-6 mx-auto">
+<div>
+    @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายทรัพยากรบุคคล', 'title' => 'ตารางข้อมูลพนักงาน'])
     <!-- Search Input -->
     <div class="mb-4">
         <input type="text" wire:model.debounce.300ms="search" placeholder="Search..."
@@ -12,7 +13,7 @@
                 <thead class="text-center bg-gray-200">
                     <tr>
                         <th wire:click="sortBy('EmpCode')"
-                            class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
+                            class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md  min-w-[150px] max-w-[150px]">
                             รหัสพนักงาน
                             @if($sortField === 'EmpCode')
                             {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
@@ -20,7 +21,7 @@
                         </th>
                         <th wire:click="sortBy('EmpName')"
                             class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
-                            ชื่อ
+                            ชื่อ - นามสกุล
                             @if($sortField === 'EmpName')
                             {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
                             @endif
@@ -50,7 +51,7 @@
                 <tbody class="bg-white divide-y divide-gray-200">
                     @forelse($employees as $employee)
                     <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
-                        <td class="px-6 py-4 whitespace-nowrap">
+                        <td class="px-6 py-4 whitespace-nowrap min-w-[150px] max-w-[150px]">
                             <div class="text-sm font-medium">{{ $employee->EmpCode }}</div>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
@@ -112,97 +113,6 @@
                 </tbody>
             </table>
         </div>
-        <!-- Pagination -->
-        {{-- <div class="flex items-center justify-between px-6 py-3 border-t border-gray-200 bg-gray-50">
-            <div class="flex justify-between flex-1 sm:hidden">
-                @if($employees->onFirstPage())
-                <span class="px-3 py-1 text-sm font-medium text-gray-400 bg-gray-100 rounded-md cursor-not-allowed">
-                    Previous
-                </span>
-                @else
-                <button wire:click="previousPage"
-                    class="px-3 py-1 text-sm font-medium text-gray-700 bg-white rounded-md hover:bg-gray-50">
-                    Previous
-                </button>
-                @endif
-
-                @if($employees->hasMorePages())
-                <button wire:click="nextPage"
-                    class="px-3 py-1 ml-3 text-sm font-medium text-gray-700 bg-white rounded-md hover:bg-gray-50">
-                    Next
-                </button>
-                @else
-                <span
-                    class="px-3 py-1 ml-3 text-sm font-medium text-gray-400 bg-gray-100 rounded-md cursor-not-allowed">
-                    Next
-                </span>
-                @endif
-            </div>
-
-            <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-                <div>
-                    <p class="text-sm text-gray-700">
-                        Showing
-                        <span class="font-medium">{{ $employees->firstItem() }}</span>
-                        to
-                        <span class="font-medium">{{ $employees->lastItem() }}</span>
-                        of
-                        <span class="font-medium">{{ $employees->total() }}</span>
-                        results
-                    </p>
-                </div>
-                <div>
-                    <nav class="relative z-0 inline-flex -space-x-px rounded-md shadow-sm" aria-label="Pagination">
-                        <!-- Previous Page Link -->
-                        @if($employees->onFirstPage())
-                        <span aria-disabled="true" aria-label="Previous">
-                            <span
-                                class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-300 bg-white border border-gray-300 cursor-not-allowed rounded-l-md"
-                                aria-hidden="true">
-                                &laquo;
-                            </span>
-                        </span>
-                        @else
-                        <button wire:click="previousPage" aria-label="Previous"
-                            class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50">
-                            &laquo;
-                        </button>
-                        @endif
-
-                        <!-- Page Links -->
-                        @foreach($employees->getUrlRange(1, $employees->lastPage()) as $page => $url)
-                        @if($page == $employees->currentPage())
-                        <span aria-current="page"
-                            class="relative z-10 inline-flex items-center px-4 py-2 text-sm font-medium text-blue-600 border border-blue-500 bg-blue-50">
-                            {{ $page }}
-                        </span>
-                        @else
-                        <button wire:click="gotoPage({{ $page }})"
-                            class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 hover:bg-gray-50">
-                            {{ $page }}
-                        </button>
-                        @endif
-                        @endforeach
-
-                        <!-- Next Page Link -->
-                        @if($employees->hasMorePages())
-                        <button wire:click="nextPage" aria-label="Next"
-                            class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50">
-                            &raquo;
-                        </button>
-                        @else
-                        <span aria-disabled="true" aria-label="Next">
-                            <span
-                                class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-300 bg-white border border-gray-300 cursor-not-allowed rounded-r-md"
-                                aria-hidden="true">
-                                &raquo;
-                            </span>
-                        </span>
-                        @endif
-                    </nav>
-                </div>
-            </div>
-        </div> --}}
         <div class="flex items-center justify-between px-2 mb-4 border-t border-gray-200 bg-gray-50">
             {{ $employees->links('vendor.livewire.custom-pagination') ?? '' }}
         </div>

@@ -16,6 +16,21 @@ use App\Models\Location\Province;
 class EmployeeLive extends Component
 {
     use WithPagination;
+
+    public $perPage = 10;
+    public $search = '';
+    public $sortField = 'EmpName';
+    public $sortDirection = 'asc';
+
+    public function sortBy($field)
+    {
+        if ($this->sortField === $field) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortField = $field;
+            $this->sortDirection = 'asc';
+        }
+    }
     protected $paginationTheme = 'tailwind';
     protected $listeners = ['deleteConfirmed' => 'deleteItem'];
     public $edit = false;
@@ -169,7 +184,18 @@ class EmployeeLive extends Component
             });
         }
 
-        $employees = $query->orderBy('EmpID', 'ASC')->paginate(10);
+        // $employees = $query->orderBy('EmpID', 'ASC')->paginate(10);
+        $employees = Employee::query()
+        ->when($this->search, function ($query) {
+            $query->where(function ($query) {
+                $query->where('EmpName', 'like', '%'.$this->search.'%')
+                    ->orWhere('EmpCode', 'like', '%'.$this->search.'%')
+                    ->orWhere('Position', 'like', '%'.$this->search.'%')
+                    ->orWhere('IDCardNumber', 'like', '%'.$this->search.'%');
+            });
+        })
+        ->orderBy($this->sortField, $this->sortDirection)
+        ->paginate($this->perPage);
 
         $depts = WebappDept::orderBy('DeptID', 'ASC')->get();
         $EmpTitles = EmpTitle::orderBy('EmpTitleID', 'ASC')->get();
@@ -199,6 +225,9 @@ class EmployeeLive extends Component
 
         $TotalEmps = $employees->total();
         $FemaleCount = $TotalEmps - $MaleCount;
+
+
+
         return view('livewire.hre.employee-live', [
             'employees' => $employees,
             'depts' => $depts,
@@ -267,7 +296,7 @@ class EmployeeLive extends Component
                 'Email' => 'nullable',
                 'Tel' => 'nullable',
                 // 'Image' => 'image|max:1024',
-                // 'Status' => 'nullable',
+                'Status' => 'nullable',
             ]
         );
 
@@ -304,12 +333,12 @@ class EmployeeLive extends Component
 
     public function confirmEdit($id)
     {
+        $this->updateId = $id;
         $this->showModal = true;
         $this->edit = true;
-        $this->updateId = $id;
         $this->resetInputFields();
         $this->updated();
-        $employee = Employee::find($id);
+        $employee = Employee::where('EmpID', $id)->first();
         $this->EmpCode = $employee->EmpCode;
         $this->EmpTitle = $employee->EmpTitle;
         $this->EmpName = $employee->EmpName;

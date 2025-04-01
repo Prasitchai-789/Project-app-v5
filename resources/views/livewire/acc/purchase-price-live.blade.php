@@ -131,7 +131,7 @@
                 <div class="flex items-center justify-between mb-4">
                     <div class="mx-6 text-center">
                         <p class="text-xl font-medium font-bold"><span class="text-sm text-green-900 font-anuphan"> {{
-                                number_format($previous_balance, 2,
+                                number_format($previous_balance, 0,
                                 '.', ',') }}</span></p>
                         <p class="text-sm text-default-500 font-anuphan">ยอดยกมา</p>
                     </div>
@@ -153,14 +153,14 @@
             </div>
             <!--end card body-->
         </div>
-        
+
         <div class="card">
             <div class="card-body">
                 <div class="mb-4">
                     <span class="flex items-center float-end">
                         <span class="flex items-center">
                             <span class="text-sm text-default-400">{{ number_format($progressBalance, 0) }}%</span>
-                            @if ($progressBalance < 30) 
+                            @if ($progressBalance < 30)
                             <i class="fa-solid fa-arrow-down text-danger ms-2"></i>
                                 @else
                                 <i class="fa-solid fa-arrow-up text-success ms-2"></i>
