@@ -9,17 +9,20 @@ use App\Models\WIN\EmpTitle;
 use App\Models\WIN\Religion;
 use Livewire\WithPagination;
 use App\Models\WIN\Education;
+use Livewire\WithFileUploads;
 use App\Models\WIN\WebappDept;
 use App\Models\Location\WebCity;
 use App\Models\Location\Province;
+use Illuminate\Support\Facades\Storage;
 
 class EmployeeLive extends Component
 {
     use WithPagination;
+    use WithFileUploads;
 
     public $perPage = 10;
     public $search = '';
-    public $sortField = 'EmpName';
+    public $sortField = 'EmpID';
     public $sortDirection = 'asc';
 
     public function sortBy($field)
@@ -39,47 +42,67 @@ class EmployeeLive extends Component
     public $deleteId;
     public $updateId;
     public $ProvinceID;
-    public
-        $EmpID,
-        $viewEmployee_id = "",
-        $IDCardNumber,
-        $EmpCode,
-        $EmpTitle,
-        $sex,
-        $EmpName,
-        $Position,
-        $DeptID,
-        $DeptName,
-        $BeginWorkDate,
-        $BirthDay,
-        $EduID,
-        $EduName,
-        $ReligionID,
-        $ReligionName,
-        $Address,
-        $SubDistID,
-        $SubDistName,
-        $DistID,
-        $DistrictID = "",
-        $DistName,
-        $ProvinceName,
-        $ZipCode,
-        $Image,
-        $Status = "",
-        $Email,
-        $Title,
-        $age,
-        $Yearofservice,
-        $CodeDistricts,
-        $CodeSubDistricts,
-        $FilterEmp,
-        $Company,
-        $FilterCompany,
-        $FilterStatus,
-        $Tel;
+    public $EmpID;
+    public $viewEmployee_id = "";
+    public $IDCardNumber;
+    public $EmpCode;
+    public $EmpTitle;
+    public $sex;
+    public $EmpName;
+    public $Position;
+    public $DeptID;
+    public $DeptName;
+    public $BeginWorkDate;
+    public $BirthDay;
+    public $EduID;
+    public $EduName;
+    public $ReligionID;
+    public $ReligionName;
+    public $Address;
+    public $SubDistID;
+    public $SubDistName;
+    public $DistID;
+    public $DistrictID = "";
+    public $DistName;
+    public $ProvinceName;
+    public $ZipCode;
+    public $Image;
+    public $Status = "";
+    public $Email;
+    public $Title;
+    public $age;
+    public $Yearofservice;
+    public $CodeDistricts;
+    public $CodeSubDistricts;
+    public $FilterEmp;
+    public $Company;
+    public $FilterCompany;
+    public $FilterStatus;
+    public $Tel;
     public $provinceID;
     public $districtID;
+    public $Ban;
+    public $Ethnicity;
+    public $Nationality;
+    public $BloodGroup;
+    public $FamilyMembers;
+    public $Latitude;
+    public $Longitude;
+    public $Out;
+    public $FamilyName;
+    public $oldImage;
 
+    public $currentStep = 1;
+
+    public function prevStep()
+    {
+        $this->currentStep--;
+    }
+
+    public function goToStep($step)
+    {
+        $this->currentStep = $step;
+    }
 
     public bool $isLoading = false;
 
@@ -97,28 +120,72 @@ class EmployeeLive extends Component
     }
 
     protected $rules = [
-        // 'EmpID' => 'required',
-        // 'IDCardNumber' => 'required',
-        // 'EmpCode' => 'required',
-        // 'EmpTitle' => 'required',
-        // 'EmpName' => 'required',
-        // 'Position' => 'required',
-        // 'DeptID' => 'required',
-        // 'BeginWorkDate' => 'required',
-        // 'BirthDay' => 'required',
-        // 'EduID' => 'required',
-        // 'ReligionID' => 'required',
-        // 'Address' => 'required',
-        // 'SubDistID' => 'required',
-        // 'DistID' => 'required',
-        // 'ProvinceID' => 'required',
-        // 'ZipCode' => 'required',
-        // // 'Image' => 'required',
-        // 'Status' => 'required',
-        // 'Email' => 'required',
-        // 'Tel' => 'required',
-        // 'Company' => 'required',
+        'EmpID' => 'required',
+        'IDCardNumber' => 'required',
+        'EmpCode' => 'required',
+        'EmpTitle' => 'required',
+        'EmpName' => 'required',
+        'Position' => 'required',
+        'DeptID' => 'required',
+        'BeginWorkDate' => 'required',
+        'BirthDay' => 'required',
+        'EduID' => 'required',
+        'ReligionID' => 'required',
+        'Address' => 'required',
+        'SubDistID' => 'required',
+        'DistID' => 'required',
+        'ProvinceID' => 'required',
+        'ZipCode' => 'required',
+        // 'Image' => 'required',
+        'Status' => 'required',
+        'Email' => 'required',
+        'Tel' => 'required',
+        'Company' => 'required',
+        'Ban' => 'required',
+        'Ethnicity' => 'required',
+        'Nationality' => 'required',
+        'BloodGroup' => 'required',
     ];
+    public function validateStep()
+    {
+        if ($this->currentStep === 1) {
+            $this->validate([
+
+                'EmpTitle' => 'required',
+                'EmpName' => 'required',
+                'IDCardNumber' => 'required',
+                'BirthDay' => 'required|date',
+                'EduID' => 'required',
+                'ReligionID' => 'required',
+                'Ethnicity' => 'required',
+                'Nationality' => 'required',
+                'BloodGroup' => 'required',
+            ]);
+        } elseif ($this->currentStep === 2) {
+            $this->validate([
+                'Company' => 'required',
+                'EmpCode' => 'required',
+                'BeginWorkDate' => 'required',
+                'Position' => 'required',
+                'DeptID' => 'required',
+            ]);
+        } elseif ($this->currentStep === 3) {
+            $this->validate([
+                'Ban' => 'required',
+                'Address' => 'required',
+                'ProvinceID' => 'required',
+                'DistID' => 'required',
+                'SubDistID' => 'required',
+                'ZipCode' => 'required',
+            ]);
+        }
+    }
+    public function nextStep()
+    {
+        $this->validateStep();
+        $this->currentStep++;
+    }
+
     public function updated()
     {
         $ProvinceID = $this->ProvinceID;
@@ -186,16 +253,16 @@ class EmployeeLive extends Component
 
         // $employees = $query->orderBy('EmpID', 'ASC')->paginate(10);
         $employees = Employee::query()
-        ->when($this->search, function ($query) {
-            $query->where(function ($query) {
-                $query->where('EmpName', 'like', '%'.$this->search.'%')
-                    ->orWhere('EmpCode', 'like', '%'.$this->search.'%')
-                    ->orWhere('Position', 'like', '%'.$this->search.'%')
-                    ->orWhere('IDCardNumber', 'like', '%'.$this->search.'%');
-            });
-        })
-        ->orderBy($this->sortField, $this->sortDirection)
-        ->paginate($this->perPage);
+            ->when($this->search, function ($query) {
+                $query->where(function ($query) {
+                    $query->where('EmpName', 'like', '%' . $this->search . '%')
+                        ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
+                        ->orWhere('Position', 'like', '%' . $this->search . '%')
+                        ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
+                });
+            })
+            ->orderBy($this->sortField, $this->sortDirection)
+            ->paginate($this->perPage);
 
         $depts = WebappDept::orderBy('DeptID', 'ASC')->get();
         $EmpTitles = EmpTitle::orderBy('EmpTitleID', 'ASC')->get();
@@ -271,6 +338,17 @@ class EmployeeLive extends Component
         $this->ZipCode = '';
         $this->Email = '';
         $this->Tel = '';
+        $this->Ban = '';
+        $this->Nationality = '';
+        $this->Ethnicity = '';
+        $this->BloodGroup = '';
+        $this->FamilyMembers = '';
+        $this->Latitude = '';
+        $this->Longitude = '';
+        $this->Out = '';
+        $this->FamilyName = '';
+        $this->oldImage = '';
+
     }
     public function saveEmployee()
     {
@@ -293,20 +371,43 @@ class EmployeeLive extends Component
                 'DistID' => 'required',
                 'SubDistID' => 'required',
                 'ZipCode' => 'required',
+                'Ban' => 'required',
+                'Nationality' => 'required',
+                'Ethnicity' => 'required',
+                'BloodGroup' => 'nullable',
+                'FamilyMembers' => 'nullable',
+                'Latitude' => 'nullable',
+                'Longitude' => 'nullable',
+                'Out' => 'nullable',
+                'FamilyName' => 'nullable',
                 'Email' => 'nullable',
                 'Tel' => 'nullable',
-                // 'Image' => 'image|max:1024',
+                'Image' => 'image|max:4096',
                 'Status' => 'nullable',
             ]
         );
 
         $lastEmpID = Employee::max('EmpID');
         $validatedData['EmpID'] = $lastEmpID ? $lastEmpID + 1 : 1001; // ถ้ายังไม่มีข้อมูลเริ่มที่ 1001
-        // dd($validatedData);
-        // if ($this->Image) {
-        //     $filePath = $this->Image->storeAs('Image_upload', $this->Image->getClientOriginalName(), 'public');
-        //     $validatedData['Image'] = $filePath;
-        // }
+        if ($this->Image) {
+            if ($this->Image instanceof \Illuminate\Http\UploadedFile) {
+                // ดึงชื่อไฟล์และส่วนขยาย
+                $fileName = pathinfo($this->Image->getClientOriginalName(), PATHINFO_FILENAME);
+                $extension = $this->Image->getClientOriginalExtension();
+
+                // ป้องกันชื่อซ้ำ
+                $fileName = $fileName . '_' . time() . '.' . $extension;
+
+                // บันทึกไฟล์ไปยัง storage/app/public/Image_car
+                $filePath = $this->Image->storeAs('Image_user', $fileName, 'public');
+
+                // เก็บ path เพื่อบันทึกลงฐานข้อมูล
+                $validatedData['Image'] = $filePath;
+            } else {
+                // กรณีไม่ได้อัปโหลดไฟล์ใหม่ ใช้ path เดิม
+                $validatedData['Image'] = $this->Image;
+            }
+        }
         Employee::create($validatedData);
         $this->dispatch(
             'alert',
@@ -371,7 +472,16 @@ class EmployeeLive extends Component
         $this->Status = $employee->Status;
         $this->Email = $employee->Email;
         $this->Tel = $employee->Tel;
-        $this->Image = $employee->Image;
+        $this->Company = $employee->Company;
+        $this->Ban = $employee->Ban;
+        $this->Nationality = $employee->Nationality;
+        $this->Ethnicity = $employee->Ethnicity;
+        $this->BloodGroup = $employee->BloodGroup;
+        $this->FamilyMembers = $employee->FamilyMembers;
+        $this->Latitude = $employee->Latitude;
+        $this->Longitude = $employee->Longitude;
+        $this->Out = $employee->Out;
+        $this->FamilyName = $employee->FamilyName;
     }
     public function updateEmployee()
     {
@@ -393,14 +503,48 @@ class EmployeeLive extends Component
                 'DistID' => 'required',
                 'SubDistID' => 'required',
                 'ZipCode' => 'required',
+                'Ban' => 'required',
+                'Nationality' => 'required',
+                'Ethnicity' => 'required',
+                'BloodGroup' => 'nullable',
+                'FamilyMembers' => 'nullable',
+                'Latitude' => 'nullable',
+                'Longitude' => 'nullable',
+                'Out' => 'nullable',
+                'FamilyName' => 'nullable',
                 'Email' => 'nullable',
                 'Tel' => 'nullable',
-                // 'Image' => 'image|max:1024',
-                // 'Status' => 'nullable',
+                'Image' => 'image|max:4096',
+                'Status' => 'nullable',
             ]
         );
         $employee = Employee::findOrFail($this->updateId);
         $validatedData['EmpID'] = $employee->EmpID;
+
+        $validatedData['Image'] = $this->Image;
+            if ($this->Image instanceof \Illuminate\Http\UploadedFile) {
+                // หาชื่อไฟล์เดิม
+                $oldImagePath = $this->oldImage;
+
+                // ตรวจสอบและลบไฟล์เดิม ถ้าไฟล์มีอยู่จริง
+                if ($oldImagePath && Storage::disk('public')->exists($oldImagePath)) {
+                    Storage::disk('public')->delete($oldImagePath);
+                }
+
+                // สร้างชื่อไฟล์ใหม่ให้ไม่ซ้ำ
+                $fileName =  $this->Image->getClientOriginalName(). '_' . time()  ;
+
+                // บันทึกไฟล์ใหม่ (จะเก็บที่ storage/app/public/file_upload/)
+                $filePath = $this->Image->storeAs('Image_user', $fileName, 'public');
+
+                // บันทึก path ใหม่
+                $validatedData['Image'] = $filePath;
+            } else {
+                // ใช้ไฟล์เดิม
+                $validatedData['Image'] = $this->oldImage;
+            }
+
+
         $employee->update($validatedData);
         $this->dispatch(
             'alert',
@@ -441,6 +585,9 @@ class EmployeeLive extends Component
     {
         $employee = Employee::find($this->deleteId);
         if ($employee) {
+            if ($employee->Image && Storage::disk('public')->exists($employee->Image)) {
+                Storage::disk('public')->delete($employee->Image);
+            }
             $employee->delete();
             $this->dispatch(
                 'alert',

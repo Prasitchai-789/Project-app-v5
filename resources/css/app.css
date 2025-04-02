@@ -6872,3 +6872,15 @@ Template Name: SAY
     @apply border-l-[8px] border-l-[#ff5370] border-t-0 border-r-0 border-b-0;
 }
 
+select {
+    height: 42px;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+/* หรือใช้ Tailwind variant */
+@layer components {
+    .form-select-floating {
+        @apply h-[42px] pt-4 pb-2;
+    }
+}

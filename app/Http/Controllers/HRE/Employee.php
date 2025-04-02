@@ -20,4 +20,11 @@ class Employee extends Controller
     {
         return view('hre.show-employee-index');
     }
+
+    public function employeeView($employeeViewId)
+    {
+        session(['employeeViewId' => $employeeViewId]);
+        return view('hre.employee-view-index');
+    }
+    
 }

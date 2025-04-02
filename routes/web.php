@@ -74,6 +74,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM']], function () 
     Route::get('/stock-report', [StockHREController::class, 'stockReport'])->name('stock-report');
     Route::get('/stock-card', [StockHREController::class, 'stockCard'])->name('stock-card');
     Route::get('/show/employee', [Employee::class, 'showEmployee'])->name('show/employee');
+    Route::get('/employee/view/{employeeViewId}', [Employee::class, 'employeeView'])->name('employee/view');
 });
 
 //-------- RPO ------//

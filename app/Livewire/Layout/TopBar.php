@@ -3,11 +3,12 @@
 namespace App\Livewire\Layout;
 
 use Livewire\Component;
+use App\Models\HRE\Employee;
 use Illuminate\Support\Facades\Auth;
 
 class TopBar extends Component
 {
-    public function logout() : void
+    public function logout(): void
     {
         Auth::guard('web')->logout();
         session()->invalidate();
@@ -18,6 +19,12 @@ class TopBar extends Component
 
     public function render()
     {
-        return view('livewire.layout.top-bar');
+        $employee = null;
+
+        if (Auth::guard('web')->check()) {
+            $employee = Auth::guard('web')->user()->emp;
+        }
+
+        return view('livewire.layout.top-bar', compact('employee'));
     }
 }

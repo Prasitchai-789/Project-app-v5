@@ -28,7 +28,7 @@
                             class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600">
                             <span class="sr-only">Open user menu</span>
                             <img class="w-8 h-8 rounded-full"
-                                src="/images/users/avatar-7.jpg" alt="user photo">
+                                src="{{ $employee->Image ? asset('storage/'.$employee->Image) : asset('images/users/avatar-7.jpg') }}" alt="user photo">
                         </button>
                         </x-slot>
 
@@ -38,7 +38,7 @@
                                     <div class="text-sm text-blue-900" x-data="{{ json_encode(['name' => auth()->user()->name]) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
 
                                     <div x-data="{{ json_encode(['name' => auth()->user()->email]) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
-                           
+
                             </div>
                             <hr>
                             <x-dropdown-link>

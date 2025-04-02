@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\HRE\Emp;
+use App\Models\HRE\Employee;
 use Laravel\Sanctum\HasApiTokens;
 use Laravel\Jetstream\HasProfilePhoto;
 use Spatie\Permission\Traits\HasRoles;
@@ -71,6 +72,6 @@ class User extends Authenticatable
 
     public function emp()
     {
-        return $this->belongsTo(Emp::class, 'emp_id', 'EmpID');
+        return $this->belongsTo(Employee::class, 'emp_id', 'EmpID');
     }
 }

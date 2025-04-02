@@ -87,11 +87,11 @@
                                 <div
                                     class="hs-dropdown-menu hs-dropdown-open:opacity-100 min-w-48 transition-[opacity,margin] mt-4 opacity-0 z-10 bg-white shadow-lg rounded-lg border border-default-100 p-1.5 hidden">
                                     <ul class="flex flex-col gap-1">
-                                        {{-- <li>
+                                        <li>
                                             <a class="flex items-center px-3 py-2 font-normal transition-all rounded text-default-600 hover:text-blue-400 hover:bg-default-400/10"
-                                                href="#" wire:click='confirmEdit({{ $employee->EmpID }})'>
-                                                <i class="fa-solid fa-pen-to-square me-2"></i> Edit</a>
-                                        </li> --}}
+                                                href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
+                                                <i class="fa-regular fa-eye text-primary me-2"></i> View</a>
+                                        </li>
                                         <li>
                                             <a class="flex items-center px-3 py-2 font-normal transition-all rounded text-default-600 hover:text-blue-400 hover:bg-default-400/10"
                                                 href="#" wire:click='confirmEdit({{ $employee->EmpID }})'>
@@ -131,7 +131,9 @@
             <button @click="expanded = !expanded"
                 class="flex items-center justify-between w-full px-4 py-3 text-left transition-colors hover:bg-gray-50 font-anuphan">
                 <div>
-                    <h3 class="text-gray-900"><span class="text-sm">{{ $employee->EmpCode }} </span> <span class="font-bold text-blue-800 text-md"> {{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}} </span></h3>
+                    <h3 class="text-gray-900"><span class="text-sm">{{ $employee->EmpCode }} </span> <span
+                            class="font-bold text-blue-800 text-md">
+                            {{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}} </span></h3>
                     <p class="text-sm text-gray-600">{{ $employee->Position }}</p>
                 </div>
                 <svg x-bind:class="{ 'transform rotate-180': expanded }"
@@ -221,377 +223,796 @@
         </div>
     </div>
     <!-- Model ADD Employee -->
-    <x-modal title="ข้อมูลการผลิต" wire:model="showModal" maxWidth="6xl" zIndex="20" closeModal="closeModal">
-        <form class="form " wire:submit.prevent="{{ $edit ? 'updateEmployee' : 'saveEmployee' }}" id="myForm">
-            <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-4 font-anuphan">
-                <div class="">
-                    <label for="EmpCode"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        รหัสพนักงาน
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-users-between-lines"></i>
-                        </div>
-                        <input type="text" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="EmpCode" name="EmpCode" wire:model="EmpCode" required />
-                    </div>
+    <x-modal title="ข้อมูลการผลิต" wire:model="showModal" maxWidth="2xl" zIndex="20" closeModal="closeModal">
+        <form class="form" wire:submit.prevent="{{ $edit ? 'updateEmployee' : 'saveEmployee' }}" id="myForm">
+            <!-- Stepper Navigation -->
+            <div class="flex justify-between px-4 py-3 mb-4 border-b border-default-200 font-anuphan">
+                <div class="flex items-center space-x-2">
+                    <button type="button"
+                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 1 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
+                        wire:click="goToStep(1)">1</button>
+                    <span>ข้อมูลส่วนตัว</span>
                 </div>
-                <div class="">
-                    <label for="EmpTitle"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        คำนำหน้า
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <select type="text"
-                            class="font-semibold text-blue-900 form-select rounded-s-none focus:ring-blue-500 focus:border-blue-500"
-                            id="EmpTitle" name="EmpTitle" wire:model="EmpTitle" required>
-                            <option selected value="">เลือก...</option>
-                            @foreach ($EmpTitles as $EmpTitle)
-                            <option value="{{ $EmpTitle->EmpTitleID }}" {{ old('EmpTitleID')==$EmpTitle->
-                                EmpTitleID ? 'selected' : '' }}>
-                                {{ $EmpTitle->EmpTitleName }}
-                            </option>
-                            @endforeach
-                        </select>
-                    </div>
-
+                <div class="flex items-center space-x-2">
+                    <button type="button"
+                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 2 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
+                        wire:click="goToStep(2)">2</button>
+                    <span>ข้อมูลการทำงาน</span>
                 </div>
-                <div class="sm:col-span-1 md:col-span-2">
-                    <label for="EmpName"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        ชื่อ-นามสกุล
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-user"></i>
-                        </div>
-                        <input type="text" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="EmpName" name="EmpName" wire:model="EmpName" required />
-                    </div>
+                <div class="flex items-center space-x-2">
+                    <button type="button"
+                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 3 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
+                        wire:click="goToStep(3)">3</button>
+                    <span>ที่อยู่</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button type="button"
+                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 4 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
+                        wire:click="goToStep(4)">4</button>
+                    <span>ข้อมูลติดต่อ</span>
                 </div>
             </div>
-            <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-4 font-anuphan">
-                <div class="">
-                    <label for="IDCardNumber"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        เลขที่บัตรประชาชน
-                    </label>
+
+            <!-- Step 1: Personal Information -->
+            <div x-show="$wire.currentStep === 1" class="p-4">
+                <!-- แถวที่ 1 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3 font-anuphan">
+                    <!-- คำนำหน้า -->
+                    <div class="flex items-stretch">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-circle-user"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <select id="EmpTitle" name="EmpTitle" wire:model="EmpTitle" required class="form-select-floating  h-[42px] rounded-s-none rounded-md block px-2.5 pb-2.5 pt-2.5 w-full text-sm text-gray-900 bg-transparent
+                                         border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                <option selected value="">เลือก...</option>
+                                @foreach ($EmpTitles as $title)
+                                <option value="{{ $title->EmpTitleID }}">{{ $title->EmpTitleName }}</option>
+                                @endforeach
+                            </select>
+                            <label for="EmpTitle"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                คำนำหน้า <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('EmpTitle') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- ชื่อ-นามสกุล -->
+                    <div class="flex col-span-2">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-circle-user"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="EmpName" name="EmpName" wire:model="EmpName" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="EmpName"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                ชื่อ-นามสกุล <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('EmpName') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <!-- แถวที่ 2 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                    <!-- เลขที่บัตรประชาชน -->
                     <div class="flex">
                         <div
                             class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                             <i class="fa-solid fa-id-card"></i>
                         </div>
-                        <input type="text" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="IDCardNumber" name="IDCardNumber" wire:model="IDCardNumber" required />
+                        <div class="relative flex-1">
+                            <input type="text" id="IDCardNumber" name="IDCardNumber" wire:model="IDCardNumber" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
+                                placeholder=" " />
+                            <label for="IDCardNumber"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                เลขที่บัตรประชาชน <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('IDCardNumber') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
                     </div>
-                </div>
-                <div class="">
-                    <label for="BirthDay"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        วันเกิด
-                    </label>
+
+                    <!-- วันเกิด -->
                     <div class="flex">
                         <div
                             class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                             <i class="fa-solid fa-cake-candles"></i>
                         </div>
-                        <input type="date" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="BirthDay" name="BirthDay" wire:model="BirthDay" required />
+                        <div class="relative flex-1">
+                            <input type="date" id="BirthDay" name="BirthDay" wire:model="BirthDay" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="BirthDay"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                วันเกิด <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('BirthDay') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
-                <div class="">
-                    <label for="EduID" class="block mb-2 text-sm font-medium text-gray-900 ">
-                        วุฒิการศึกษา
-                    </label>
-                    <div class="flex">
+
+                <!-- แถวที่ 3 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                    <!-- วุฒิการศึกษา -->
+                    <div class="flex items-stretch">
                         <div
                             class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                             <i class="fa-solid fa-user-graduate"></i>
                         </div>
-                        <select type="text"
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="EduID" name="EduID" wire:model="EduID" required>
-                            <option selected value="">เลือก...</option>
-                            @foreach ($Educations as $Education)
-                            <option value="{{ $Education->EduID }}" {{ old('EduID')==$Education->
-                                EduID ? 'selected' : '' }}>
-                                {{ $Education->EduName }}
-                            </option>
-                            @endforeach
-                        </select>
+                        <div class="relative flex-1">
+                            <select id="EduID" name="EduID" wire:model="EduID" required
+                                class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                <option selected value="">เลือก...</option>
+                                @foreach ($Educations as $edu)
+                                <option value="{{ $edu->EduID }}">{{ $edu->EduName }}</option>
+                                @endforeach
+                            </select>
+                            <label for="EduID"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                วุฒิการศึกษา <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('EduID') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
                     </div>
-                </div>
-                <div class="">
-                    <label for="ReligionID"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        ศาสนา
-                    </label>
-                    <div class="flex">
+
+                    <!-- ศาสนา -->
+                    <div class="flex items-stretch">
                         <div
                             class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                             <i class="fa-solid fa-hands-praying"></i>
                         </div>
-                        <select type="text"
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="ReligionID" name="ReligionID" wire:model="ReligionID" required>
-                            <option selected value="">เลือก...</option>
-                            @foreach ($Religions as $Religion)
-                            <option value="{{ $Religion->ReligionID }}" {{ old('ReligionID')==$Religion->
-                                ReligionID ? 'selected' : '' }}>
-                                {{ $Religion->ReligionName }}
-                            </option>
-                            @endforeach
-                        </select>
+                        <div class="relative flex-1">
+                            <select id="ReligionID" name="ReligionID" wire:model="ReligionID" required
+                                class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                <option selected value="">เลือก...</option>
+                                @foreach ($Religions as $religion)
+                                <option value="{{ $religion->ReligionID }}">{{ $religion->ReligionName }}</option>
+                                @endforeach
+                            </select>
+                            <label for="ReligionID"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                ศาสนา <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('ReligionID') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
                     </div>
+                </div>
+
+                <!-- แถวที่ 4 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3 font-anuphan">
+                    <!-- เชื้อชาติ -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="Position" name="Ethnicity" wire:model="Ethnicity" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="Ethnicity"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                เชื้อชาติ <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('Ethnicity') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- สัญชาติ -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="Nationality" name="Nationality" wire:model="Nationality" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
+                                placeholder=" " />
+                            <label for="Nationality"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                สัญชาติ <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('Nationality') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- กรุ๊ปเลือด -->
+                    <div class="flex items-stretch">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-tint"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <select id="BloodGroup" name="BloodGroup" wire:model="BloodGroup"
+                                class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                <option selected value="">เลือก...</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="O">O</option>
+                                <option value="AB">AB</option>
+                            </select>
+                            <label for="BloodGroup"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                กรุ๊ปเลือด <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('BloodGroup') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 mb-3 md:grid-cols-1 font-anuphan">
+                    <div class="">
+                        <div class="flex">
+                            <span class="inline-flex items-center justify-center px-4 text-sm text-gray-900 bg-gray-100 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
+                                <i class="w-4 h-4 text-gray-500 fa-solid fa-cloud-arrow-up"></i>
+                                <p class="ml-4 whitespace-nowrap">Choose File</p>
+                            </span>
+                            <input class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none rounded-s-none"
+                            aria-describedby="file_input_help" id="Image" type="file" name="Image" wire:model="Image">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ปุ่มถัดไป -->
+                <div class="flex justify-end mt-6 font-anuphan">
+                    <button type="button"
+                        class="px-6 py-2 text-white bg-blue-500 rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+                        wire:click="nextStep">
+                        ถัดไป <i class="ml-1 fas fa-arrow-right"></i>
+                    </button>
                 </div>
             </div>
 
-            <hr class="m-4 mt-2 border-t border-default-200">
-
-            <div class="grid grid-cols-1 gap-4 m-4 mt-0 mb-2 md:grid-cols-2 font-anuphan">
-                <div class="">
-                    <label for="Company"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        บริษัทที่สังกัด
-                    </label>
+            <!-- Step 2: Work Information -->
+            <div x-show="$wire.currentStep === 2" class="p-4">
+                <!-- แถวที่ 1 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-1 font-anuphan">
+                    <!-- บริษัทที่สังกัด -->
+                    <div class="flex items-stretch">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-regular fa-building"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <select id="Company" name="Company" wire:model="Company" required
+                                class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                <option selected value="">เลือก...</option>
+                                <option value="ISP">บริษัท อีสานพัฒนาอุตสาหกรรมปาล์ม จำกัด</option>
+                                <option value="MUN">บริษัท มั่นสกลการเกษตร จำกัด</option>
+                                <option value="INF">บริษัท อินฟินิตี้ มีเดีย แอนด์โปรดักส์ จำกัด</option>
+                            </select>
+                            <label for="Company"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                บริษัทที่สังกัด <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('Company') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+                <!-- แถวที่ 2 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                    <!-- รหัสพนักงาน -->
                     <div class="flex">
                         <div
                             class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-building"></i>
+                            <i class="fa-regular fa-address-card"></i>
                         </div>
-                        <input type="text" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="Company" name="Company" wire:model="Company" required />
+                        <div class="relative flex-1">
+                            <input type="text" id="EmpCode" name="EmpCode" wire:model="EmpCode" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="EmpCode"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                รหัสพนักงาน <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('EmpCode') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
                     </div>
+                    <!-- วันที่เริ่มงาน -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="date" id="BeginWorkDate" name="BeginWorkDate" wire:model="BeginWorkDate"
+                                required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
+                                placeholder=" " />
+                            <label for="BeginWorkDate"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                วันที่เริ่มงาน <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('BeginWorkDate') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+                <!-- แถวที่ 3 -->
+                <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-2 font-anuphan">
+                    <!-- ตำแหน่ง -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-regular fa-address-card"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="Position" name="Position" wire:model="Position" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="Position"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                ตำแหน่ง <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('Position') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <!-- ฝ่าย -->
+                    <div class="flex items-stretch">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-regular fa-address-card"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <select id="DeptID" name="DeptID" wire:model="DeptID" required
+                                class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                <option selected value="">เลือก...</option>
+                                @foreach ($depts as $dept)
+                                <option value="{{ $dept->DeptID }}" {{ old('DeptID')==$dept->DeptID ? 'selected' : ''
+                                    }}>
+                                    {{ $dept->DeptName }}
+                                </option>
+                                @endforeach
+                            </select>
+                            <label for="EduID"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                ฝ่าย <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('DeptID') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="col-span-3 mb-3 font-anuphan">
+                    <div class="form-check">
+                        <input class="font-semibold text-blue-900 rounded form-checkbox" type="checkbox" value=""
+                            id="invalidCheck2" required>
+                        <label class="ms-1.5" for="invalidCheck2">
+                            สถานะปฎิบัติงาน
+                        </label>
+                    </div>
+                </div>
+
+
+                <div class="flex justify-between mt-4 font-anuphan">
+                    <button type="button" class="px-4 py-2 text-gray-700 bg-gray-200 rounded" wire:click="prevStep">
+                        <i class="mr-1 fas fa-arrow-left"></i> ย้อนกลับ
+                    </button>
+                    <button type="button" class="px-4 py-2 text-white bg-blue-500 rounded" wire:click="nextStep">
+                        ถัดไป <i class="ml-1 fas fa-arrow-right"></i>
+                    </button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-4 m-4 mb-2 md:grid-cols-3 font-anuphan">
-                <div class="">
-                    <label for="Position"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        ตำแหน่ง
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-user-plus"></i>
-                        </div>
-                        <input type="text" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="Position" name="Position" wire:model="Position" required />
-                    </div>
-                </div>
-                <div class="">
-                    <label for="DeptID"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        ฝ่าย
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-network-wired"></i>
-                        </div>
-                        <select type="text"
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="DeptID" name="DeptID" wire:model="DeptID" required>
-                            <option selected value="">เลือก...</option>
-                            @foreach ($depts as $dept)
-                            <option value="{{ $dept->DeptID }}" {{ old('DeptID')==$dept->
-                                DeptID ? 'selected' : '' }}>
-                                {{ $dept->DeptName }}
-                            </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="">
-                    <label for="BeginWorkDate"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        วันที่เริ่มงาน
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-calendar-days"></i>
-                        </div>
-                        <input type="date" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="BeginWorkDate" name="BeginWorkDate" wire:model="BeginWorkDate" />
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-4 m-4 mb-2 md:grid-cols-1 font-anuphan">
-                <div class="">
-                    <label for="Address"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        ที่อยู่
-                    </label>
+            <!-- Step 3: Address Information -->
+            <div x-show="$wire.currentStep === 3" class="p-4">
+                <!-- แถวที่ 1 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                    <!-- บ้าน -->
                     <div class="flex">
                         <div
                             class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                             <i class="fa-solid fa-house"></i>
                         </div>
-                        <input type="text" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="Address" name="Address" wire:model="Address" />
+                        <div class="relative flex-1">
+                            <input type="text" id="Ban" name="Ban" wire:model="Ban" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="Ban"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                บ้าน <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('Ban') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
                     </div>
+                    <!-- เลขที่ -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="Address" name="Address" wire:model="Address" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="Address"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                เลขที่ <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('Address') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+                <!-- แถวที่ 2 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                    <!-- จังหวัด -->
+                    <div class="flex items-stretch">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <select id="ProvinceID" name="ProvinceID" wire:model="ProvinceID" wire:change="getProvinces"
+                                required
+                                class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                <option selected value="">เลือก...</option>
+                                @foreach ($Provinces as $Province)
+                                <option value="{{ $Province->ProvinceID }}" {{ old('ProvinceID')==$Province->ProvinceID
+                                    ? 'selected' : '' }}>
+                                    {{ $Province->ProvinceName }}
+                                </option>
+                                @endforeach
+                            </select>
+                            <label for="ProvinceID"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                จังหวัด <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('ProvinceID') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <!-- อำเภอ -->
+                    <div class="flex items-stretch">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <select id="DistID" name="DistID" wire:model="DistID" wire:change="getDistricts" required
+                                class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                <option selected value="">เลือก...</option>
+                                @foreach ($Districts as $District)
+                                <option value="{{ $District->DistrictID }}" {{ $District->DistrictID == $DistID ?
+                                    'selected' : '' }}>
+                                    {{ $District->DistrictName }}
+                                </option>
+                                @endforeach
+                            </select>
+                            <label for="DistID"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                อำเภอ <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('DistID') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+                <!-- แถวที่ 3 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                    <!-- ตำบล -->
+                    <div class="flex items-stretch">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <select id="SubDistID" name="SubDistID" wire:model="SubDistID" wire:change="getProvinces"
+                                required
+                                class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                <option selected value="">เลือก...</option>
+                                @foreach ($SubDistricts as $SubDistrict)
+                                <option value="{{ $SubDistrict->SubDistrictID }}" {{ $SubDistrict->SubDistrictID ==
+                                    $SubDistID ? 'selected' : '' }}>
+                                    {{ $SubDistrict->SubDistrictName }}
+                                </option>
+                                @endforeach
+                            </select>
+                            <label for="SubDistID"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                ตำบล <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('SubDistID') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <!-- รหัสไปรษณีย์ -->
+                    <div class="flex ">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="ZipCode" name="ZipCode" wire:model="ZipCode" required
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                            border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="ZipCode" class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                            scale-75 top-2 z-10 origin-[0] bg-white px-2
+                            peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                            peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                            peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                รหัสไปรษณีย์ <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        @error('ZipCode') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-4 font-anuphan">
+                    <button type="button" class="px-4 py-2 text-gray-700 bg-gray-200 rounded" wire:click="prevStep">
+                        <i class="mr-1 fas fa-arrow-left"></i> ย้อนกลับ
+                    </button>
+                    <button type="button" class="px-4 py-2 text-white bg-blue-500 rounded" wire:click="nextStep">
+                        ถัดไป <i class="ml-1 fas fa-arrow-right"></i>
+                    </button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-4 m-4 mb-2 md:grid-cols-3 font-anuphan">
-                <div class="">
-                    <label for="ProvinceID"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        จังหวัด
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-house"></i>
-                        </div>
-                        <select type="text"
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="ProvinceID" name="ProvinceID" wire:model="ProvinceID" required
-                            wire:change="getProvinces">
-                            <option selected value="">เลือก...</option>
-                            @foreach ($Provinces as $Province)
-                            <option value="{{ $Province->ProvinceID }}" {{ old('ProvinceID')==$Province->
-                                ProvinceID ? 'selected' : '' }}>
-                                {{ $Province->ProvinceName }}
-                            </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="">
-                    <label for="DistID"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        อำเภอ
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-house"></i>
-                        </div>
-                        <select type="text"
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="DistID" name="DistID" wire:model="DistID" required wire:change="getDistricts">
-                            <option selected value="">เลือก...</option>
-                            @foreach ($Districts as $District)
-                            <option value="{{ $District->DistrictID }}" {{ $District->DistrictID == $DistID ? 'selected'
-                                : '' }}>
-                                {{ $District->DistrictName }}
-                            </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label for="SubDistID"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        ตำบล
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-house"></i>
-                        </div>
-                        <select type="text"
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="SubDistID" name="SubDistID" wire:model="SubDistID" required>
-                            <option selected value="">เลือก...</option>
-                            @foreach ($SubDistricts as $SubDistrict)
-                            <option value="{{ $SubDistrict->SubDistrictID }}" {{ $SubDistrict->SubDistrictID ==
-                                $SubDistID ? 'selected' : '' }}>
-                                {{ $SubDistrict->SubDistrictName }}
-                            </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="grid grid-cols-1 gap-4 m-4 mb-2 md:grid-cols-3 font-anuphan">
-                <div class="">
-                    <label for="ZipCode"
-                        class="block mb-2 text-sm font-medium text-gray-900 ">
-                        รหัสไปรษณีย์
-                    </label>
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            @
-                        </div>
-                        <input type="text" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="ZipCode" name="ZipCode" wire:model="ZipCode" />
-                    </div>
-                </div>
-                <div class="">
-                    <label for="Email" class="block mb-2 text-sm font-medium text-gray-900 ">
-                        Email
-                    </label>
+            <!-- Step 4: Contact Information -->
+            <div x-show="$wire.currentStep === 4" class="p-4">
+                <!-- แถวที่ 1 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                    <!-- Email -->
                     <div class="flex">
                         <div
                             class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                             <i class="fa-solid fa-envelope"></i>
                         </div>
-                        <input type="email" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="Email" name="Email" wire:model="Email" />
+                        <div class="relative flex-1">
+                            <input type="email" id="Email" name="Email" wire:model="Email"
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="Email"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                Email
+                            </label>
+                        </div>
+                        @error('Email') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
                     </div>
-                </div>
-                <div class="">
-                    <label for="Tel" class="block mb-2 text-sm font-medium text-gray-900 ">
-                        เบอร์โทรศัพท์
-                    </label>
+                    <!-- เบอร์โทรศัพท์ -->
                     <div class="flex">
                         <div
                             class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                             <i class="fa-solid fa-mobile-screen-button"></i>
                         </div>
-                        <input type="text" placeholder=""
-                            class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
-                            id="Tel" name="Tel" wire:model="Tel" />
+                        <div class="relative flex-1">
+                            <input type="text" id="Tel" name="Tel" wire:model="Tel"
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="Tel"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                เบอร์โทรศัพท์
+                            </label>
+                        </div>
+                        @error('Tel') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
-            </div>
 
-            <div class="col-span-3 m-4 font-anuphan">
-                <div class="form-check">
-                    <input class="font-semibold text-blue-900 rounded form-checkbox" type="checkbox" value=""
-                        id="invalidCheck2" required>
-                    <label class="ms-1.5" for="invalidCheck2">
-                        สถานะปฎิบัติงาน
-                    </label>
+                <!-- แถวที่ 2 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                    <!-- Latitude -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="Latitude" name="Latitude" wire:model="Latitude"
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="Latitude"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                Latitude
+                            </label>
+                        </div>
+                        @error('Latitude') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <!-- Longitude -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="Longitude" name="Longitude" wire:model="Longitude"
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="Longitude"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                Longitude
+                            </label>
+                        </div>
+                        @error('Longitude') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
-            </div>
 
 
-            <div class="flex items-center justify-end px-4 py-3 mt-6 border-t gap-x-2 border-default-200">
-                {{-- <button type="button" class="text-white btn bg-primary" data-hs-overlay="#modal-employee"
-                    wire:click="closeModal">
-                    <i class="i-tabler-x me-1"></i>
-                    Close
-                </button> --}}
-                <button type="submit" class="text-white btn bg-primary" href="#">
-                    {{ $edit ? ' Update' : ' Save' }}
-                </button>
+                <hr class="mb-2 border-gray-300">
+                <div class="mb-4 font-semibold text-gray-700 text-md font-anuphan">ข้อมูลญาติ</div>
+                <!-- แถวที่ 3 -->
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                    <!-- ชื่อผู้ติดต่อ -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="FamilyName" name="FamilyName" wire:model="FamilyName"
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="FamilyName"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                ชื่อผู้ติดต่อ
+                            </label>
+                        </div>
+                        @error('FamilyName') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <!-- เบอร์โทรศัพท์ญาติ -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="FamilyMembers" name="FamilyMembers" wire:model="FamilyMembers"
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="FamilyMembers"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                เบอร์โทรศัพท์
+                            </label>
+                        </div>
+                        @error('FamilyMembers') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-4 font-anuphan">
+                    <button type="button" class="px-4 py-2 text-gray-700 bg-gray-200 rounded" wire:click="prevStep">
+                        <i class="mr-1 fas fa-arrow-left"></i> ย้อนกลับ
+                    </button>
+                    <button type="submit" class="px-4 py-2 text-white bg-green-500 rounded">
+                        {{ $edit ? 'อัปเดตข้อมูล' : 'บันทึกข้อมูล' }}
+                    </button>
+                </div>
             </div>
         </form>
     </x-modal>

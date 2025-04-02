@@ -146,7 +146,6 @@
                                     @endif
                                 </td>
                                 <td class="min-w-[90px] max-w-[90px]  flex items-center justify-end mt-2">
-                                    {{-- {{ route('car-view.index', ['carReportId' => $carReport->id]) }} --}}
                                     <a href="{{ route('car-view', ['carReportId' => $carReport->id]) }}">
                                         <i class="me-4 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
                                             style="font-size: 16px; vertical-align: middle;"></i>
