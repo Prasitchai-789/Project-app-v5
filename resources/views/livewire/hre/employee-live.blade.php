@@ -898,7 +898,7 @@
                 </div>
 
                 <!-- แถวที่ 2 -->
-                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-1 font-anuphan">
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
                     <!-- Latitude -->
                     <div class="flex">
                         <div
@@ -915,10 +915,32 @@
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                                พิกัดแผนที่
+                                Latitude
                             </label>
                         </div>
                         @error('Latitude') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <!-- Longitude -->
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="relative flex-1">
+                            <input type="text" id="Longitude" name="Longitude" wire:model="Longitude"
+                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                            <label for="Longitude"
+                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                Longitude
+                            </label>
+                        </div>
+                        @error('Longitude') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
