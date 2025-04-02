@@ -382,7 +382,7 @@ class EmployeeLive extends Component
                 'FamilyName' => 'nullable',
                 'Email' => 'nullable',
                 'Tel' => 'nullable',
-                'Image' => 'image|max:4096',
+                'Image' => 'image|max:2048',
                 'Status' => 'nullable',
             ]
         );
@@ -396,7 +396,7 @@ class EmployeeLive extends Component
                 $extension = $this->Image->getClientOriginalExtension();
 
                 // ป้องกันชื่อซ้ำ
-                $fileName = $fileName . '_' . time() . '.' . $extension;
+                $fileName =  $this->Image->getClientOriginalName();
 
                 // บันทึกไฟล์ไปยัง storage/app/public/Image_car
                 $filePath = $this->Image->storeAs('Image_user', $fileName, 'public');
@@ -482,6 +482,7 @@ class EmployeeLive extends Component
         $this->Longitude = $employee->Longitude;
         $this->Out = $employee->Out;
         $this->FamilyName = $employee->FamilyName;
+        $this->oldImage = $employee->Image;
     }
     public function updateEmployee()
     {
@@ -514,14 +515,14 @@ class EmployeeLive extends Component
                 'FamilyName' => 'nullable',
                 'Email' => 'nullable',
                 'Tel' => 'nullable',
-                'Image' => 'image|max:4096',
+                // 'Image' => 'image|max:4096',
                 'Status' => 'nullable',
             ]
         );
         $employee = Employee::findOrFail($this->updateId);
         $validatedData['EmpID'] = $employee->EmpID;
 
-        $validatedData['Image'] = $this->Image;
+        // $validatedData['Image'] = $this->Image;
             if ($this->Image instanceof \Illuminate\Http\UploadedFile) {
                 // หาชื่อไฟล์เดิม
                 $oldImagePath = $this->oldImage;
@@ -532,7 +533,7 @@ class EmployeeLive extends Component
                 }
 
                 // สร้างชื่อไฟล์ใหม่ให้ไม่ซ้ำ
-                $fileName =  $this->Image->getClientOriginalName(). '_' . time()  ;
+                $fileName =  $this->Image->getClientOriginalName();
 
                 // บันทึกไฟล์ใหม่ (จะเก็บที่ storage/app/public/file_upload/)
                 $filePath = $this->Image->storeAs('Image_user', $fileName, 'public');
