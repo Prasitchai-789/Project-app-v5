@@ -143,7 +143,14 @@
                     <div class="space-y-2">
                         <p class="font-medium">ชื่อ-นามสกุล : <span class="font-bold">{{$employee->FamilyName}}</span></p>
                         <p class="font-medium">เบอร์โทรศัพท์ : <span class="font-bold">{{$employee->FamilyMembers}}</span></p>
-                        <p class="font-medium">พิกัดแผนที่ : <span class="font-bold">{{$employee->Latitude}}</span></p>
+                        <p class="font-medium">
+                            พิกัดแผนที่ :
+                            <a href="https://www.google.com/maps?q={{ $employee->Latitude }},{{ $employee->Longitude }}"
+                               target="_blank"
+                               class="font-bold text-blue-600 hover:underline">
+                                {{ $employee->Latitude }}, {{ $employee->Longitude }}
+                            </a>
+                        </p>
                     </div>
                 </div>
 
@@ -355,7 +362,14 @@
                 <div class="space-y-2">
                     <p class="font-medium">ชื่อ-นามสกุล: <span class="font-bold">{{ $employee->FamilyName }}</span></p>
                     <p class="font-medium">เบอร์โทรศัพท์: <span class="font-bold">{{ $employee->FamilyMembers }}</span></p>
-                    <p class="font-medium">พิกัดแผนที่ : <span class="font-bold">{{ $employee->Latitude }}</span></p>
+                    <p class="font-medium">
+                        พิกัดแผนที่ :
+                        <a href="https://www.google.com/maps?q={{ $employee->Latitude }},{{ $employee->Longitude }}"
+                           target="_blank"
+                           class="font-bold text-blue-600 hover:underline">
+                            {{ $employee->Latitude }}, {{ $employee->Longitude }}
+                        </a>
+                    </p>
                 </div>
             </div>
 
