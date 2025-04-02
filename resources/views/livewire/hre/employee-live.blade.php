@@ -52,16 +52,16 @@
                 <tbody class="bg-white divide-y divide-gray-200">
                     @forelse($employees as $employee)
                     <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
-                        <td class="px-6 py-4 whitespace-nowrap min-w-[150px] max-w-[150px]">
+                        <td class="px-4 py-4 whitespace-nowrap min-w-[150px] max-w-[150px]">
                             <div class="text-sm font-medium">{{ $employee->EmpCode }}</div>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
+                        <td class="px-2 py-4 whitespace-nowrap">
                             <div class="text-sm">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</div>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
+                        <td class="px-2 py-4 whitespace-nowrap">
                             <div class="text-sm">{{ $employee->Position }}</div>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
+                        <td class="px-2 py-4 whitespace-nowrap">
                             <div class="text-sm">{{$employee->webDept->DeptName}}</div>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
@@ -69,45 +69,31 @@
                                 \Carbon\Carbon::parse($employee->BeginWorkDate)->locale('th')->translatedFormat('d F
                                 Y') }}</div>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
+                        <td class="px-4 py-4 whitespace-nowrap">
                             <div class="text-sm">{{
                                 \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F
                                 Y') }}</div>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
+                        <td class="px-2 py-4 whitespace-nowrap">
                             <div class="text-sm">{{$employee->education->EduName}}</div>
                         </td>
-                        <td class="text-center ">
-                            <div class="relative hs-dropdown">
-                                <button id="hs-dropdown-default" type="button"
-                                    class="inline-flex items-center justify-center px-5 py-2 text-lg font-semibold tracking-wide text-center text-gray-900 align-middle duration-500 rounded-md hs-dropdown-toggle hover:text-blue-500">
-                                    ...
-                                </button>
-
-                                <div
-                                    class="hs-dropdown-menu hs-dropdown-open:opacity-100 min-w-48 transition-[opacity,margin] mt-4 opacity-0 z-10 bg-white shadow-lg rounded-lg border border-default-100 p-1.5 hidden">
-                                    <ul class="flex flex-col gap-1">
-                                        <li>
-                                            <a class="flex items-center px-3 py-2 font-normal transition-all rounded text-default-600 hover:text-blue-400 hover:bg-default-400/10"
-                                                href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
-                                                <i class="fa-regular fa-eye text-primary me-2"></i> View</a>
-                                        </li>
-                                        <li>
-                                            <a class="flex items-center px-3 py-2 font-normal transition-all rounded text-default-600 hover:text-blue-400 hover:bg-default-400/10"
-                                                href="#" wire:click='confirmEdit({{ $employee->EmpID }})'>
-                                                <i class="fa-solid fa-pen-to-square me-2"></i> Edit</a>
-                                        </li>
-                                        @can('delete user')
-                                        <li>
-                                            <a class="flex items-center px-3 py-2 font-normal text-red-500 transition-all rounded hover:text-red-600 hover:bg-default-400/10"
-                                                href="#" wire:click='confirmDelete({{ $employee->EmpID }})'> <i
-                                                    class="fa-solid fa-trash me-2"></i> Delete</a>
-                                        </li>
-                                        @endcan
-                                    </ul>
-                                </div>
-                            </div>
+                        <td class="min-w-[90px] max-w-[90px]  flex items-center justify-end mt-2">
+                            <a href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
+                                <i class="me-4 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
+                                    style="font-size: 16px; vertical-align: middle;"></i>
+                            </a>
+                            <a href="#" wire:click='confirmEdit({{ $employee->EmpID  }})'>
+                                <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
+                                    style="font-size: 16px; vertical-align: middle;"></i>
+                            </a>
+                            @can('delete user')
+                            <a href="#" wire:click='confirmDelete({{ $employee->EmpID }})'>
+                                <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
+                                    style="font-size: 16px; vertical-align: middle;"></i>
+                            </a>
+                            @endcan
                         </td>
+
                     </tr>
                     @empty
                     <tr>
@@ -167,6 +153,10 @@
                         <p class="text-sm font-anuphan">{{$employee->education->EduName}}</p>
                     </div>
                     <div>
+                        <a href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
+                            <i class="me-4 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
+                                style="font-size: 16px; vertical-align: middle;"></i>
+                        </a>
                         <a href="#" wire:click='confirmEdit({{ $employee->EmpID  }})'>
                             <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
                                 style="font-size: 16px; vertical-align: middle;"></i>
@@ -178,6 +168,7 @@
                         </a>
                         @endcan
                     </div>
+
                 </div>
             </div>
         </div>
@@ -907,7 +898,7 @@
                 </div>
 
                 <!-- แถวที่ 2 -->
-                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-1 font-anuphan">
                     <!-- Latitude -->
                     <div class="flex">
                         <div
@@ -924,32 +915,10 @@
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                                Latitude
+                                พิกัดแผนที่
                             </label>
                         </div>
                         @error('Latitude') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <!-- Longitude -->
-                    <div class="flex">
-                        <div
-                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <div class="relative flex-1">
-                            <input type="text" id="Longitude" name="Longitude" wire:model="Longitude"
-                                class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
-                            <label for="Longitude"
-                                class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
-                                scale-75 top-2 z-10 origin-[0] bg-white px-2
-                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
-                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
-                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                                Longitude
-                            </label>
-                        </div>
-                        @error('Longitude') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
