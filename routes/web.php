@@ -66,7 +66,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user|staff']], f
 });
 
 //-------- HRE ------//
-Route::group(['middleware' => ['auth', 'role:developer|admin|GM']], function () {
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-HRE']], function () {
     Route::get('/employee', [Employee::class, 'employee'])->name('employee');
     Route::get('/time-log', [Employee::class, 'timeLog'])->name('time-log');
     Route::get('/id-card', [IdCardController::class, 'idCard'])->name('id-card');

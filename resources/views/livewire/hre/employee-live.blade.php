@@ -1,114 +1,150 @@
 <div>
     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายทรัพยากรบุคคล', 'title' => 'ข้อมูลพนักงาน'])
 
-    <div class="flex items-center justify-between mb-2">
-        <h4 class="text-xl font-semibold"></h4>
-        <button type="button" class="px-4 py-2 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500"
-            wire:click=openModal @click="show = true">
-            CREATE
-        </button>
-    </div>
-    <div class="hidden overflow-hidden bg-white rounded-lg shadow-md md:block">
-        <div class="overflow-x-auto font-anuphan">
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead class="text-center bg-gray-200">
-                    <tr>
-                        <th wire:click="sortBy('EmpCode')"
-                            class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md  min-w-[150px] max-w-[150px]">
-                            รหัสพนักงาน
-                            @if($sortField === 'EmpCode')
-                            {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
-                            @endif
-                        </th>
-                        <th wire:click="sortBy('EmpName')"
-                            class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
-                            ชื่อ - นามสกุล
-                            @if($sortField === 'EmpName')
-                            {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
-                            @endif
-                        </th>
-                        <th wire:click="sortBy('Position')"
-                            class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
-                            ตำแหน่ง
-                            @if($sortField === 'Position')
-                            {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
-                            @endif
-                        </th>
-                        <th class="p-3 border">ฝ่าย</th>
-                        <th wire:click="sortBy('BeginWorkDate')"
-                            class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
-                            วันที่เริ่มงาน
-                            @if($sortField === 'BeginWorkDate')
-                            {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
-                            @endif
-                        </th>
-                        <th class="p-3 border">วันเกิด</th>
-                        <th class="p-3 border">วุฒิการศึกษา</th>
-                        <th
-                            class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
-                            Action</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
-                    @forelse($employees as $employee)
-                    <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
-                        <td class="px-4 py-4 whitespace-nowrap min-w-[150px] max-w-[150px]">
-                            <div class="text-sm font-medium">{{ $employee->EmpCode }}</div>
-                        </td>
-                        <td class="px-2 py-4 whitespace-nowrap">
-                            <div class="text-sm">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</div>
-                        </td>
-                        <td class="px-2 py-4 whitespace-nowrap">
-                            <div class="text-sm">{{ $employee->Position }}</div>
-                        </td>
-                        <td class="px-2 py-4 whitespace-nowrap">
-                            <div class="text-sm">{{$employee->webDept->DeptName}}</div>
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                            <div class="text-sm">{{
-                                \Carbon\Carbon::parse($employee->BeginWorkDate)->locale('th')->translatedFormat('d F
-                                Y') }}</div>
-                        </td>
-                        <td class="px-4 py-4 whitespace-nowrap">
-                            <div class="text-sm">{{
-                                \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F
-                                Y') }}</div>
-                        </td>
-                        <td class="px-2 py-4 whitespace-nowrap">
-                            <div class="text-sm">{{$employee->education->EduName}}</div>
-                        </td>
-                        <td class="min-w-[90px] max-w-[90px]  flex items-center justify-end mt-2">
-                            <a href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
-                                <i class="me-4 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
-                                    style="font-size: 16px; vertical-align: middle;"></i>
-                            </a>
-                            <a href="#" wire:click='confirmEdit({{ $employee->EmpID  }})'>
-                                <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
-                                    style="font-size: 16px; vertical-align: middle;"></i>
-                            </a>
-                            @can('delete user')
-                            <a href="#" wire:click='confirmDelete({{ $employee->EmpID }})'>
-                                <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
-                                    style="font-size: 16px; vertical-align: middle;"></i>
-                            </a>
-                            @endcan
-                        </td>
+    <div class="p-4 mb-0 bg-white rounded-lg shadow-lg">
+        <div class="flex justify-end">
+            <button type="button"
+                class="px-4 py-2 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500"
+                wire:click=openModal @click="show = true">
+                CREATE
+            </button>
+        </div>
 
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="5" class="px-6 py-4 text-sm text-center">
-                            No employees found
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
+        <!-- Tab Navigation -->
+        <div class="border-b border-gray-200 dark:border-gray-700">
+            <ul
+                class="flex flex-wrap -mb-px text-sm font-medium font-semibold text-center text-gray-500 dark:text-gray-400 font-anuphan">
+                <li class="me-2">
+                    <button wire:click="changeTab('working')"
+                        class="inline-flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group
+                        @if ($activeTab === 'working') text-blue-600 border-blue-600 hover:text-blue-800 hover:border-blue-300 @else border-transparent @endif">
+                        พนักงานปฏิบัติงาน
+                    </button>
+                </li>
+                <li class="me-2">
+                    <button wire:click="changeTab('all')"
+                        class="inline-flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group
+                        @if ($activeTab === 'all') text-blue-600 border-blue-600 hover:text-blue-800 hover:border-blue-300 @else border-transparent @endif">
+                        พนักงานทั้งหมด
+                    </button>
+                </li>
+                <li class="me-2">
+                    <button wire:click="changeTab('resigned')"
+                        class="inline-flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group
+                        @if ($activeTab === 'resigned') text-blue-600 border-blue-600 hover:text-blue-800 hover:border-blue-300 @else border-transparent @endif">
+                        พนักงานลาออก
+                    </button>
+                </li>
+            </ul>
         </div>
-        <div class="flex items-center justify-between px-2 mb-4 border-t border-gray-200 bg-gray-50">
-            {{ $employees->links('vendor.livewire.custom-pagination') ?? '' }}
+
+
+
+        <div class="hidden overflow-hidden bg-white shadow-md md:block">
+            <div class="overflow-x-auto font-anuphan">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="text-center bg-gray-200">
+                        <tr>
+                            <th wire:click="sortBy('EmpCode')"
+                                class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md  min-w-[150px] max-w-[150px]">
+                                รหัสพนักงาน
+                                @if($sortField === 'EmpCode')
+                                {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
+                                @endif
+                            </th>
+                            <th wire:click="sortBy('EmpName')"
+                                class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
+                                ชื่อ - นามสกุล
+                                @if($sortField === 'EmpName')
+                                {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
+                                @endif
+                            </th>
+                            <th wire:click="sortBy('Position')"
+                                class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
+                                ตำแหน่ง
+                                @if($sortField === 'Position')
+                                {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
+                                @endif
+                            </th>
+                            <th class="p-3 border">ฝ่าย</th>
+                            <th wire:click="sortBy('BeginWorkDate')"
+                                class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
+                                วันที่เริ่มงาน
+                                @if($sortField === 'BeginWorkDate')
+                                {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
+                                @endif
+                            </th>
+                            <th class="p-3 border">วันเกิด</th>
+                            <th class="p-3 border">วุฒิการศึกษา</th>
+                            <th
+                                class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
+                                Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @forelse($employees as $employee)
+                        <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
+                            <td class="px-4 py-4 whitespace-nowrap min-w-[150px] max-w-[150px]">
+                                <div class="text-sm font-medium">{{ $employee->EmpCode }}</div>
+                            </td>
+                            <td class="px-2 py-4 whitespace-nowrap">
+                                <div class="text-sm">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</div>
+                            </td>
+                            <td class="px-2 py-4 whitespace-nowrap">
+                                <div class="text-sm">{{ $employee->Position }}</div>
+                            </td>
+                            <td class="px-2 py-4 whitespace-nowrap">
+                                <div class="text-sm">{{$employee->webDept->DeptName}}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm">{{
+                                    \Carbon\Carbon::parse($employee->BeginWorkDate)->locale('th')->translatedFormat('d F
+                                    Y') }}</div>
+                            </td>
+                            <td class="px-4 py-4 whitespace-nowrap">
+                                <div class="text-sm">{{
+                                    \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F
+                                    Y') }}</div>
+                            </td>
+                            <td class="px-2 py-4 whitespace-nowrap">
+                                <div class="text-sm">{{$employee->education->EduName}}</div>
+                            </td>
+                            <td class="min-w-[90px] max-w-[90px]  flex items-center justify-end mt-2">
+                                <a href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
+                                    <i class="me-4 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
+                                        style="font-size: 16px; vertical-align: middle;"></i>
+                                </a>
+                                <a href="#" wire:click='confirmEdit({{ $employee->EmpID  }})'>
+                                    <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
+                                        style="font-size: 16px; vertical-align: middle;"></i>
+                                </a>
+                                @can('delete user')
+                                <a href="#" wire:click='confirmDelete({{ $employee->EmpID }})'>
+                                    <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
+                                        style="font-size: 16px; vertical-align: middle;"></i>
+                                </a>
+                                @endcan
+                            </td>
+
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="5" class="px-6 py-4 text-sm text-center">
+                                No employees found
+                            </td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex items-center justify-between px-2 mb-4 border-t border-gray-200 ">
+                {{ $employees->links('vendor.livewire.custom-pagination') ?? '' }}
+            </div>
         </div>
     </div>
+
+
+
     <!-- Mobile View (แสดงเฉพาะบนมือถือ) -->
     <div class="block space-y-2 md:hidden">
         @forelse($employees as $employee)
@@ -255,7 +291,8 @@
                             <i class="fa-solid fa-circle-user"></i>
                         </div>
                         <div class="relative flex-1">
-                            <select id="EmpTitle" name="EmpTitle" wire:model="EmpTitle" required class="form-select-floating  h-[42px] rounded-s-none rounded-md block px-2.5 pb-2.5 pt-2.5 w-full text-sm text-gray-900 bg-transparent
+                            <select id="EmpTitle" name="EmpTitle" wire:model="EmpTitle" required
+                                class="form-select-floating  h-[42px] rounded-s-none rounded-md block px-2.5 pb-2.5 pt-2.5 w-full text-sm text-gray-900 bg-transparent
                                          border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
                                 <option selected value="">เลือก...</option>
                                 @foreach ($EmpTitles as $title)
@@ -490,12 +527,15 @@
                 <div class="grid grid-cols-1 mb-3 md:grid-cols-1 font-anuphan">
                     <div class="">
                         <div class="flex">
-                            <span class="inline-flex items-center justify-center px-4 text-sm text-gray-900 bg-gray-100 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
+                            <span
+                                class="inline-flex items-center justify-center px-4 text-sm text-gray-900 bg-gray-100 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
                                 <i class="w-4 h-4 text-gray-500 fa-solid fa-cloud-arrow-up"></i>
                                 <p class="ml-4 whitespace-nowrap">Choose File</p>
                             </span>
-                            <input class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none rounded-s-none"
-                            aria-describedby="file_input_help" id="Image" type="file" name="Image" wire:model="Image">
+                            <input
+                                class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none rounded-s-none"
+                                aria-describedby="file_input_help" id="Image" type="file" name="Image"
+                                wire:model="Image">
                         </div>
                     </div>
                 </div>

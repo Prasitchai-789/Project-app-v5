@@ -93,6 +93,7 @@ class EmployeeLive extends Component
     public $oldImage;
 
     public $currentStep = 1;
+    public $activeTab = 'working';
 
     public function prevStep()
     {
@@ -146,6 +147,24 @@ class EmployeeLive extends Component
         'Nationality' => 'required',
         'BloodGroup' => 'required',
     ];
+
+    public function changeTab($tab)
+    {
+        $this->activeTab = $tab;
+    }
+
+    public function getEmployeesProperty()
+    {
+        return Employee::query()
+            ->when($this->activeTab === 'working', function ($query) {
+                return $query->where('Status', 1); // พนักงานปฏิบัติงาน
+            })
+            ->when($this->activeTab === 'resigned', function ($query) {
+                return $query->where('Status', 0); // พนักงานที่ลาออก
+            })
+            ->orderBy($this->sortField, $this->sortDirection)
+            ->paginate(10);
+    }
     public function validateStep()
     {
         if ($this->currentStep === 1) {
@@ -348,7 +367,6 @@ class EmployeeLive extends Component
         $this->Out = '';
         $this->FamilyName = '';
         $this->oldImage = '';
-
     }
     public function saveEmployee()
     {
@@ -523,27 +541,27 @@ class EmployeeLive extends Component
         $validatedData['EmpID'] = $employee->EmpID;
 
         // $validatedData['Image'] = $this->Image;
-            if ($this->Image instanceof \Illuminate\Http\UploadedFile) {
-                // หาชื่อไฟล์เดิม
-                $oldImagePath = $this->oldImage;
+        if ($this->Image instanceof \Illuminate\Http\UploadedFile) {
+            // หาชื่อไฟล์เดิม
+            $oldImagePath = $this->oldImage;
 
-                // ตรวจสอบและลบไฟล์เดิม ถ้าไฟล์มีอยู่จริง
-                if ($oldImagePath && Storage::disk('public')->exists($oldImagePath)) {
-                    Storage::disk('public')->delete($oldImagePath);
-                }
-
-                // สร้างชื่อไฟล์ใหม่ให้ไม่ซ้ำ
-                $fileName =  $this->Image->getClientOriginalName();
-
-                // บันทึกไฟล์ใหม่ (จะเก็บที่ storage/app/public/file_upload/)
-                $filePath = $this->Image->storeAs('Image_user', $fileName, 'public');
-
-                // บันทึก path ใหม่
-                $validatedData['Image'] = $filePath;
-            } else {
-                // ใช้ไฟล์เดิม
-                $validatedData['Image'] = $this->oldImage;
+            // ตรวจสอบและลบไฟล์เดิม ถ้าไฟล์มีอยู่จริง
+            if ($oldImagePath && Storage::disk('public')->exists($oldImagePath)) {
+                Storage::disk('public')->delete($oldImagePath);
             }
+
+            // สร้างชื่อไฟล์ใหม่ให้ไม่ซ้ำ
+            $fileName =  $this->Image->getClientOriginalName();
+
+            // บันทึกไฟล์ใหม่ (จะเก็บที่ storage/app/public/file_upload/)
+            $filePath = $this->Image->storeAs('Image_user', $fileName, 'public');
+
+            // บันทึก path ใหม่
+            $validatedData['Image'] = $filePath;
+        } else {
+            // ใช้ไฟล์เดิม
+            $validatedData['Image'] = $this->oldImage;
+        }
 
 
         $employee->update($validatedData);

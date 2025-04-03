@@ -18,20 +18,26 @@
 
                             <!-- ข้อมูลพื้นฐาน -->
                             <div class="space-y-2 md:col-span-2">
-                                <h6 class="text-lg font-bold text-blue-700">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</h6>
+                                <h6 class="text-lg font-bold text-blue-700">
+                                    {{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</h6>
                                 <p class="text-lg font-semibold">รหัสพนักงาน: {{ $employee->EmpCode }}</p>
-                                <p class="text-sm font-semibold text-blue-700">@if ($employee->Company == 'ISP' ) บริษัท อีสานพัฒนาอุตสาหกรรมปาล์ม จำกัด @elseif($employee->Company == 'MUN' ) @else บริษัท มั่นสกลการเกษตร จำกัด @endif</p>
+                                <p class="text-sm font-semibold text-blue-700">@if ($employee->Company == 'ISP' ) บริษัท
+                                    อีสานพัฒนาอุตสาหกรรมปาล์ม จำกัด @elseif($employee->Company == 'MUN' ) @else บริษัท
+                                    มั่นสกลการเกษตร จำกัด @endif</p>
                             </div>
 
                             <!-- ข้อมูลตำแหน่งงาน -->
                             <div class="pl-4 space-y-2 border-l border-gray-200 md:col-span-2">
-                                <p class="font-semibold">ตำแหน่ง : <span
-                                        class="font-bold">{{ $employee->Position }}</span></p>
-                                <p class="font-semibold">ฝ่าย : <span class="font-bold">{{$employee->webDept->DeptName}}</span></p>
+                                <p class="font-semibold">ตำแหน่ง : <span class="font-bold">{{ $employee->Position
+                                        }}</span></p>
+                                <p class="font-semibold">ฝ่าย : <span
+                                        class="font-bold">{{$employee->webDept->DeptName}}</span></p>
                                 <p class="font-semibold">วันที่เริ่มงาน : <span class="font-bold">{{
-                                    \Carbon\Carbon::parse($employee->BeginWorkDate)->locale('th')->translatedFormat('d F
-                                    Y') }}</span></p>
-                                <p class="font-semibold">อายุงาน : <span class="font-bold">{{ $employee->work_duration }} </span></p>
+                                        \Carbon\Carbon::parse($employee->BeginWorkDate)->locale('th')->translatedFormat('d
+                                        F
+                                        Y') }}</span></p>
+                                <p class="font-semibold">อายุงาน : <span class="font-bold">{{ $employee->work_duration
+                                        }} </span></p>
                             </div>
                         </div>
                     </div>
@@ -90,23 +96,32 @@
 
                     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <div class="space-y-2">
-                            <p class="font-medium">ชื่อ-นามสกุล: <span class="font-bold">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</span></p>
-                            <p class="font-medium">เลขบัตรประชาชน: <span class="font-bold">{{ $employee->formatted_id_card }}</span></p>
+                            <p class="font-medium">ชื่อ-นามสกุล: <span
+                                    class="font-bold">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</span>
+                            </p>
+                            <p class="font-medium">เลขบัตรประชาชน: <span class="font-bold">{{
+                                    $employee->formatted_id_card }}</span></p>
                             <p class="font-medium">วันเกิด: <span class="font-bold">{{
-                                \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F
-                                Y') }}</span></p>
+                                    \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F
+                                    Y') }}</span></p>
                             <p class="font-medium">อายุ: <span class="font-bold">{{ $employee->year_old }}</span></p>
                             <p class="font-medium">เพศ: <span class="font-bold">
                                     @if ($employee->EmpTitle == '1000' ) ชาย @else หญิง @endif</span></p>
-                            <p class="font-medium">เบอร์โทรศัพท์ : <span class="font-bold">{{ $employee->formatted_tel }}</span></p>
+                            <p class="font-medium">เบอร์โทรศัพท์ : <span class="font-bold">{{ $employee->formatted_tel
+                                    }}</span></p>
                         </div>
 
                         <div class="space-y-2">
-                            <p class="font-medium">กรุ๊ปเลือด : <span class="font-bold">{{ $employee->BloodGroup }}</span></p>
-                            <p class="font-medium">สัญชาติ : <span class="font-bold">{{ $employee->Nationality }}</span></p>
-                            <p class="font-medium">เชื้อชาติ : <span class="font-bold">{{ $employee->Ethnicity }}</span></p>
-                            <p class="font-medium">ศาสนา : <span class="font-bold">{{$employee->religion->ReligionName}}</span></p>
-                            <p class="font-medium">วุฒิการศึกษา : <span class="font-bold">{{$employee->education->EduName}}</span></p>
+                            <p class="font-medium">กรุ๊ปเลือด : <span class="font-bold">{{ $employee->BloodGroup
+                                    }}</span></p>
+                            <p class="font-medium">สัญชาติ : <span class="font-bold">{{ $employee->Nationality }}</span>
+                            </p>
+                            <p class="font-medium">เชื้อชาติ : <span class="font-bold">{{ $employee->Ethnicity }}</span>
+                            </p>
+                            <p class="font-medium">ศาสนา : <span
+                                    class="font-bold">{{$employee->religion->ReligionName}}</span></p>
+                            <p class="font-medium">วุฒิการศึกษา : <span
+                                    class="font-bold">{{$employee->education->EduName}}</span></p>
                             <p class="font-medium">Email : <span class="font-bold">{{ $employee->Email }}</span></p>
 
                         </div>
@@ -122,14 +137,18 @@
                     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <div class="space-y-2">
                             <p class="font-medium">บ้าน : <span class="font-bold"> {{ $employee->Ban }} </span></p>
-                            <p class="font-medium">ตำบล : <span class="font-bold">{{$employee->subDistrict->SubDistrictName}}</span></p>
-                            <p class="font-medium">จังหวัด : <span class="font-bold">{{$employee->province->ProvinceName}}</span></p>
+                            <p class="font-medium">ตำบล : <span
+                                    class="font-bold">{{$employee->subDistrict->SubDistrictName}}</span></p>
+                            <p class="font-medium">จังหวัด : <span
+                                    class="font-bold">{{$employee->province->ProvinceName}}</span></p>
                         </div>
 
                         <div class="space-y-2">
                             <p class="font-medium">เลขที่ : <span class="font-bold">{{$employee->Address}}</span></p>
-                            <p class="font-medium">อำเภอ : <span class="font-bold">{{$employee->district->DistrictName}}</span></p>
-                            <p class="font-medium">รหัสไปรษณีย์ : <span class="font-bold">{{$employee->ZipCode}}</span></p>
+                            <p class="font-medium">อำเภอ : <span
+                                    class="font-bold">{{$employee->district->DistrictName}}</span></p>
+                            <p class="font-medium">รหัสไปรษณีย์ : <span class="font-bold">{{$employee->ZipCode}}</span>
+                            </p>
                         </div>
                     </div>
 
@@ -141,13 +160,14 @@
                     </h4>
 
                     <div class="space-y-2">
-                        <p class="font-medium">ชื่อ-นามสกุล : <span class="font-bold">{{$employee->FamilyName}}</span></p>
-                        <p class="font-medium">เบอร์โทรศัพท์ : <span class="font-bold">{{$employee->FamilyMembers}}</span></p>
+                        <p class="font-medium">ชื่อ-นามสกุล : <span class="font-bold">{{$employee->FamilyName}}</span>
+                        </p>
+                        <p class="font-medium">เบอร์โทรศัพท์ : <span
+                                class="font-bold">{{$employee->FamilyMembers}}</span></p>
                         <p class="font-medium">
                             พิกัดแผนที่ :
                             <a href="https://www.google.com/maps?q={{ $employee->Latitude }},{{ $employee->Longitude }}"
-                               target="_blank"
-                               class="font-bold text-blue-600 hover:underline">
+                                target="_blank" class="font-bold text-blue-600 hover:underline">
                                 {{ $employee->Latitude }}, {{ $employee->Longitude }}
                             </a>
                         </p>
@@ -239,11 +259,14 @@
 
                     <!-- ข้อมูลพื้นฐาน -->
                     <div class="mt-4 text-center">
-                        <h6 class="text-lg font-bold text-blue-700">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</h6>
+                        <h6 class="text-lg font-bold text-blue-700">
+                            {{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</h6>
                         <p class="text-base">รหัสพนักงาน: <span class="font-bold">{{ $employee->EmpCode }}</span></p>
                         <p class="mt-1 text-sm">
                             <span class="font-bold text-green-600">Active</span> |
-                            <span class="font-bold text-blue-700">@if ($employee->Company == 'ISP' ) บริษัท อีสานพัฒนาอุตสาหกรรมปาล์ม จำกัด @elseif($employee->Company == 'MUN' ) @else บริษัท มั่นสกลการเกษตร จำกัด @endif</span>
+                            <span class="font-bold text-blue-700">@if ($employee->Company == 'ISP' ) บริษัท
+                                อีสานพัฒนาอุตสาหกรรมปาล์ม จำกัด @elseif($employee->Company == 'MUN' ) @else บริษัท
+                                มั่นสกลการเกษตร จำกัด @endif</span>
                         </p>
                     </div>
 
@@ -252,12 +275,11 @@
                         <p class="font-medium">ตำแหน่ง: <span class="font-bold">{{ $employee->Position }}</span>
                         </p>
                         <p class="font-medium">ฝ่าย: <span class="font-bold">{{$employee->webDept->DeptName}}</span></p>
-                        <div class="grid grid-cols-2 gap-2">
-                            <p class="font-medium">วันที่เริ่มงาน: <span class="font-bold">{{
+                        <p class="font-medium">วันที่เริ่มงาน: <span class="font-bold">{{
                                 \Carbon\Carbon::parse($employee->BeginWorkDate)->locale('th')->translatedFormat('d F
                                 Y') }}</span></p>
-                            <p class="font-medium">อายุงาน: <span class="font-bold">{{ $employee->work_duration }}</span></p>
-                        </div>
+                        <p class="font-medium">อายุงาน: <span class="font-bold">{{ $employee->work_duration }}</span>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -309,27 +331,34 @@
                 </h4>
 
                 <div class="space-y-2">
-                    <p class="font-medium">ชื่อ-นามสกุล: <span class="font-bold">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</span></p>
-                    <p class="font-medium">เลขบัตรประชาชน: <span class="font-bold">{{ $employee->formatted_id_card }}</span></p>
+                    <p class="font-medium">ชื่อ-นามสกุล: <span
+                            class="font-bold">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</span></p>
+                    <p class="font-medium">เลขบัตรประชาชน: <span class="font-bold">{{ $employee->formatted_id_card
+                            }}</span></p>
                     <div class="grid grid-cols-2 gap-2">
                         <p class="font-medium">วันเกิด: <span class="font-bold">{{
-                            \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F
-                            Y') }}</span></p>
+                                \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F
+                                Y') }}</span></p>
                         <p class="font-medium">อายุ: <span class="font-bold">{{ $employee->year_old }}</span></p>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
-                        <p class="font-medium">เพศ: <span class="font-bold"> @if ($employee->EmpTitle == '1000' ) ชาย @else หญิง @endif</span></p>
-                        <p class="font-medium">กรุ๊ปเลือด: <span class="font-bold">{{ $employee->BloodGroup }}</span></p>
+                        <p class="font-medium">เพศ: <span class="font-bold"> @if ($employee->EmpTitle == '1000' ) ชาย
+                                @else หญิง @endif</span></p>
+                        <p class="font-medium">กรุ๊ปเลือด: <span class="font-bold">{{ $employee->BloodGroup }}</span>
+                        </p>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <p class="font-medium">สัญชาติ: <span class="font-bold">{{ $employee->Nationality }}</span></p>
                         <p class="font-medium">เชื้อชาติ: <span class="font-bold">{{ $employee->Ethnicity }}</span></p>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
-                        <p class="font-medium">ศาสนา: <span class="font-bold">{{$employee->religion->ReligionName}}</span></p>
-                        <p class="font-medium">วุฒิการศึกษา: <span class="font-bold">{{$employee->education->EduName}}</span></p>
+                        <p class="font-medium">ศาสนา: <span
+                                class="font-bold">{{$employee->religion->ReligionName}}</span></p>
+                        <p class="font-medium">วุฒิการศึกษา: <span
+                                class="font-bold">{{$employee->education->EduName}}</span></p>
                     </div>
-                    <p class="font-medium">เบอร์โทรศัพท์: <span class="font-bold">{{ $employee->formatted_tel }}</span></p>
+                    <p class="font-medium">เบอร์โทรศัพท์: <span class="font-bold">{{ $employee->formatted_tel }}</span>
+                    </p>
                 </div>
 
                 <hr class="my-3 border-gray-200">
@@ -344,10 +373,13 @@
                         <p class="font-medium">บ้าน: <span class="font-bold">{{ $employee->Ban }}</span></p>
                         <p class="font-medium">เลขที่: <span class="font-bold">{{$employee->Address}}</span></p>
                     </div>
-                    <p class="font-medium">ตำบล: <span class="font-bold">{{$employee->subDistrict->SubDistrictName}}</span></p>
-                    <p class="font-medium">อำเภอ: <span class="font-bold">{{$employee->district->DistrictName}}</span></p>
+                    <p class="font-medium">ตำบล: <span
+                            class="font-bold">{{$employee->subDistrict->SubDistrictName}}</span></p>
+                    <p class="font-medium">อำเภอ: <span class="font-bold">{{$employee->district->DistrictName}}</span>
+                    </p>
                     <div class="grid grid-cols-2 gap-2">
-                        <p class="font-medium">จังหวัด: <span class="font-bold">{{$employee->province->ProvinceName}}</span></p>
+                        <p class="font-medium">จังหวัด: <span
+                                class="font-bold">{{$employee->province->ProvinceName}}</span></p>
                         <p class="font-medium">รหัสไปรษณีย์: <span class="font-bold">{{$employee->ZipCode}}</span></p>
                     </div>
                 </div>
@@ -361,12 +393,12 @@
 
                 <div class="space-y-2">
                     <p class="font-medium">ชื่อ-นามสกุล: <span class="font-bold">{{ $employee->FamilyName }}</span></p>
-                    <p class="font-medium">เบอร์โทรศัพท์: <span class="font-bold">{{ $employee->FamilyMembers }}</span></p>
+                    <p class="font-medium">เบอร์โทรศัพท์: <span class="font-bold">{{ $employee->FamilyMembers }}</span>
+                    </p>
                     <p class="font-medium">
                         พิกัดแผนที่ :
                         <a href="https://www.google.com/maps?q={{ $employee->Latitude }},{{ $employee->Longitude }}"
-                           target="_blank"
-                           class="font-bold text-blue-600 hover:underline">
+                            target="_blank" class="font-bold text-blue-600 hover:underline">
                             {{ $employee->Latitude }}, {{ $employee->Longitude }}
                         </a>
                     </p>
