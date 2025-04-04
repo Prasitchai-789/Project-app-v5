@@ -94,6 +94,7 @@ class EmployeeLive extends Component
 
     public $currentStep = 1;
     public $activeTab = 'working';
+    public $CompanySelect = '';
 
     public function prevStep()
     {
@@ -119,6 +120,7 @@ class EmployeeLive extends Component
     {
         $this->edit = false;
     }
+
 
     protected $rules = [
         'EmpID' => 'required',
@@ -151,16 +153,25 @@ class EmployeeLive extends Component
     public function changeTab($tab)
     {
         $this->activeTab = $tab;
+        $this->getEmployeesProperty();
+        $this->resetPage();
+    }
+
+    public function mount()
+    {
+        $this->activeTab = 'working'; // ตั้งค่าเริ่มต้นให้แสดงแท็บ "working"
+        $this->CompanySelect = session('CompanySelect', 'ISP'); // กำหนดค่าเริ่มต้นให้กับ CompanySelect
     }
 
     public function getEmployeesProperty()
     {
         return Employee::query()
+            ->with(['empTitle', 'webDept', 'education']) // โหลดความสัมพันธ์ล่วงหน้า
             ->when($this->activeTab === 'working', function ($query) {
-                return $query->where('Status', 1); // พนักงานปฏิบัติงาน
+                return $query->where('Status', 1); // กรองเฉพาะพนักงานปฏิบัติงาน
             })
             ->when($this->activeTab === 'resigned', function ($query) {
-                return $query->where('Status', 0); // พนักงานที่ลาออก
+                return $query->where('Status', 2); // กรองเฉพาะพนักงานที่ลาออก
             })
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(10);
@@ -235,25 +246,36 @@ class EmployeeLive extends Component
         //
     }
 
-
+    public function changeCompany()
+    {
+        $this->resetPage();
+    }
     public function render()
     {
         Carbon::setLocale('th');
         // try {
         $ProvinceID = $this->ProvinceID;
-        $query = Employee::query();
-        if ($this->FilterCompany == "ISP") {
-            $query->where("Company", "ISP")
-                ->where(function ($q) {
-                    $q->whereNull('Status')
-                        ->orWhere('Status', "1");
+
+        $query = Employee::query()
+            ->with(['empTitle', 'webDept', 'education'])
+            ->when($this->CompanySelect, function ($query) {
+                return $query->where('Company', $this->CompanySelect);
+            })
+            ->when($this->activeTab === 'working', function ($query) {
+                return $query->where('Status', 1);
+            })
+            ->when($this->activeTab === 'resigned', function ($query) {
+                return $query->where('Status', 0);
+            })
+            ->when($this->search, function ($query) {
+                return $query->where(function ($q) {
+                    $q->where('EmpName', 'like', '%' . $this->search . '%')
+                        ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
+                        ->orWhere('Position', 'like', '%' . $this->search . '%')
+                        ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
                 });
-        } else if ($this->FilterCompany == "MUN") {
-            $query->where("Company", "MUN")->where(function ($q) {
-                $q->whereNull('Status')
-                    ->orWhere('Status', "1");
-            });
-        }
+            })
+            ->orderBy($this->sortField, $this->sortDirection);
 
         if ($this->FilterEmp == "") {
             $query->whereIn("EmpTitle", ["1000", "1001", "1002"]);
@@ -271,17 +293,12 @@ class EmployeeLive extends Component
         }
 
         // $employees = $query->orderBy('EmpID', 'ASC')->paginate(10);
-        $employees = Employee::query()
-            ->when($this->search, function ($query) {
-                $query->where(function ($query) {
-                    $query->where('EmpName', 'like', '%' . $this->search . '%')
-                        ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
-                        ->orWhere('Position', 'like', '%' . $this->search . '%')
-                        ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
-                });
-            })
-            ->orderBy($this->sortField, $this->sortDirection)
-            ->paginate($this->perPage);
+
+
+        $employees = $query->paginate($this->perPage);
+        $workingCount = Employee::where('Status', 1)->where('Company', $this->CompanySelect)->count();
+        $resignedCount = Employee::where('Status', 0)->where('Company', $this->CompanySelect)->count();
+        $totalCount = Employee::count();
 
         $depts = WebappDept::orderBy('DeptID', 'ASC')->get();
         $EmpTitles = EmpTitle::orderBy('EmpTitleID', 'ASC')->get();
@@ -327,6 +344,9 @@ class EmployeeLive extends Component
             'MaleCount' => ($MaleCount == 0 ? "-" : number_format($MaleCount, 0)),
             'FemaleCount' => ($FemaleCount == 0 ? "-" : number_format($FemaleCount, 0)),
             'TotalEmps' => ($TotalEmps == 0 ? "-" : number_format($TotalEmps, 0)),
+            'workingCount' => $workingCount,
+            'resignedCount' => $resignedCount,
+            'totalCount' => $totalCount,
 
         ]);
     }

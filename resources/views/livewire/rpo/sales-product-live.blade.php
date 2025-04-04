@@ -161,8 +161,8 @@
                             <tr class="border">
                                 <th class="p-3 border">ชื่อสินค้า</th>
                                 <th class="p-3 border">ทะเบียนรถ</th>
-                                <th class="p-3 border">ชื่อคู่ค้า</th>
                                 <th class="p-3 border">ชื่อผู้ขับ</th>
+                                <th class="p-3 border">ชื่อคู่ค้า</th>
                                 <th class="p-3 border">แผนการโหลด (kg.)</th>
                                 <th class="p-3 border">นน.สุทธิ (kg.)</th>
                                 <th class="p-3 border">สถานะ</th>
@@ -180,11 +180,11 @@
                                     {{ $salesPlan->NumberCar }}
                                 </td>
 
-                                <td class="p-2 pl-4 border min-w-[60px] max-w-[150px] truncate">
-                                    {{ $salesPlan->emCust->CustName }}
-                                </td>
                                 <td class="p-2 pl-4 border min-w-[80px] max-w-[150px] truncate">
                                     {{ $salesPlan->DriverName }}
+                                </td>
+                                <td class="p-2 pl-4 border min-w-[60px] max-w-[150px] truncate">
+                                    {{ $salesPlan->emCust->CustName }}
                                 </td>
 
                                 <td class="p-2 pr-4 mr-4 font-bold border text-end min-w-[80px] max-w-[80px]">

@@ -2,7 +2,31 @@
     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายทรัพยากรบุคคล', 'title' => 'ข้อมูลพนักงาน'])
 
     <div class="p-4 mb-0 bg-white rounded-lg shadow-lg">
-        <div class="flex justify-end">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex justify-between">
+                <div
+                    class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                    <i class="fa-regular fa-building"></i>
+                </div>
+                <div class="relative flex-1">
+                    <select id="CompanySelect" name="CompanySelect" wire:model="CompanySelect"
+                        wire:change="changeCompany"
+                        class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white font-anuphan
+                                    border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                        <option value="ISP">บริษัท อีสานพัฒนาอุตสาหกรรมปาล์ม จำกัด</option>
+                        <option value="MUN">บริษัท มั่นสกลการเกษตร จำกัด</option>
+                        <option value="INF">บริษัท อินฟินิตี้ มีเดีย แอนด์โปรดักส์ จำกัด</option>
+                    </select>
+                    <label for="CompanySelect"
+                        class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 font-anuphan
+                                    scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                    peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                    peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                    peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                        บริษัทที่สังกัด <span class="text-red-500">*</span>
+                    </label>
+                </div>
+            </div>
             <button type="button"
                 class="px-4 py-2 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500"
                 wire:click=openModal @click="show = true">
@@ -10,37 +34,38 @@
             </button>
         </div>
 
-        <!-- Tab Navigation -->
-        <div class="border-b border-gray-200 dark:border-gray-700">
-            <ul
-                class="flex flex-wrap -mb-px text-sm font-medium font-semibold text-center text-gray-500 dark:text-gray-400 font-anuphan">
-                <li class="me-2">
-                    <button wire:click="changeTab('working')"
-                        class="inline-flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group
-                        @if ($activeTab === 'working') text-blue-600 border-blue-600 hover:text-blue-800 hover:border-blue-300 @else border-transparent @endif">
-                        พนักงานปฏิบัติงาน
-                    </button>
-                </li>
-                <li class="me-2">
-                    <button wire:click="changeTab('all')"
-                        class="inline-flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group
-                        @if ($activeTab === 'all') text-blue-600 border-blue-600 hover:text-blue-800 hover:border-blue-300 @else border-transparent @endif">
-                        พนักงานทั้งหมด
-                    </button>
-                </li>
-                <li class="me-2">
-                    <button wire:click="changeTab('resigned')"
-                        class="inline-flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group
-                        @if ($activeTab === 'resigned') text-blue-600 border-blue-600 hover:text-blue-800 hover:border-blue-300 @else border-transparent @endif">
-                        พนักงานลาออก
-                    </button>
-                </li>
-            </ul>
-        </div>
 
 
 
         <div class="hidden overflow-hidden bg-white shadow-md md:block">
+            <!-- Tab Navigation -->
+            <div class="border-b border-gray-200">
+                <ul
+                    class="flex flex-wrap -mb-px text-sm font-medium font-semibold text-center text-gray-500 font-anuphan">
+                    <li class="me-2">
+                        <button wire:click="changeTab('working')" class="inline-flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group
+                        {{ $activeTab === 'working' ? 'text-blue-600 border-blue-600' : 'border-transparent' }}">
+                            พนักงานปฏิบัติงาน
+                            <span
+                                class="ml-2 px-2 py-0.5 text-xs rounded-full
+                            {{ $activeTab === 'working' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800' }}">
+                                {{ $workingCount }}
+                            </span>
+                        </button>
+                    </li>
+                    <li class="me-2">
+                        <button wire:click="changeTab('resigned')" class="inline-flex items-center justify-center p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group
+                        {{ $activeTab === 'resigned' ? 'text-blue-600 border-blue-600' : 'border-transparent' }}">
+                            พนักงานลาออก
+                            <span
+                                class="ml-2 px-2 py-0.5 text-xs rounded-full
+                            {{ $activeTab === 'resigned' ? 'bg-blue-100 text-red-800' : 'bg-gray-100 text-gray-800' }}">
+                                {{ $resignedCount }}
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
             <div class="overflow-x-auto font-anuphan">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="text-center bg-gray-200">
@@ -83,7 +108,9 @@
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         @forelse($employees as $employee)
-                        <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
+                        <tr
+                            class="{{ $employee->Status === 1 ? 'text-gray-800 hover:bg-gray-100 hover:text-primary' : 'text-red-800 hover:bg-gray-100 hover:text-primary' }}">
+
                             <td class="px-4 py-4 whitespace-nowrap min-w-[150px] max-w-[150px]">
                                 <div class="text-sm font-medium">{{ $employee->EmpCode }}</div>
                             </td>
@@ -147,67 +174,121 @@
 
     <!-- Mobile View (แสดงเฉพาะบนมือถือ) -->
     <div class="block space-y-2 md:hidden">
+        <div class="block space-y-2 md:hidden">
+            <div class="flex flex-col items-stretch justify-between p-2 mt-2 mb-4 bg-white rounded-md shadow-sm">
+                <!-- Tab Navigation -->
+                <ul
+                    class="flex flex-col gap-2 text-sm font-medium text-center text-gray-500 sm:flex-row sm:justify-around font-anuphan">
+                    <li>
+                        <button wire:click="changeTab('working')" class="w-full inline-flex items-center justify-center px-4 py-2 rounded-md transition
+                                {{ $activeTab === 'working'
+                                    ? 'bg-blue-100 text-blue-800 font-semibold'
+                                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">
+                            พนักงานปฏิบัติงาน
+                            <span
+                                class="ml-2 px-2 py-0.5 text-xs rounded-full
+                                    {{ $activeTab === 'working' ? 'bg-blue-200 text-blue-900' : 'bg-white text-gray-800 border border-gray-300' }}">
+                                {{ $workingCount }}
+                            </span>
+                        </button>
+                    </li>
+                    <li>
+                        <button wire:click="changeTab('resigned')" class="w-full inline-flex items-center justify-center px-4 py-2 rounded-md transition
+                                {{ $activeTab === 'resigned'
+                                    ? 'bg-red-100 text-red-800 font-semibold'
+                                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">
+                            พนักงานลาออก
+                            <span
+                                class="ml-2 px-2 py-0.5 text-xs rounded-full
+                                    {{ $activeTab === 'resigned' ? 'bg-red-200 text-red-900' : 'bg-white text-gray-800 border border-gray-300' }}">
+                                {{ $resignedCount }}
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
         @forelse($employees as $employee)
         <div x-data="{ expanded: false }" class="overflow-hidden bg-white border border-gray-200 rounded-lg shadow-sm">
+
             <!-- Header - Clickable Area -->
-            <button @click="expanded = !expanded"
-                class="flex items-center justify-between w-full px-4 py-3 text-left transition-colors hover:bg-gray-50 font-anuphan">
-                <div>
-                    <h3 class="text-gray-900"><span class="text-sm">{{ $employee->EmpCode }} </span> <span
-                            class="font-bold text-blue-800 text-md">
-                            {{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}} </span></h3>
-                    <p class="text-sm text-gray-600">{{ $employee->Position }}</p>
+            <button @click="expanded = !expanded" class="w-full flex items-center justify-between gap-2 px-4 py-3 text-left transition-colors font-anuphan
+            {{ $employee->Status === 1 ? 'hover:bg-gray-50' : 'bg-red-100 hover:bg-red-50' }}">
+
+                <div class="flex items-center w-full gap-4">
+                    <!-- Image -->
+                    <div class="flex-shrink-0">
+                        <img src="{{ $employee->Image ? asset('storage/'.$employee->Image) : asset('images/users/avatar-7.jpg') }}"
+                            class="object-cover w-16 h-16 border-2 border-blue-700 rounded-full"
+                            alt="User-Profile-Image">
+                    </div>
+
+                    <!-- Info -->
+                    <div class="flex flex-col justify-center flex-grow">
+                        <h3 class="font-bold text-blue-800 text-md">
+                            {{ $employee->empTitle->EmpTitleName }} {{ $employee->EmpName }}
+                        </h3>
+                        <p class="text-sm text-gray-600">{{ $employee->Position }}</p>
+                    </div>
                 </div>
+
+                <!-- Arrow Icon -->
                 <svg x-bind:class="{ 'transform rotate-180': expanded }"
-                    class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor"
+                    class="flex-shrink-0 w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor"
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
             </button>
 
             <!-- Expandable Content -->
-            <div x-show="expanded" x-collapse class="px-4 pt-2 pb-4 border-t border-gray-100">
-                <div class="grid grid-cols-2 gap-4 ">
+            <div x-show="expanded" x-collapse
+                class="px-4 pt-2 pb-4 space-y-3 text-sm text-gray-800 border-t border-gray-100 font-anuphan">
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                        <p class="text-xs font-medium text-gray-500 font-anuphan">ฝ่าย</p>
-                        <p class="text-sm text-gray-800 font-anuphan">{{ $employee->webDept->DeptName }}</p>
+                        <p class="text-xs font-medium text-gray-500">รหัสพนักงาน</p>
+                        <p>{{ $employee->EmpCode }}</p>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-gray-500 font-anuphan">วันที่เริ่มงาน</p>
-                        <p class="text-sm font-anuphan">{{
-                            \Carbon\Carbon::parse($employee->BeginWorkDate)->locale('th')->translatedFormat('d F
-                            Y') }}</p>
+                        <p class="text-xs font-medium text-gray-500">ฝ่าย</p>
+                        <p>{{ $employee->webDept->DeptName }}</p>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-gray-500 font-anuphan">วันเกิด</p>
-                        <p class="text-sm font-anuphan">{{
-                            \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F Y')
+                        <p class="text-xs font-medium text-gray-500">วันที่เริ่มงาน</p>
+                        <p>{{ \Carbon\Carbon::parse($employee->BeginWorkDate)->locale('th')->translatedFormat('d F Y')
                             }}</p>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-gray-500 font-anuphan">วุฒิการศึกษา</p>
-                        <p class="text-sm font-anuphan">{{$employee->education->EduName}}</p>
+                        <p class="text-xs font-medium text-gray-500">วันเกิด</p>
+                        <p>{{ \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F Y') }}</p>
                     </div>
                     <div>
-                        <a href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
-                            <i class="me-4 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
-                                style="font-size: 16px; vertical-align: middle;"></i>
-                        </a>
-                        <a href="#" wire:click='confirmEdit({{ $employee->EmpID  }})'>
-                            <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
-                                style="font-size: 16px; vertical-align: middle;"></i>
-                        </a>
-                        @can('delete user')
-                        <a href="#" wire:click='confirmDelete({{ $employee->EmpID }})'>
-                            <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
-                                style="font-size: 16px; vertical-align: middle;"></i>
-                        </a>
-                        @endcan
+                        <p class="text-xs font-medium text-gray-500">วุฒิการศึกษา</p>
+                        <p>{{ $employee->education->EduName }}</p>
                     </div>
+                </div>
 
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-4 pt-2 text-base">
+                    <a href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
+                        <i class="transition fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
+                            style="font-size: 16px;"></i>
+                    </a>
+                    <a href="#" wire:click='confirmEdit({{ $employee->EmpID }})'>
+                        <i class="transition fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
+                            style="font-size: 16px;"></i>
+                    </a>
+                    @can('delete user')
+                    <a href="#" wire:click='confirmDelete({{ $employee->EmpID }})'>
+                        <i class="transition fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
+                            style="font-size: 16px;"></i>
+                    </a>
+                    @endcan
                 </div>
             </div>
         </div>
+
         @empty
         <div class="p-4 text-center text-gray-500 bg-white rounded-lg shadow">
             No employees found
