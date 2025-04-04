@@ -75,7 +75,7 @@ class ProductionLive extends Component
     }
     public function sumFFB()
     {
-        $ffbPurchase = is_numeric($this->FFBPurchase) ?  str_replace(',', '', $this->FFBPurchase): 0;
+        $ffbPurchase = str_replace(',', '', $this->FFBPurchase)?? 0;
         $ffbForward = str_replace(',', '', $this->FFBForward) ?? 0;
 
         $this->TotalFFB = $ffbPurchase + $ffbForward;
