@@ -214,7 +214,7 @@
 
             <!-- Header - Clickable Area -->
             <button @click="expanded = !expanded" class="w-full flex items-center justify-between gap-2 px-4 py-3 text-left transition-colors font-anuphan
-            {{ $employee->Status === 1 ? 'hover:bg-gray-50' : 'bg-red-100 hover:bg-red-50' }}">
+            {{ $employee->Status === 1 ? 'bg-gray-50 hover:bg-gray-100' : 'bg-red-100 hover:bg-red-50' }}">
 
                 <div class="flex items-center w-full gap-4">
                     <!-- Image -->
