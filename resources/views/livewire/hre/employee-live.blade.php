@@ -769,11 +769,19 @@
                 </div>
 
                 <div class="col-span-3 mb-3 font-anuphan">
-                    <div class="form-check">
+                    {{-- <div class="form-check">
                         <input class="font-semibold text-blue-900 rounded form-checkbox" type="checkbox" value=""
                             id="invalidCheck2" required>
                         <label class="ms-1.5" for="invalidCheck2">
                             สถานะปฎิบัติงาน
+                        </label>
+                    </div> --}}
+                    <div class="flex items-center mt-2">
+                        <input type="checkbox" id="Status" class="form-switch"
+                            wire:model="Status" wire:change="updateStatus" {{ $Status ? 'checked' : '' }}>
+
+                        <label class="ms-1.5" for="Status">
+                            {{ $Status ? 'ปฎิบัติงาน' : 'ลาออก' }}
                         </label>
                     </div>
                 </div>

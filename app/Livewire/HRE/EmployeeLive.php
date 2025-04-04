@@ -67,7 +67,7 @@ class EmployeeLive extends Component
     public $ProvinceName;
     public $ZipCode;
     public $Image;
-    public $Status = "";
+    public $Status = 1;
     public $Email;
     public $Title;
     public $age;
@@ -140,7 +140,7 @@ class EmployeeLive extends Component
         'ProvinceID' => 'required',
         'ZipCode' => 'required',
         // 'Image' => 'required',
-        'Status' => 'required',
+        'Status' => 'boolean',
         'Email' => 'required',
         'Tel' => 'required',
         'Company' => 'required',
@@ -355,6 +355,11 @@ class EmployeeLive extends Component
         $this->resetInputFields();
         $this->showModal = false;
     }
+
+    public function updateStatus()
+    {
+        //
+    }
     public function resetInputFields()
     {
         $this->EmpID = '';
@@ -421,7 +426,7 @@ class EmployeeLive extends Component
                 'Email' => 'nullable',
                 'Tel' => 'nullable',
                 'Image' => 'image|max:2048',
-                'Status' => 'nullable',
+                'Status' => 'boolean',
             ]
         );
 
@@ -446,7 +451,9 @@ class EmployeeLive extends Component
                 $validatedData['Image'] = $this->Image;
             }
         }
+
         Employee::create($validatedData);
+
         $this->dispatch(
             'alert',
             position: "center",
@@ -554,7 +561,7 @@ class EmployeeLive extends Component
                 'Email' => 'nullable',
                 'Tel' => 'nullable',
                 // 'Image' => 'image|max:4096',
-                'Status' => 'nullable',
+                'Status' => 'boolean',
             ]
         );
         $employee = Employee::findOrFail($this->updateId);
@@ -582,7 +589,6 @@ class EmployeeLive extends Component
             // ใช้ไฟล์เดิม
             $validatedData['Image'] = $this->oldImage;
         }
-
 
         $employee->update($validatedData);
         $this->dispatch(
