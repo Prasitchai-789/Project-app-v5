@@ -406,7 +406,7 @@ class EmployeeLive extends Component
         );
 
         $lastEmpID = Employee::max('EmpID');
-        $validatedData['EmpID'] = $lastEmpID ? $lastEmpID + 1 : 1001; // ถ้ายังไม่มีข้อมูลเริ่มที่ 1001
+        // $validatedData['EmpID'] = $lastEmpID ? $lastEmpID + 1 : 1001; // ถ้ายังไม่มีข้อมูลเริ่มที่ 1001
         if ($this->Image) {
             if ($this->Image instanceof \Illuminate\Http\UploadedFile) {
                 // ดึงชื่อไฟล์และส่วนขยาย
