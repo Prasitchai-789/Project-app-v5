@@ -215,11 +215,11 @@ class ProductionLive extends Component
                 'CS2' => 'nullable',
                 'PikupRemain2' => 'nullable',
             ]);
+            $validatedData['FFBPurchase'] = (float) str_replace(',', '', $this->FFBPurchase);
             $validatedData['TotalFFB'] = $this->sumFFB();
             $validatedData['FFBGoodQty'] = str_replace(',', '', number_format($this->sumFFBGoodQty(), 2));
             $validatedData['FFBRemain'] = str_replace(',', '', $this->sumFFBRemain());
             $validatedData['RamRemain2'] = $this->sumRamRemain();
-
             Production::create($validatedData);
 
             $this->dispatch(
