@@ -141,16 +141,33 @@
         <div class="page-header">
             <div class="p-6 bg-white rounded-lg shadow-lg">
                 <div class="flex items-center justify-between mb-2">
-                    <!-- ส่วนของ Input วันที่ -->
-                    <div class="flex items-center">
-                        <label for="selectedDate"
-                            class="items-center inline-block text-sm font-medium text-default-800 me-2 font-anuphan">เลือกวันที่</label>
-                        <div class="md:col-span-3">
-                            <input
-                                class="font-semibold text-blue-900 rounded-lg form-input focus:ring-blue-500 focus:border-blue-500"
-                                type="date" id="selectedDate" wire:model="selectedDate" wire:change="SelectedDate">
+                    <div class="flex items-center gap-x-2">
+                        <!-- ส่วนของ Input วันที่ -->
+                        <div class="flex items-center">
+                            <label for="selectedDate"
+                                class="items-center inline-block text-sm font-medium text-default-800 me-2 font-anuphan">เลือกวันที่</label>
+                            <div class="md:col-span-3">
+                                <input
+                                    class="font-semibold text-blue-900 rounded-lg form-input focus:ring-blue-500 focus:border-blue-500"
+                                    type="date" id="selectedDate" wire:model="selectedDate" wire:change="SelectedDate">
+                            </div>
+                        </div>
+
+                        <!-- Topbar Search -->
+                        <div class="relative items-center hidden md:flex">
+                            <div class="absolute inset-y-0 flex items-center pointer-events-none start-0 ps-3">
+                                <i class="text-base i-tabler-search"></i>
+                            </div>
+                            <input type="search"
+                                class="px-10 border-transparent rounded-lg form-input bg-default-500/10 focus:border-transparent w-80 font-anuphan focus:ring-0"
+                                wire:model="search" wire:model.lazy="search" id="search" name="search"
+                                placeholder="ค้นหา...">
+                            {{-- <button type="button" class="absolute inset-y-0 flex items-center end-0 pe-3">
+                                <i class="text-base i-tabler-microphone hover:text-black"></i>
+                            </button> --}}
                         </div>
                     </div>
+
                     <!-- ส่วนของปุ่มต่างๆ -->
                     <button type="button"
                         class="px-4 py-2 text-sm font-bold text-white transition rounded-lg bg-primary hover:bg-blue-500 hover:shadow-lg hover:scale-105"
@@ -255,8 +272,7 @@
                 <form wire:submit.prevent="{{ $edit ? 'updateSalesPlan' : 'saveSalesPlan' }}" id="formAddSalesPlan">
                     <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
                         <div class="">
-                            <label for="SOPDate"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="SOPDate" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 วันที่รับสินค้า
                             </label>
                             <div class="flex">
@@ -273,8 +289,7 @@
 
                     <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
                         <div class="">
-                            <label for="GoodID"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="GoodID" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 ชื่อสินค้า
                             </label>
                             <div class="flex">
@@ -297,8 +312,7 @@
                             @endif
                         </div>
                         <div class="">
-                            <label for="AmntLoad"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="AmntLoad" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 แผนการโหลด
                             </label>
                             <div class="flex">
@@ -315,8 +329,7 @@
 
                     <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
                         <div class="">
-                            <label for="CustID"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="CustID" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 รหัสคู่ค้า
                             </label>
                             <div class="flex">
@@ -324,8 +337,8 @@
                                     class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                                     <i class="fa-solid fa-clipboard-user"></i>
                                 </div>
-                                <input type="text" id="CustCode" name="CustCode" wire:model="CustCode"
-                                    list="CustCodes" wire:change="getCustName($event.target.value)"
+                                <input type="text" id="CustCode" name="CustCode" wire:model="CustCode" list="CustCodes"
+                                    wire:change="getCustName($event.target.value)"
                                     class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
                                     required placeholder="เลือก...">
 
@@ -347,8 +360,7 @@
 
 
                         <div class="">
-                            <label for="CustName"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="CustName" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 ชื่อคู่ค้า
                             </label>
                             <div class="flex">
@@ -358,7 +370,7 @@
                                 </div>
                                 <input type="text" placeholder=""
                                     class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
-                                    id="CustName" name="CustName" wire:model="CustName" readonly/>
+                                    id="CustName" name="CustName" wire:model="CustName" readonly />
                             </div>
                         </div>
 
@@ -366,8 +378,7 @@
 
                     <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-1 font-anuphan">
                         <div class="">
-                            <label for="Recipient"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="Recipient" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 ปลายทาง
                             </label>
                             <div class="flex">
@@ -390,8 +401,7 @@
                     @if($edit)
                     <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
                         <div class="">
-                            <label for="NumberCar"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="NumberCar" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 ทะเบียนรถ
                             </label>
                             <div class="flex">
@@ -410,8 +420,7 @@
                             </div>
                         </div>
                         <div class="">
-                            <label for="DriverName"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="DriverName" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 ชื่อคนขับ
                             </label>
                             <div class="flex">
@@ -434,8 +443,7 @@
                     <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
                         @foreach($drivers as $index => $driver)
                         <div class="">
-                            <label for="NumberCar"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="NumberCar" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 ทะเบียนรถ
                             </label>
                             <div class="flex">
@@ -455,8 +463,7 @@
                             </div>
                         </div>
                         <div class="">
-                            <label for="DriverName"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="DriverName" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 ชื่อคนขับ
                             </label>
                             <div class="flex">
@@ -490,8 +497,7 @@
 
                     <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-1 font-anuphan">
                         <div class="">
-                            <label for="Remarks"
-                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
+                            <label for="Remarks" class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 หมายเหตุ
                             </label>
                             <div class="flex">

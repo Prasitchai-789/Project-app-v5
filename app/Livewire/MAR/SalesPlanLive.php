@@ -54,6 +54,7 @@ class SalesPlanLive extends Component
     public $progressPKN = 0;
     public $progressShell = 0;
     public $progressEFB = 0;
+    public $search = '';
     public bool $isLoading = false;
 
     public function initLoading()
@@ -69,6 +70,11 @@ class SalesPlanLive extends Component
     {
         $this->resetInputFields();
         $this->showModal = false;
+    }
+
+    public function updatedSearch()
+    {
+        
     }
     public function mount()
     {
@@ -86,9 +92,9 @@ class SalesPlanLive extends Component
         $this->driveNames = SalesPlan::select('DriverName')->distinct()->pluck('DriverName')->toArray();
         $this->recipients = SalesPlan::select('Recipient')->distinct()->pluck('Recipient')->toArray();
         $this->emCusts = EMCust::select('CustID', 'CustName')
-        ->orderBy('CustName', 'asc')
-        ->distinct() // ป้องกันค่าซ้ำ
-        ->get();
+            ->orderBy('CustName', 'asc')
+            ->distinct() // ป้องกันค่าซ้ำ
+            ->get();
         // $this->emCusts = EMCust::orderBy('CustCode', 'asc')->get();
         $this->SelectedDate();
     }
@@ -157,6 +163,12 @@ class SalesPlanLive extends Component
     public function render()
     {
         $salesPlans = SalesPlan::whereDate('SOPDate', $this->selectedDate)
+        ->where(function ($query) {
+            $query->where('DriverName', 'like', '%' . $this->search . '%')
+                  ->orWhereHas('emCust', function ($subQuery) {
+                      $subQuery->where('CustName', 'like', '%' . $this->search . '%');
+                  });
+        })
             ->orderBy('SOPID', 'desc')
             ->paginate(50);
 
@@ -233,7 +245,6 @@ class SalesPlanLive extends Component
 
             $this->closeModal();
             $this->mount();
-
         } catch (\Illuminate\Validation\ValidationException $e) {
             $this->dispatch(
                 'alert',
