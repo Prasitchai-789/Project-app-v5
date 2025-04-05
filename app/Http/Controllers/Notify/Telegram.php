@@ -124,4 +124,95 @@ class Telegram extends Controller
             'text' => $message,
         ]);
     }
+
+    public function sendToTelegramHRE($message)
+    {
+        $telegram = new Api('8032779836:AAHQVLlQcHHIq_M2jvrJ7pBKrKIb9RxPNOc');
+        $chatId =  -4729570815;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
+    public function sendToTelegramQMR($message)
+    {
+        $telegram = new Api('7256077525:AAE1rwothM9bHbC8eTNDbOEYGu_R8YYVJ-g');
+        $chatId =  -4657031678;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
+    public function sendToTelegramACC($message)
+    {
+        $telegram = new Api('8183230777:AAFBRt_w2jSph63BE_VkMCMxe1zDfuYhDjs');
+        $chatId =  -4610724027;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
+    public function sendToTelegramPRO($message)
+    {
+        $telegram = new Api('7820407091:AAHldXb_-3EJiMbGAdEy6CBLcK1jYZa5H-c');
+        $chatId =  -4765805337;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
+    public function sendToTelegramSEC($message)
+    {
+        $telegram = new Api('');
+        $chatId =  -1;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
+    public function sendToTelegramRPO($message)
+    {
+        $telegram = new Api('7860083508:AAFdY1aEWiSWZAdLrcLlrS3PhnOXHup6T3k');
+        $chatId =  -4788501485;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
+    public function sendToTelegramPUR($message)
+    {
+        $telegram = new Api('');
+        $chatId =  -1;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
+    public function sendToTelegramQAC($message)
+    {
+        $telegram = new Api('');
+        $chatId =  -1;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
+    public function sendToTelegramMAR($message)
+    {
+        $telegram = new Api('');
+        $chatId =  -1;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
 }

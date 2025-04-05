@@ -106,7 +106,7 @@ class LeaveRequestList extends Component
             $empIDs = DB::connection('sqlsrv2')->table('Webapp_Emp')
             ->where('EmpName', 'like', '%' . $this->search . '%')
             ->pluck('EmpID');
-        } elseif (Auth::user()->hasAnyRole(['user-HRE', 'admin', 'GM', 'admin-HRE'])) {
+        } elseif (Auth::user()->hasAnyRole(['admin', 'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR','admin-QAC','admin-SEC','admin-PUR','admin-MT'])) {
             $empIDs = DB::connection('sqlsrv2')->table('Webapp_Emp')
             ->where('EmpName', 'like', '%' . $this->search . '%')
             ->where('DeptID', $this->DeptID)

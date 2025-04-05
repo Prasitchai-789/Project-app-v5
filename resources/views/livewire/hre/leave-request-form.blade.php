@@ -3,7 +3,7 @@
 
     <div class="p-6 bg-white rounded-lg shadow-md">
         <form class="form " wire:submit.prevent="saveLeaveRequest" id="myForm">
-            <div class="grid grid-cols-1 gap-4 m-2 mb-3 md:grid-cols-2 font-anuphan">
+            <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-2 font-anuphan">
                 <div class="">
                     <label for="EmpID"
                         class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
@@ -21,7 +21,7 @@
                             <option selected value="">เลือก...</option>
                             @foreach ($employees as $employee)
                                 <option value="{{ $employee->EmpID }}">
-                                    {{ $employee->EmpTitleName }}{{ $employee->EmpName }}
+                                    {{ $employee->empTitle->EmpTitleName }}{{ $employee->EmpName }}
                                 </option>
                             @endforeach
                         </select>
@@ -52,7 +52,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-4 m-2 mb-3 md:grid-cols-2 font-anuphan">
+            <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-2 font-anuphan">
                 <div class="">
                     <label for="DateStart"
                         class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
@@ -101,7 +101,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-4 m-2 mb-3 md:grid-cols-1 font-anuphan">
+            <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-1 font-anuphan">
                 <div class="">
                     <label for="DocText"
                         class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">

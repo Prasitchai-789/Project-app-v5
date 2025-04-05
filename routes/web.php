@@ -137,3 +137,9 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user|admin-QMR|u
 Route::get('/table-user', [DataTableController::class, 'dataTable'])->name('table-user');
 Route::get('/employee/table', [DataTableController::class, 'employeeTable'])->name('employee/table');
 
+//-------- User ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-HRE|user']], function () {
+    Route::get('/employee/leave', [Employee::class, 'employeeLeave'])->name('employee.leave');
+    Route::get('/leave-form', [Employee::class, 'leaveRequestForm'])->name('leave.form');
+    Route::get('/leave-list', [Employee::class, 'leaveRequestList'])->name('leave.list');
+});

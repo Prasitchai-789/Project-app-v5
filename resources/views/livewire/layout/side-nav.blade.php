@@ -68,7 +68,7 @@
                 @endcan
 
                 @can('view ALL')
-                <li class="px-3 py-2 text-sm font-medium text-default-400 font-anuphan">ผู้ใช้</li>
+                <li class="px-3 py-2 text-sm font-medium text-default-400 font-prompt">ผู้ใช้</li>
                 <li class="menu-item hs-accordion">
                     <a href="javascript:void(0)"
                         class="hs-accordion-toggle group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
@@ -78,7 +78,7 @@
                     </a>
 
                     <div id="sidenavLevel"
-                        class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300 font-anuphan">
+                        class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300 font-prompt">
                         <ul class="mt-1 space-y-1">
                             <li class="menu-item">
                                 <a href="{{ route('car-request') }}"
@@ -88,14 +88,14 @@
                                 </a>
                             </li>
                             <li class="menu-item">
-                                <a href="{{ route('leave.request') }}"
+                                <a href="{{ route('leave.form') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
                                     <i class="menu-dot"></i>
                                     <span class="menu-text">แบบฟอร์มขอลางาน</span>
                                 </a>
                             </li>
                             <li class="menu-item">
-                                <a href="{{ route('leave.requests') }}"
+                                <a href="{{ route('leave.list') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
                                     <i class="menu-dot"></i>
                                     <span class="menu-text">รายการคำขอลางาน</span>

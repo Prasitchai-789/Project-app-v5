@@ -36,17 +36,21 @@
             <table class="min-w-full divide-y divide-gray-200 ">
                 <thead class="rounded-lg shadow-md bg-gray-50 font-anuphan">
                     <tr>
-                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">พนักงาน
+                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">
+                            พนักงาน
                         </th>
-                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">ประเภท
+                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">
+                            ประเภท
                         </th>
-                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">วันที่ลา
+                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">
+                            วันที่ลา
                         </th>
                         <th class="px-6 py-3 font-bold tracking-wider text-gray-500 uppercase text-end text-md">จำนวนวัน
                         </th>
                         <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">สถานะ
                         </th>
-                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">ผู้อนุมัติ
+                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">
+                            ผู้อนุมัติ
                         </th>
                     </tr>
                 </thead>
@@ -62,7 +66,8 @@
                                 </div>
                                 <div class="ml-4">
                                     <div class="font-medium text-blue-700 text-md">{{
-                                        $request->employee->empTitle->EmpTitleName }}{{ $request->employee->EmpName }}</div>
+                                        $request->employee->empTitle->EmpTitleName }}{{ $request->employee->EmpName }}
+                                    </div>
                                     <div class="text-sm text-gray-700">{{ $request->employee->webDept->DeptName ?? '' }}
                                     </div>
                                 </div>
@@ -70,7 +75,8 @@
                         </td>
                         <td class="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">
                             <div class="ml-4">
-                                <div class="font-medium text-blue-700 text-md">{{ $request->type->TypeDayOffName }}</div>
+                                <div class="font-medium text-blue-700 text-md">{{ $request->type->TypeDayOffName }}
+                                </div>
                                 <div class="text-sm text-gray-700">{{ $request->DocText ?? '' }}
                                 </div>
                             </div>
@@ -82,7 +88,8 @@
                                     H:i') }}
                                 </div>
                                 <div class="font-medium text-gray-700">
-                                    {{\Carbon\Carbon::parse($request->DateEnd )->locale('th')->translatedFormat('d F Y H:i')
+                                    {{\Carbon\Carbon::parse($request->DateEnd )->locale('th')->translatedFormat('d F Y
+                                    H:i')
                                     }}
                                 </div>
                             </div>
@@ -92,13 +99,22 @@
                         </td>
                         <td class="px-6 py-4 text-center whitespace-nowrap">
                             @if($request->DocStatus == '1000')
+                            @if(Auth::user()->hasAnyRole(['developer', 'admin',
+                            'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR']))
                             <button
-                            class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
-                            wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
+                                wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
+                                <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                                รออนุมัติ
+                            </button>
+                            @else
                             <span
-                                class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
-                            รออนุมัติ
-                        </button>
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px]  transition-transform duration-200">
+                                <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                                รออนุมัติ
+                            </span>
+
+                            @endif
                             @elseif($request->DocStatus == '1001')
                             <span
                                 class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[80px] max-w-[80px]">
@@ -164,7 +180,8 @@
         <!-- Mobile View (Grid Cards) -->
         <div class="space-y-4 sm:hidden">
             @forelse ($requests as $request)
-            <div x-data="{ expanded: false }" class="overflow-hidden bg-white border border-gray-200 rounded-lg shadow-sm">
+            <div x-data="{ expanded: false }"
+                class="overflow-hidden bg-white border border-gray-200 rounded-lg shadow-sm">
 
                 <!-- Header - Clickable Area -->
                 <button @click="expanded = !expanded" class="flex items-center justify-between w-full gap-2 px-4 py-3 text-left transition-colors font-anuphan focus:outline-none
@@ -180,7 +197,8 @@
                                 <div class="text-sm font-medium text-blue-700">
                                     {{ $request->employee->empTitle->EmpTitleName }}{{ $request->employee->EmpName }}
                                 </div>
-                                <div class="text-xs text-gray-500">{{ $request->employee->webDept->DeptName ?? '' }}</div>
+                                <div class="text-xs text-gray-500">{{ $request->employee->webDept->DeptName ?? '' }}
+                                </div>
                             </div>
                         </div>
 
@@ -188,8 +206,8 @@
 
                     <!-- Arrow Icon -->
                     <svg x-bind:class="{ 'transform rotate-180': expanded }"
-                        class="flex-shrink-0 w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor"
-                        viewBox="0 0 24 24">
+                        class="flex-shrink-0 w-5 h-5 text-gray-500 transition-transform" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
@@ -200,13 +218,16 @@
                     <div class="mt-3 space-y-2">
                         <div class="flex justify-between">
                             <span class="text-sm font-medium text-gray-500">ประเภท:</span>
-                            <span class="text-sm font-semibold text-gray-900">{{ $request->type->TypeDayOffName }}</span>
+                            <span class="text-sm font-semibold text-gray-900">{{ $request->type->TypeDayOffName
+                                }}</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-sm font-medium text-gray-500">วันที่ลา:</span>
                             <span class="text-sm font-semibold text-gray-900">
-                                {{ \Carbon\Carbon::parse($request->DateStart)->locale('th')->translatedFormat('d M Y H:i') }} -
-                                {{ \Carbon\Carbon::parse($request->DateEnd)->locale('th')->translatedFormat('d M Y H:i') }}
+                                {{ \Carbon\Carbon::parse($request->DateStart)->locale('th')->translatedFormat('d M Y
+                                H:i') }} -
+                                {{ \Carbon\Carbon::parse($request->DateEnd)->locale('th')->translatedFormat('d M Y H:i')
+                                }}
                             </span>
                         </div>
                         <div class="flex justify-between">
@@ -223,12 +244,11 @@
                         <div class="flex justify-end pt-4 mt-4 border-t border-gray-100">
                             @if($request->DocStatus == '1000')
                             <button
-                            class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
-                            wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
-                            <span
-                                class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
-                            รออนุมัติ
-                        </button>
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
+                                wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
+                                <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                                รออนุมัติ
+                            </button>
                             @elseif($request->DocStatus == '1001')
                             <span
                                 class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[80px] max-w-[80px]">
@@ -258,5 +278,3 @@
         </div>
     </div>
 </div>
-
-

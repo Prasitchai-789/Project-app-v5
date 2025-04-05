@@ -2,12 +2,13 @@
 
 namespace App\Livewire\HRE;
 
-use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\HRE\Employee;
 use App\Models\HRE\LeaveRequest;
 use App\Models\HRE\WebappTypeDayOff;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Notify\Telegram;
 
 class LeaveRequestForm extends Component
 {
@@ -46,10 +47,10 @@ class LeaveRequestForm extends Component
     public function render()
     {
 
-        if (Auth::user()->hasAnyRole(['developer'])) {
+        if (Auth::user()->hasAnyRole(['developer','admin-HRE'])) {
             $employees = Employee::orderBy('EmpID', 'asc')
             ->get();
-        } elseif (Auth::user()->hasAnyRole(['user-HRE', 'admin', 'GM', 'admin-HRE'])) {
+        } elseif (Auth::user()->hasAnyRole(['admin', 'GM', 'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR','admin-QAC','admin-SEC','admin-PUR','admin-MT'])) {
             $employees = Employee::orderBy('EmpID', 'asc')
             ->where('DeptID', $this->DeptID)
             ->get();
@@ -85,6 +86,50 @@ class LeaveRequestForm extends Component
         $leaveRequest->DocStatus = $this->DocStatus;
         $leaveRequest->DocText = $this->DocText;
         $leaveRequest->save();
+
+        $message = "แจ้งขออนุญาต" .
+                "\n" . "🙎‍♂️ : "  . $leaveRequest->employee->empTitle->EmpTitleName.$leaveRequest->employee->EmpName .
+                "\n" . "🛄 ขอลา"  . $leaveRequest->type->TypeDayOffName ."\n "  .
+                "\n" . "📆 วันที่ : " . $leaveRequest->DateStart .
+                "\n" . "📆 ถึงวันที่ : " . $leaveRequest->DateEnd . "\n " .
+                "\n" . "🔵 จํานวน : " . $leaveRequest->TotalLeave . " วัน \n" .
+                "\n" . "📩  : " . "http://isanpalm.dyndns.info:8000/leave-list";
+
+        $Telegram = new Telegram();
+        if ($leaveRequest->employee->DeptID == 1012) {
+            $Telegram->sendToTelegramITE($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1000) {
+            $Telegram->sendToTelegramHRE($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1001) {
+            $Telegram->sendToTelegramACC($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1002) {
+            $Telegram->sendToTelegramRPO($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1003) {
+            $Telegram->sendToTelegramMAR($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1004) {
+            $Telegram->sendToTelegramPUR($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1005) {
+            $Telegram->sendToTelegramQAC($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1006) {
+            $Telegram->sendToTelegramPRO($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1007) {
+            $Telegram->sendToTelegramSEC($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1009) {
+            $Telegram->sendToTelegramQMR($message);
+            $Telegram->sendToTelegramHRE($message);
+        } else  {
+            $Telegram->sendToTelegramHRE($message);
+        }
+
         session()->flash('message', 'ดำเนินการส่งคำขอการลา ของคุณ' . $leaveRequest->employee->EmpName . ' เรียบร้อยแล้ว');
         $this->dispatch(
             'alert',
