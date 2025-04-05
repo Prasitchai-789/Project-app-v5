@@ -186,10 +186,10 @@
                                         {{ $salesPlan->GoodName }}
                                     </td>
 
-                                    <td class="p-2 pl-4 border min-w-[100px] max-w-[100px] truncate">
+                                    <td class="p-2 pl-4 border">
                                         {{ $salesPlan->NumberCar }}
                                     </td>
-                                    <td class="p-2 pl-4 border min-w-[80px] max-w-[120px] truncate">
+                                    <td class="p-2 pl-4 border">
                                         {{ $salesPlan->DriverName }}
                                     </td>
 
