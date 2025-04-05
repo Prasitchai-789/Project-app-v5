@@ -179,10 +179,10 @@
                             <tbody>
                                 @foreach ($salesPlans as $salesPlan)
                                 <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
-                                    <td class="p-2 text-center border min-w-[60px] max-w-[60px] truncate">{{
+                                    <td class="p-2 text-center border">{{
                                         \Carbon\Carbon::parse($salesPlan->SOPDate)->locale('th')->translatedFormat('d/m/Y')
                                         }}</td>
-                                    <td class="p-2 text-center border min-w-[60px] max-w-[80px] truncate">
+                                    <td class="p-2 text-center border">
                                         {{ $salesPlan->GoodName }}
                                     </td>
 
@@ -193,11 +193,11 @@
                                         {{ $salesPlan->DriverName }}
                                     </td>
 
-                                    <td class="p-2 pl-4 border min-w-[60px] max-w-[150px] truncate">
+                                    <td class="p-2 pl-4 border">
                                         {{ $salesPlan->emCust->CustName ?? '' }}
                                     </td>
 
-                                    <td class="p-2 pr-4 font-bold border text-end min-w-[100px] max-w-[100px] truncate">
+                                    <td class="p-2 pr-4 font-bold border text-end">
                                         {{ isset($salesPlan->NetWei) ? number_format($salesPlan->NetWei, 0, '.', ',') :
                                         '-' }}
                                     </td>
