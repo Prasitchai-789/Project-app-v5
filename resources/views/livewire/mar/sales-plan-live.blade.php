@@ -186,7 +186,7 @@
                                         {{ $salesPlan->GoodName }}
                                     </td>
 
-                                    <td class="p-2 pl-4 border min-w-[80px] max-w-[80px] truncate">
+                                    <td class="p-2 pl-4 border min-w-[100px] max-w-[100px] truncate">
                                         {{ $salesPlan->NumberCar }}
                                     </td>
                                     <td class="p-2 pl-4 border min-w-[80px] max-w-[120px] truncate">
@@ -197,7 +197,7 @@
                                         {{ $salesPlan->emCust->CustName ?? '' }}
                                     </td>
 
-                                    <td class="p-2 pr-4 font-bold border text-end">
+                                    <td class="p-2 pr-4 font-bold border text-end min-w-[100px] max-w-[100px] truncate">
                                         {{ isset($salesPlan->NetWei) ? number_format($salesPlan->NetWei, 0, '.', ',') :
                                         '-' }}
                                     </td>
