@@ -17,6 +17,11 @@ class LeaveRequestForm extends Component
     public $DateEnd;
     public $DocStatus = 1000;
     public $TypeDayOffID;
+    public $TotalLeave;
+    public $DocDate;
+    public $DocSaveDate;
+    public $DocText;
+    public $HRE;
     public function mount()
     {
         $employeeUser = Auth::user();
@@ -61,11 +66,11 @@ class LeaveRequestForm extends Component
         $leaveRequest->DocDate = now();
         $leaveRequest->EmpID = $this->EmpID;
         $leaveRequest->DateStart = $this->DateStart = Carbon::parse($this->DateStart)->format('Y-m-d H:i:s');
-
         $leaveRequest->DateEnd = $this->DateStart = Carbon::parse($this->DateEnd)->format('Y-m-d H:i:s');
-
         $leaveRequest->TypeDayOffID = $this->TypeDayOffID;
+        $leaveRequest->TotalLeave = $this->TotalLeave;
         $leaveRequest->DocStatus = $this->DocStatus;
+        $leaveRequest->DocText = $this->DocText;
         $leaveRequest->save();
         session()->flash('message', 'Leave request submitted successfully.');
     }

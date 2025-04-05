@@ -93,7 +93,7 @@
                             class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                             <i class="fa-solid fa-arrow-up-1-9"></i>
                         </div>
-                        <input type="number" placeholder=""
+                        <input type="text" placeholder=""
                             class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
                             id="TotalLeave" name="TotalLeave" wire:model="TotalLeave" required />
                             @error('TotalLeave') <span class="text-sm text-red-500">{{ $message }}</span> @enderror

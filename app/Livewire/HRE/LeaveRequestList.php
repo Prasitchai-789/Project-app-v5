@@ -56,6 +56,7 @@ class LeaveRequestList extends Component
         if ($leaveRequest) {
             $leaveRequest->update([
                 'DocStatus' => 1001,
+                'DocSaveDate' => now(),
                 'HRE' => Auth::user()->name,
             ]);
 
@@ -71,6 +72,7 @@ class LeaveRequestList extends Component
         if ($leaveRequest) {
             $leaveRequest->update([
                 'DocStatus' => 1002,
+                'DocSaveDate' => now(),
                 'HRE' => Auth::user()->name,
             ]);
 
