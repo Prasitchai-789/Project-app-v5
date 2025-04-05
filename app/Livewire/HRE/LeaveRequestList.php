@@ -16,6 +16,9 @@ class LeaveRequestList extends Component
     public $perPage = 10;
     public $search = '';
     public $leaveId ;
+    public $employeeId ;
+    public $EmpID ;
+    public $DeptID ;
 
     protected $listeners = [
         'deleteConfirmed' => 'deleteItem',
@@ -42,7 +45,7 @@ class LeaveRequestList extends Component
             $this->dispatch(
                 'confirmApproveRequest',
                 RequestId: $this->leaveId,
-                title: $empName[0]->EmpName . "\n" . "ขออนุญาตลา : " . $leaveRequest->type->TypeDayOffName,
+                title: $empName[0]->EmpName . "\n" . "ขอลา" . $leaveRequest->type->TypeDayOffName ."\n" . "   จำนวน : " . $leaveRequest->TotalLeave . " วัน",
                 text: "รายละเรียด : " . $leaveRequest->DocText,
             );
         } else {
@@ -84,9 +87,40 @@ class LeaveRequestList extends Component
 
     public function render()
     {
-        $empIDs = DB::connection('sqlsrv2')->table('Webapp_Emp')
+
+        $employeeUser = Auth::user();
+        if ($employeeUser) {
+            $this->employeeId = $employeeUser->emp_id;
+        } else {
+            $this->employeeId = null;
+        }
+        $employees = Employee::where('EmpID', $this->employeeId)
+            ->first();
+        if ($employees) {
+            $this->EmpID = $employees->EmpID;
+            $this->DeptID = $employees->DeptID;
+        } else {
+            $this->EmpID = null;
+        }
+        if (Auth::user()->hasAnyRole(['developer'])) {
+            $empIDs = DB::connection('sqlsrv2')->table('Webapp_Emp')
             ->where('EmpName', 'like', '%' . $this->search . '%')
             ->pluck('EmpID');
+        } elseif (Auth::user()->hasAnyRole(['user-HRE', 'admin', 'GM', 'admin-HRE'])) {
+            $empIDs = DB::connection('sqlsrv2')->table('Webapp_Emp')
+            ->where('EmpName', 'like', '%' . $this->search . '%')
+            ->where('DeptID', $this->DeptID)
+            ->pluck('EmpID');
+        } else {
+            $empIDs = DB::connection('sqlsrv2')->table('Webapp_Emp')
+            ->where('EmpName', 'like', '%' . $this->search . '%')
+            ->where('EmpID', $this->EmpID)
+            ->pluck('EmpID');
+        }
+
+        // $empIDs = DB::connection('sqlsrv2')->table('Webapp_Emp')
+        //     ->where('EmpName', 'like', '%' . $this->search . '%')
+        //     ->pluck('EmpID');
 
         $query = LeaveRequest::whereIn('EmpID', $empIDs)
             ->when($this->statusFilter !== 'all', function ($q) {

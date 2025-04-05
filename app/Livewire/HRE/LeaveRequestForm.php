@@ -22,6 +22,7 @@ class LeaveRequestForm extends Component
     public $DocSaveDate;
     public $DocText;
     public $HRE;
+    public $DeptID;
     public function mount()
     {
         $employeeUser = Auth::user();
@@ -34,6 +35,7 @@ class LeaveRequestForm extends Component
             ->first();
         if ($employees) {
             $this->EmpID = $employees->EmpID;
+            $this->DeptID = $employees->DeptID;
         } else {
             $this->EmpID = null;
         }
@@ -43,8 +45,19 @@ class LeaveRequestForm extends Component
     }
     public function render()
     {
-        $employees = Employee::orderBy('EmpID', 'asc')
+
+        if (Auth::user()->hasAnyRole(['developer'])) {
+            $employees = Employee::orderBy('EmpID', 'asc')
             ->get();
+        } elseif (Auth::user()->hasAnyRole(['user-HRE', 'admin', 'GM', 'admin-HRE'])) {
+            $employees = Employee::orderBy('EmpID', 'asc')
+            ->where('DeptID', $this->DeptID)
+            ->get();
+        } else {
+            $employees = Employee::orderBy('EmpID', 'asc')
+            ->where('EmpID', $this->EmpID)
+            ->get();
+        }
         $leaveTypes = WebappTypeDayOff::orderBy('TypeDayOffName', 'asc')
             ->get();
         return view('livewire.hre.leave-request-form',
@@ -72,6 +85,25 @@ class LeaveRequestForm extends Component
         $leaveRequest->DocStatus = $this->DocStatus;
         $leaveRequest->DocText = $this->DocText;
         $leaveRequest->save();
-        session()->flash('message', 'Leave request submitted successfully.');
+        session()->flash('message', 'ดำเนินการส่งคำขอการลา ของคุณ' . $leaveRequest->employee->EmpName . ' เรียบร้อยแล้ว');
+        $this->dispatch(
+            'alert',
+            position: "center",
+            icon: "success",
+            title: "ส่งคำขอเรียบร้อย",
+            showConfirmButton: false,
+            timer: 1500
+        );
+
+        $this->resetInputFields();
+    }
+
+    public function resetInputFields()
+    {
+        $this->DateStart = '';
+        $this->DateEnd = '';
+        $this->TypeDayOffID = '';
+        $this->DocText = '';
+        $this->TotalLeave = '';
     }
 }

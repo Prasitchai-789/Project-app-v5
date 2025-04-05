@@ -21,7 +21,7 @@
                             <option selected value="">เลือก...</option>
                             @foreach ($employees as $employee)
                                 <option value="{{ $employee->EmpID }}">
-                                    {{ $employee->EmpName }}
+                                    {{ $employee->EmpTitleName }}{{ $employee->EmpName }}
                                 </option>
                             @endforeach
                         </select>
