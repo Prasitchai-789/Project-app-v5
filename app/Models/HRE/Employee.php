@@ -3,6 +3,7 @@
 namespace App\Models\HRE;
 
 use Carbon\Carbon;
+use App\Models\User;
 use App\Models\WIN\EmpTitle;
 use App\Models\WIN\Religion;
 use App\Models\WIN\Education;
@@ -167,5 +168,15 @@ class Employee extends Model
         }
 
         return $this->Tel; // กรณีเป็นเบอร์รูปแบบอื่น
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function leaveRequests()
+    {
+        return $this->hasMany(LeaveRequest::class);
     }
 }

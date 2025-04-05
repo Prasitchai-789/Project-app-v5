@@ -318,6 +318,20 @@
                                     <span class="menu-text">รายงานเบิก</span>
                                 </a>
                             </li>
+                            <li class="menu-item">
+                                <a href="{{ route('leave.request') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">แบบฟอร์มขอลางาน</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ route('leave.requests') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">รายการคำขอลางาน</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>

@@ -21,7 +21,7 @@ Waves.attach(".waves-button", ["waves-effect", "waves-light"]); // ใช้ก�
 
 import SimpleBar from "simplebar";
 
-   
+
 
 
 class App {
@@ -313,11 +313,11 @@ window.addEventListener("confirmApprove", (event) => {
 
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
-            cancelButton: "bg-danger me-2 p-3 rounded text-white font-anuphan",
+            cancelButton: "bg-danger me-2 p-3 rounded text-white font-prompt",
             confirmButton:
-                "bg-success me-2 p-3 rounded text-white font-anuphan",
-            title: "font-prompt text-2xl",
-            htmlContainer: "font-prompt text-lg text-blue-500",
+                "bg-success me-2 p-3 rounded text-white font-prompt",
+            title: "font-prompt text-xl",
+            htmlContainer: "font-anuphan text-lg text-blue-500",
         },
         buttonsStyling: false,
     });
@@ -377,4 +377,62 @@ window.addEventListener("alertwarning", (event) => {
             htmlContainer: "font-prompt text-lg",
         },
     });
+});
+
+
+window.addEventListener("confirmApproveRequest", (event) => {
+    // ดึงค่าจาก event.detail ให้ถูกต้อง
+    const { RequestId, title, text } = event.detail;
+
+    const swalWithBootstrapButtons = Swal.mixin({
+        customClass: {
+            cancelButton: "bg-danger me-2 p-3 rounded text-white font-prompt",
+            confirmButton:
+                "bg-success me-2 p-3 rounded text-white font-prompt",
+            title: "font-prompt text-xl",
+            htmlContainer: "font-anuphan text-lg text-blue-500",
+        },
+        buttonsStyling: false,
+    });
+
+    swalWithBootstrapButtons
+        .fire({
+            title: title, // ใช้ title ที่รับมาจาก Livewire
+            text: text,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "อนุมัติ!",
+            cancelButtonText: "ไม่อนุมัติ",
+        })
+        .then((result) => {
+            if (result.isConfirmed) {
+                Livewire.dispatch("approveRequest", { RequestId });
+                Swal.fire({
+                    title: "อนุมัติแล้ว!",
+                    text: "คำขอได้ถูกอนุมัติเรียบร้อย.",
+                    icon: "success",
+                    showConfirmButton: false,
+                    timer: 2500,
+                    customClass: {
+                        title: "font-prompt text-2xl",
+                        htmlContainer: "font-prompt text-lg",
+                    },
+                    buttonsStyling: false,
+                });
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                Livewire.dispatch("rejectRequest", { RequestId });
+                Swal.fire({
+                    title: "ไม่อนุมัติ!",
+                    text: "คำขอได้ถูกปฏิเสธเรียบร้อย.",
+                    icon: "error",
+                    showConfirmButton: false,
+                    timer: 2500,
+                    customClass: {
+                        title: "font-prompt text-2xl",
+                        htmlContainer: "font-prompt text-lg",
+                    },
+                    buttonsStyling: false,
+                });
+            }
+        });
 });

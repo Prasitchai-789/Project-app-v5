@@ -26,5 +26,19 @@ class Employee extends Controller
         session(['employeeViewId' => $employeeViewId]);
         return view('hre.employee-view-index');
     }
-    
+
+    public function employeeLeave()
+    {
+        return view('hre.leave-request-index');
+    }
+    public function leaveRequestForm()
+    {
+        return view('hre.leave-request-form-index');
+    }
+
+    public function leaveRequestList()
+    {
+        return view('hre.leave-request-list-index');
+    }
+
 }

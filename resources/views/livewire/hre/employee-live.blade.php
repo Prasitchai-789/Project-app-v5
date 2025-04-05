@@ -121,7 +121,7 @@
                                 <div class="text-sm">{{ $employee->Position }}</div>
                             </td>
                             <td class="px-2 py-4 whitespace-nowrap">
-                                <div class="text-sm">{{$employee->webDept->DeptName}}</div>
+                                <div class="text-sm">{{$employee->webDept->DeptName ?? ''}}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="text-sm">{{
@@ -137,7 +137,7 @@
                                 <div class="text-sm">{{$employee->education->EduName}}</div>
                             </td>
                             <td class="min-w-[90px] max-w-[90px]  flex items-center justify-end mt-2">
-                                <a href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
+                                <a href="{{ route('employee.view', ['employeeViewId' => $employee->EmpID]) }}">
                                     <i class="me-4 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
                                         style="font-size: 16px; vertical-align: middle;"></i>
                                 </a>
@@ -252,7 +252,7 @@
                     </div>
                     <div>
                         <p class="text-xs font-medium text-gray-500">ฝ่าย</p>
-                        <p>{{ $employee->webDept->DeptName }}</p>
+                        <p>{{ $employee->webDept->DeptName ?? '' }}</p>
                     </div>
                     <div>
                         <p class="text-xs font-medium text-gray-500">วันที่เริ่มงาน</p>
@@ -271,7 +271,7 @@
 
                 <!-- Action Buttons -->
                 <div class="flex items-center gap-4 pt-2 text-base">
-                    <a href="{{ route('employee/view', ['employeeViewId' => $employee->EmpID]) }}">
+                    <a href="{{ route('employee.view', ['employeeViewId' => $employee->EmpID]) }}">
                         <i class="transition fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
                             style="font-size: 16px;"></i>
                     </a>

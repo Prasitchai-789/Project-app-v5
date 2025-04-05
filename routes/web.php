@@ -1,33 +1,35 @@
 <?php
 
-use App\Http\Controllers\QMR\DocumentActionRequestController;
 use App\Livewire\Test\DataTable;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HRE\Employee;
+use App\Livewire\ACC\ReceivePriceLive;
+use App\Livewire\HRE\LeaveRequestForm;
+use App\Livewire\HRE\LeaveRequestList;
+use App\Livewire\ACC\ReceivePriceTable;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RPO\PalmPurchase;
 use App\Http\Controllers\CAR\CarController;
 use App\Http\Controllers\CAR\UseCarController;
+use App\Http\Controllers\HRE\IdCardController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\HRE\StockHREController;
 use App\Http\Controllers\MAR\SalesPlanController;
 use App\Http\Controllers\RPO\ReportRPOController;
 use App\Http\Controllers\PRO\ProductionController;
 use App\Http\Controllers\RPO\GraphPriceController;
+use App\Http\Controllers\test\DataTableController;
 use App\Http\Controllers\Dashboard\GraphController;
 use App\Http\Controllers\MAR\SaleInvoiceController;
 use App\Http\Controllers\RPO\AveragePriceController;
 use App\Http\Controllers\RPO\SalesProductController;
 use App\Http\Controllers\ACC\PurchasePriceController;
+use App\Http\Controllers\Dashboard\ReportAllController;
 use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
-use App\Http\Controllers\Dashboard\ReportAllController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
-use App\Http\Controllers\HRE\IdCardController;
-use App\Http\Controllers\HRE\StockHREController;
-use App\Http\Controllers\test\DataTableController;
-use App\Livewire\ACC\ReceivePriceTable;
-use App\Livewire\ACC\ReceivePriceLive;
+use App\Http\Controllers\QMR\DocumentActionRequestController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -73,8 +75,11 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/material', [StockHREController::class, 'material'])->name('material');
     Route::get('/stock-report', [StockHREController::class, 'stockReport'])->name('stock-report');
     Route::get('/stock-card', [StockHREController::class, 'stockCard'])->name('stock-card');
-    Route::get('/show/employee', [Employee::class, 'showEmployee'])->name('show/employee');
-    Route::get('/employee/view/{employeeViewId}', [Employee::class, 'employeeView'])->name('employee/view');
+    Route::get('/show/employee', [Employee::class, 'showEmployee'])->name('show.employee');
+    Route::get('/employee/view/{employeeViewId}', [Employee::class, 'employeeView'])->name('employee.view');
+    Route::get('/employee/leave', [Employee::class, 'employeeLeave'])->name('employee.leave');
+    Route::get('/leave-request', [Employee::class, 'leaveRequestForm'])->name('leave.request');
+    Route::get('/leave-requests', [Employee::class, 'leaveRequestList'])->name('leave.requests');
 });
 
 //-------- RPO ------//

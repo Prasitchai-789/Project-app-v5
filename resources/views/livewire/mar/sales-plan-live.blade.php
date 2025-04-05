@@ -169,6 +169,7 @@
                                     <th class="p-3 border">วันที่</th>
                                     <th class="p-3 border">ชื่อสินค้า</th>
                                     <th class="p-3 border">ทะเบียนรถ</th>
+                                    <th class="p-3 border">ชื่อคนขับ</th>
                                     <th class="p-3 border">ชื่อคู่ค้า</th>
                                     <th class="p-3 border">น้ำหนักสุทธิ (kg.)</th>
                                     <th class="p-3 border">สถานะ</th>
@@ -188,9 +189,12 @@
                                     <td class="p-2 pl-4 border min-w-[80px] max-w-[80px] truncate">
                                         {{ $salesPlan->NumberCar }}
                                     </td>
+                                    <td class="p-2 pl-4 border min-w-[80px] max-w-[80px] truncate">
+                                        {{ $salesPlan->DriverName }}
+                                    </td>
 
                                     <td class="p-2 pl-4 border min-w-[60px] max-w-[150px] truncate">
-                                        {{ $salesPlan->emCust->CustName }}
+                                        {{ $salesPlan->emCust->CustName ?? '' }}
                                     </td>
 
                                     <td class="p-2 pr-4 font-bold border text-end">
