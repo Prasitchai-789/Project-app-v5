@@ -6,7 +6,7 @@
             <div class="grid grid-cols-1 gap-4 m-2 mb-3 md:grid-cols-2 font-anuphan">
                 <div class="">
                     <label for="EmpID"
-                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white font-anuphan">
+                        class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
                         ชื่อ-นามสกุล
                     </label>
 
@@ -29,7 +29,7 @@
                 </div>
                 <div class="">
                     <label for="TypeDayOffID"
-                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white font-anuphan">
+                        class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
                         ประเภทการลา
                     </label>
 
@@ -55,7 +55,7 @@
             <div class="grid grid-cols-1 gap-4 m-2 mb-3 md:grid-cols-2 font-anuphan">
                 <div class="">
                     <label for="DateStart"
-                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white font-anuphan">
+                        class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
                         วันที่เริ่ม
                     </label>
                     <div class="flex">
@@ -70,7 +70,7 @@
                 </div>
                 <div class="">
                     <label for="DateEnd"
-                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white font-anuphan">
+                        class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
                         วันที่สิ้นสุด
                     </label>
                     <div class="flex">
@@ -85,7 +85,7 @@
                 </div>
                 <div class="">
                     <label for="TotalLeave"
-                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white font-anuphan">
+                        class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
                         จำนวนวันลา
                     </label>
                     <div class="flex">
@@ -104,7 +104,7 @@
             <div class="grid grid-cols-1 gap-4 m-2 mb-3 md:grid-cols-1 font-anuphan">
                 <div class="">
                     <label for="DocText"
-                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white font-anuphan">
+                        class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
                         รายละเอียด
                     </label>
                     <textarea wire:model="DocText" id="DocText" rows="3" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
