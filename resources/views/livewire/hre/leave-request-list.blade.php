@@ -224,7 +224,7 @@
                             @if($request->DocStatus == '1000')
                             <button
                             class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
-                            wire:click.prevent='confirmApprove({{$request->id}})'>
+                            wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
                             <span
                                 class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
                             รออนุมัติ
