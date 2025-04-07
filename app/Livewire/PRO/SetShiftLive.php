@@ -37,6 +37,7 @@ class SetShiftLive extends Component
     public $selectShift;
     public $count = 0;
     public $today;
+    public $created_at;
 
     public function openModal()
     {
@@ -51,6 +52,7 @@ class SetShiftLive extends Component
 
     public function resetInputFields()
     {
+        $this->created_at = '';
         $this->CTDateStart = '';
         $this->CTDateEnd = '';
         $this->CTTimeStart = '';
@@ -72,6 +74,7 @@ class SetShiftLive extends Component
     {
         $validatedData = $this->validate(
             [
+                'created_at' => 'required',
                 'CTDateStart' => 'required',
                 'CTDateEnd' => 'required',
                 'CTTimeStart' => 'required',
@@ -106,6 +109,7 @@ class SetShiftLive extends Component
         if ($setShift) {
             $this->CTShift = $setShift->CTShift;
             $this->CTGroupWork = $setShift->CTGroupWork;
+            $this->created_at = date_format(date_create($setShift->created_at), "Y-m-d");
             $this->CTDateStart = date_format(date_create($setShift->CTDateStart), "Y-m-d");
             $this->CTDateEnd = date_format(date_create($setShift->CTDateEnd), "Y-m-d");
             $this->CTTimeStart = strftime('%H:%M', strtotime($setShift->CTTimeStart));;
@@ -122,6 +126,7 @@ class SetShiftLive extends Component
             $validatedData = $this->validate(
                 [
                     'CTNo' => 'nullable',
+                    'created_at' => 'required',
                     'CTDateStart' => 'required',
                     'CTDateEnd' => 'required',
                     'CTTimeStart' => 'required',
@@ -133,8 +138,11 @@ class SetShiftLive extends Component
                 ]
             );
             $validatedData['CTAmnt'] = CountTrainDT::where('id', $this->updateId)->count();
+
             $countTrainHD = CountTrainHD::where('CTID', $this->updateId)->first();
+            $validatedData['created_at'] = $this->created_at;
             $countTrainHD->update($validatedData);
+
             $this->dispatch(
                 'alert',
                 position: "center",

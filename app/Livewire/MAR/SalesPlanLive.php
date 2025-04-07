@@ -74,7 +74,7 @@ class SalesPlanLive extends Component
 
     public function updatedSearch()
     {
-        
+
     }
     public function mount()
     {
@@ -162,15 +162,22 @@ class SalesPlanLive extends Component
 
     public function render()
     {
-        $salesPlans = SalesPlan::whereDate('SOPDate', $this->selectedDate)
+        if ($this->search) {
+            $salesPlans = SalesPlan::orderBy('SOPID', 'desc')
         ->where(function ($query) {
             $query->where('DriverName', 'like', '%' . $this->search . '%')
                   ->orWhereHas('emCust', function ($subQuery) {
                       $subQuery->where('CustName', 'like', '%' . $this->search . '%');
                   });
         })
-            ->orderBy('SOPID', 'desc')
+
             ->paginate(50);
+        } else {
+            $salesPlans = SalesPlan::whereDate('SOPDate', $this->selectedDate)
+                ->orderBy('SOPID', 'desc')
+                ->paginate(50);
+        }
+
 
         return view('livewire.mar.sales-plan-live', [
             'salesPlans' => $salesPlans,

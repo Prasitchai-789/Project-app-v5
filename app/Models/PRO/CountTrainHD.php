@@ -9,9 +9,12 @@ class CountTrainHD extends Model
 {
     use HasFactory;
     protected $table = 'Webapp_CountTrainHD';
+    public $timestamps = false;
     protected $fillable = [
         'CTID',
         'CTNo',
+        'created_at',
+        'updated_at',
         'CTDateStart',
         'CTDateEnd',
         'CTTimeStart',

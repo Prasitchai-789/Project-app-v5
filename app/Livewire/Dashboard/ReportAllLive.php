@@ -55,6 +55,19 @@ class ReportAllLive extends Component
 
         $webappPOInvQuery = WebappPOInv::whereDate('DocuDate', $this->selectedDate)->get();
 
+        $this->startTime = CountTrainDT::whereDate('created_at', $this->selectedDate)
+            ->where('CTList', 1)
+            ->whereTime('created_at', '>=', '08:00:00')
+            ->orderBy('created_at', 'asc') // เรียงลำดับจากเก่าไปใหม่
+            ->value('created_at');
+        $endTime = CountTrainDT::whereDate('created_at', $this->selectedDate)
+            ->latest('created_at')
+            ->first();  // ใช้ first() เพื่อดึงแถวแรกจากการเรียงลำดับตามวันที่
+        $this->startTime = $this->startTime ? Carbon::parse($this->startTime)->format('H:i:s') : '00:00:00';
+
+        $this->startTime = Carbon::parse($this->startTime ); // แปลง startTime ให้เป็น Carbon instance
+        $this->endTime = $endTime ? Carbon::parse($endTime->created_at) : null; // แปลง startTime ให้เป็น Carbon instance
+
         $this->FFBRemain = (int) Production::whereDate('Date', $this->subDate)->value('FFBRemain') * 1000 ?? 0;
         // นับจำนวน Item ที่ไม่มีค่า Amnt2
         $this->ItemOfDate = $webappPOInvQuery->whereNull('Amnt2')->count();
@@ -63,20 +76,20 @@ class ReportAllLive extends Component
         $this->totalPalmOfDate = $webappPOInvQuery->sum('GoodNet') + ($this->FFBRemain);
         $this->sumPalms = $webappPOInvQuery->sum('GoodNet');
 
-        $this->sumPickup = CountTrainHD::whereDate('created_at', $this->selectedDate)->sum('CTAmnt') ?? 0;
-        $this->startTime = CountTrainDT::whereDate('created_at', $this->selectedDate)
-            ->where('CTList', 1)
-            ->orderBy('created_at', 'asc') // เรียงลำดับจากเก่าไปใหม่
-            ->value('created_at');
-        $endTime = CountTrainDT::whereDate('created_at', $this->selectedDate)
-            ->latest('created_at')
-            ->first();  // ใช้ first() เพื่อดึงแถวแรกจากการเรียงลำดับตามวันที่
-           
 
-        $this->startTime = $this->startTime ? Carbon::parse($this->startTime)->format('H:i:s') : '00:00:00';
+        $start = Carbon::parse($this->selectedDate . ' 08:00:00');
+        $end = Carbon::parse($this->selectedDate)->addDay()->startOfDay();
 
-        $this->startTime = Carbon::parse($this->startTime); // แปลง startTime ให้เป็น Carbon instance
-        $this->endTime = $endTime ? Carbon::parse($endTime->created_at) : null; // แปลง startTime ให้เป็น Carbon instance
+        $this->sumPickup = CountTrainHD::whereBetween('created_at', [$start, $end])
+            ->sum('CTAmnt') ?? 0;
+
+        // $this->sumPickup = CountTrainHD::whereDate('created_at', $this->selectedDate)->sum('CTAmnt') ?? 0;
+
+
+
+
+
+
 
         $diffInHours = $this->startTime->diffInHours(Carbon::now()); // คำนวณความแตกต่างเป็นชั่วโมง
         // $diffInHours = $this->startTime->diffInHours($this->endTime); // คำนวณความแตกต่างเป็นชั่วโมง

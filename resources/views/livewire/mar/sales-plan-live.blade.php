@@ -196,9 +196,11 @@
                             <tbody>
                                 @foreach ($salesPlans as $salesPlan)
                                 <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
-                                    <td class="p-2 text-center border">{{
+                                    <td class="p-2 text-center border">
+                                        {{
                                         \Carbon\Carbon::parse($salesPlan->SOPDate)->locale('th')->translatedFormat('d/m/Y')
-                                        }}</td>
+                                        }}
+                                        </td>
                                     <td class="p-2 text-center border">
                                         {{ $salesPlan->GoodName }}
                                     </td>

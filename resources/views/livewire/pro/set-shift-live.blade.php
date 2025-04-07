@@ -107,6 +107,21 @@
         <x-modal title="บันทึกการทำงาน" wire:model="showModal" maxWidth="2xl" zIndex="20" closeModal="closeModal"
             bg="bg-success">
             <form wire:submit.prevent="{{ $edit ? 'updateShift' : 'saveShift' }}" id="formAddShift" method="POST">
+                <div class="grid grid-cols-2 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
+                    <div>
+                        <label for="created_at"
+                            class="block mb-2 text-sm font-medium text-gray-900 ">ข้อมูลวันที่</label>
+                        <div class="flex">
+                            <span
+                                class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
+                                <i class="w-4 h-4 text-gray-500 fa-solid fa-calendar-days"></i>
+                            </span>
+                            <input type="date" id="created_at" name="created_at" wire:model="created_at"
+                                class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
+                                placeholder="">
+                        </div>
+                    </div>
+                </div>
                 <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
                     <div class="">
                         <label for="CTShift"
