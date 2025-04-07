@@ -145,4 +145,5 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/leave-form', [Employee::class, 'leaveRequestForm'])->name('leave.form');
     Route::get('/leave-list', [Employee::class, 'leaveRequestList'])->name('leave.list');
     Route::get('/employee/leave/list', [UserViewController::class, 'employeeLeaveList'])->name('employee.leave.list');
+    Route::get('/employee/view/{employeeViewId}', [Employee::class, 'employeeView'])->name('employee.view');
 });

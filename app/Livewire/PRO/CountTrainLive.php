@@ -153,9 +153,8 @@ class CountTrainLive extends Component
     }
     public function render()
     {
-        $latestDate = CountTrainHD::max('created_at');
-        $shifts = CountTrainHD::whereDate('created_at', $latestDate)
-            ->orderBy('created_at', 'ASC')
+        $latest = CountTrainHD::max('CTID');
+        $shifts = CountTrainHD::where('CTID', $latest)
             ->get();
         $ctgroup = $this->CTGroupWork;
         return view('livewire.pro.count-train-live', [
