@@ -82,7 +82,7 @@ class ReportAllLive extends Component
         $start = Carbon::parse($this->selectedDate . ' 08:00:00');
         $end = Carbon::parse($this->selectedDate)->addDay()->startOfDay();
 
-        $this->sumPickup = CountTrainHD::whereBetween('created_at', [$start, $end])
+        $this->sumPickup = CountTrainHD::whereDate('created_at',$this->selectedDate)
             ->sum('CTAmnt') ?? 0;
 
         // $this->sumPickup = CountTrainHD::whereDate('created_at', $this->selectedDate)->sum('CTAmnt') ?? 0;
