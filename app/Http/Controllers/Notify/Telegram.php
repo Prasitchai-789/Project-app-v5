@@ -167,8 +167,8 @@ class Telegram extends Controller
     }
     public function sendToTelegramSEC($message)
     {
-        $telegram = new Api('');
-        $chatId =  -1;
+        $telegram = new Api('7562071225:AAED_PT8UcFKbfNpFNlDzti_PwP8WqOgCvw');
+        $chatId =  -4721884511;
 
         $telegram->sendMessage([
             'chat_id' => $chatId,
