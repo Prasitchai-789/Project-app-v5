@@ -293,6 +293,7 @@ class ProductionLive extends Component
                 'PikupRemain2' => 'nullable',
             ]);
             $production = Production::find($this->updateId);
+            $validatedData['FFBPurchase'] = (float) str_replace(',', '', $this->FFBPurchase);
             $validatedData['TotalFFB'] = $this->sumFFB();
             $validatedData['FFBGoodQty'] = str_replace(',', '', number_format($this->sumFFBGoodQty(), 2));
             $validatedData['FFBRemain'] = str_replace(',', '', $this->sumFFBRemain());
