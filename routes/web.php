@@ -30,6 +30,7 @@ use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
 use App\Http\Controllers\QMR\DocumentActionRequestController;
+use App\Http\Controllers\User\UserViewController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -143,4 +144,5 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/employee/leave', [Employee::class, 'employeeLeave'])->name('employee.leave');
     Route::get('/leave-form', [Employee::class, 'leaveRequestForm'])->name('leave.form');
     Route::get('/leave-list', [Employee::class, 'leaveRequestList'])->name('leave.list');
+    Route::get('/employee/leave/list', [UserViewController::class, 'employeeLeaveList'])->name('employee.leave.list');
 });

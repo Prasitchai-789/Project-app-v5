@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class UserViewController extends Controller
+{
+    public function employeeLeaveList()
+    {
+        return view('user.employee-leave-list-index');
+    }
+}

@@ -101,6 +101,13 @@
                                     <span class="menu-text">รายการคำขอลางาน</span>
                                 </a>
                             </li>
+                            <li class="menu-item">
+                                <a href="{{ route('employee.leave.list') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">ข้อมูลการลา</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>
@@ -376,7 +383,7 @@
                                 <a href="{{ route('employee.leaveSum') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
                                     <i class="menu-dot"></i>
-                                    <span class="menu-text">ลางาน</span>
+                                    <span class="menu-text">ข้อมูลการลา</span>
                                 </a>
                             </li>
                         </ul>
