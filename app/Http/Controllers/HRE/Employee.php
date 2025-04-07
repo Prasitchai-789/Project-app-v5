@@ -40,5 +40,9 @@ class Employee extends Controller
     {
         return view('hre.leave-request-list-index');
     }
+    public function employeeLeaveSum()
+    {
+        return view('hre.employee-leave-index');
+    }
 
 }

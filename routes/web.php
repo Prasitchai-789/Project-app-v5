@@ -80,6 +80,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/employee/leave', [Employee::class, 'employeeLeave'])->name('employee.leave');
     Route::get('/leave-request', [Employee::class, 'leaveRequestForm'])->name('leave.request');
     Route::get('/leave-requests', [Employee::class, 'leaveRequestList'])->name('leave.requests');
+    Route::get('/employee-leave-sum', [Employee::class, 'employeeLeaveSum'])->name('employee.leaveSum');
 });
 
 //-------- RPO ------//
