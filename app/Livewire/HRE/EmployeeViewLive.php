@@ -65,21 +65,33 @@ class EmployeeViewLive extends Component
     public function render()
     {
         $this->employee = Employee::where('EmpID', $this->employeeViewId)->first();
+        $year = now()->year;
+
         $sum1009 = LeaveRequest::where('EmpID', $this->employeeViewId)
             ->where('TypeDayOffID', 1009)
+            ->whereYear('StartDate', $year)
             ->sum('TotalLeave');
+
         $sum1004 = LeaveRequest::where('EmpID', $this->employeeViewId)
             ->where('TypeDayOffID', 1004)
+            ->whereYear('StartDate', $year)
             ->sum('TotalLeave');
+
         $sum1008 = LeaveRequest::where('EmpID', $this->employeeViewId)
             ->where('TypeDayOffID', 1008)
+            ->whereYear('StartDate', $year)
             ->sum('TotalLeave');
+
         $sum1005 = LeaveRequest::where('EmpID', $this->employeeViewId)
             ->where('TypeDayOffID', 1005)
+            ->whereYear('StartDate', $year)
             ->sum('TotalLeave');
+
         $sum1001 = LeaveRequest::where('EmpID', $this->employeeViewId)
             ->where('TypeDayOffID', 1001)
+            ->whereYear('StartDate', $year)
             ->sum('TotalLeave');
+
 
         return view(
             'livewire.hre.employee-view-live',
