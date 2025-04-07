@@ -88,7 +88,7 @@
                         <tr class="bg-yellow-100 border-gray-200 border-y">
                             <th class="p-1.5 text-center text-default-800 font-prompt">ผลปาล์มคงค้าง</th>
                             <th class="p-1.5 font-bold text-center text-red-600 font-prompt" colspan="4">(ค่าเฉลี่ย
-                                {{$AvgPikup}}
+                                {{ $avgPikUp }}
                                 ตัน/กะบะ)</th>
                         </tr>
                         <tr class="bg-yellow-100 border-gray-200 border-y">

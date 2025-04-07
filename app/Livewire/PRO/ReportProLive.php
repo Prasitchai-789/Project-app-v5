@@ -19,6 +19,7 @@ class ReportProLive extends Component
     public $RamRemain;
     public $TotalFFB;
     public $AvgPikup;
+    public $avgPikUp;
     public $FFBGoodQty;
     public $StuckIn;
     public $Steam;
@@ -44,6 +45,7 @@ class ReportProLive extends Component
 
         if ($this->FFBGoodQty > 0) {
             $sumPikUpRemain = ($stuckIn + $steam) * $this->avgPikUp();
+
         } else {
             $sumPikUpRemain = $ffbForward;
         }
@@ -57,8 +59,9 @@ class ReportProLive extends Component
     }
     public function sumFFB()
     {
-        $ffbPurchase = is_numeric($this->FFBPurchase) ? (float) str_replace(',', '', $this->FFBPurchase) : 0;
+        $ffbPurchase =  (float) str_replace(',', '', $this->FFBPurchase) ?? 0;
         $ffbForward = is_numeric($this->FFBForward) ? (float) str_replace(',', '', $this->FFBForward) : 0;
+
 
         return $ffbPurchase + $ffbForward;
     }
@@ -78,8 +81,6 @@ class ReportProLive extends Component
     {
         $sumFFB = is_numeric($this->sumFFB()) ? $this->sumFFB() : 0;
         $sumShift = is_numeric($this->sumShift()) && $this->sumShift() > 0 ? $this->sumShift() : 1;
-
-        $this->AvgPikup = number_format($sumFFB / $sumShift, 2);
 
         $AvgPikup = $sumFFB / $sumShift;
         return $AvgPikup;
@@ -148,9 +149,13 @@ class ReportProLive extends Component
             $this->Shift3 = $production->Shift3 > 0 ? $production->Shift3 : '-';
 
             $this->FFBGoodQty = ($production->FFBGoodQty == 0) ? '-' : number_format($production->FFBGoodQty, 2, '.', ',');
-            $this->AvgPikup = number_format($production->AvgPikup, 2);
+            // $this->AvgPikup = number_format($production->AvgPikup, 2);
+
+
 
             $avgPikup = is_numeric($production->AvgPikup) ? (float) $production->AvgPikup : 0;
+
+            $this->avgPikUp = number_format($avgPikup, 2);
 
             $this->tonShiftA = ($production->ShiftA > 0) ? number_format($production->ShiftA * $avgPikup, 2) : '-';
             $this->tonShift3 = ($production->Shift3 > 0) ? number_format($production->Shift3 * $avgPikup, 2) : '-';

@@ -187,8 +187,8 @@ class Telegram extends Controller
     }
     public function sendToTelegramPUR($message)
     {
-        $telegram = new Api('');
-        $chatId =  -1;
+        $telegram = new Api('7631676173:AAHFZ2cJHy4jz5t-rJgSDdrFo8JJskpKNCw');
+        $chatId =  -4635502988;
 
         $telegram->sendMessage([
             'chat_id' => $chatId,
@@ -197,8 +197,8 @@ class Telegram extends Controller
     }
     public function sendToTelegramQAC($message)
     {
-        $telegram = new Api('');
-        $chatId =  -1;
+        $telegram = new Api('7737976520:AAExzGPkTLVusdvtBimIc3i8X2pQbt32BWk');
+        $chatId =  -4714542380;
 
         $telegram->sendMessage([
             'chat_id' => $chatId,
@@ -207,8 +207,8 @@ class Telegram extends Controller
     }
     public function sendToTelegramMAR($message)
     {
-        $telegram = new Api('');
-        $chatId =  -1;
+        $telegram = new Api('7373117642:AAGeW9xMDQylD749Ansb8wAbglldNK13bPs');
+        $chatId =  -4726289760;
 
         $telegram->sendMessage([
             'chat_id' => $chatId,
