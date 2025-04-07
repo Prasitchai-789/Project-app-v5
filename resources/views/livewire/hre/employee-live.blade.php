@@ -124,14 +124,18 @@
                                 <div class="text-sm">{{$employee->webDept->DeptName ?? ''}}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm">{{
+                                <div class="text-sm">
+                                    {{
                                     \Carbon\Carbon::parse($employee->BeginWorkDate)->locale('th')->translatedFormat('d F
-                                    Y') }}</div>
+                                    Y') }}
+                                </div>
                             </td>
                             <td class="px-4 py-4 whitespace-nowrap">
-                                <div class="text-sm">{{
+                                <div class="text-sm">
+                                    {{
                                     \Carbon\Carbon::parse($employee->BirthDay)->locale('th')->translatedFormat('d F
-                                    Y') }}</div>
+                                    Y') }}
+                                </div>
                             </td>
                             <td class="px-2 py-4 whitespace-nowrap">
                                 <div class="text-sm">{{$employee->education->EduName}}</div>

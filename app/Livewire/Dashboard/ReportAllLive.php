@@ -38,6 +38,8 @@ class ReportAllLive extends Component
     public $formattedTime;
     // public $categories = []; // ข้อมูลวัน
     // public $dataSeries = []; // ข้อมูล products
+
+
     public function render()
     {
         $this->selectedDate = date('Y-m-d');
@@ -65,7 +67,7 @@ class ReportAllLive extends Component
             ->first();  // ใช้ first() เพื่อดึงแถวแรกจากการเรียงลำดับตามวันที่
         $this->startTime = $this->startTime ? Carbon::parse($this->startTime)->format('H:i:s') : '00:00:00';
 
-        $this->startTime = Carbon::parse($this->startTime ); // แปลง startTime ให้เป็น Carbon instance
+        $this->startTime = Carbon::parse($this->startTime); // แปลง startTime ให้เป็น Carbon instance
         $this->endTime = $endTime ? Carbon::parse($endTime->created_at) : null; // แปลง startTime ให้เป็น Carbon instance
 
         $this->FFBRemain = (int) Production::whereDate('Date', $this->subDate)->value('FFBRemain') * 1000 ?? 0;
@@ -84,11 +86,6 @@ class ReportAllLive extends Component
             ->sum('CTAmnt') ?? 0;
 
         // $this->sumPickup = CountTrainHD::whereDate('created_at', $this->selectedDate)->sum('CTAmnt') ?? 0;
-
-
-
-
-
 
 
         $diffInHours = $this->startTime->diffInHours(Carbon::now()); // คำนวณความแตกต่างเป็นชั่วโมง
@@ -124,6 +121,19 @@ class ReportAllLive extends Component
         $this->progressCTAmnt = ($this->sumPickup / $maxCTAmnt) * 100;
         $this->progressFFBProcess = ($this->sumFFBProcess / ($this->maxProduction * 1000)) * 100;
 
+        $dateStart = Carbon::now()->subDays(7)->startOfDay(); // วันที่ 7 วันก่อน เวลา 00:00:00
+        $dateEnd = Carbon::now()->subDays()->endOfDay(); // วันนี้ เวลา 23:59:59
+
+        $sumFFBGood7 = Production::whereBetween('Date', [$dateStart, $dateEnd])
+            ->sum('FFBGoodQty') ?? 0;
+
+        $shiftASum = Production::whereBetween('Date', [$dateStart, $dateEnd])->sum('ShiftA') ?? 0;
+        $shiftBSum = Production::whereBetween('Date', [$dateStart, $dateEnd])->sum('ShiftB') ?? 0;
+        $shiftCSum = Production::whereBetween('Date', [$dateStart, $dateEnd])->sum('Shift3') ?? 0;
+
+        $sumPickup7 = $shiftASum + $shiftBSum + $shiftCSum;
+
+        // คำนวณ CPO, PKN, Shell, EFB
 
         $this->cpo = $this->sumFFBProcess * 0.18;
         $this->pkn = $this->sumFFBProcess * 0.05;
