@@ -5,11 +5,13 @@ namespace App\Livewire\User;
 use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\HRE\Employee;
+use Livewire\WithPagination;
 use App\Models\HRE\LeaveRequest;
 use Illuminate\Support\Facades\Auth;
 
 class EmployeeLeaveList extends Component
 {
+    use WithPagination;
     public $perPage = 10;
     public $search = '';
     public $sortField = 'EmpID';
