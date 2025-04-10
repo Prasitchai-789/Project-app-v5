@@ -73,7 +73,7 @@ class MaterialLive extends Component
         $materials = Material::OrderBy('material_name', 'asc')->paginate(10);
         $productTypes = ProductType::OrderBy('product_type', 'asc')->get();
         $stocks = StockCard::OrderBy('stock_volume', 'asc')->get();
-        
+
          return view('livewire.hre.material-live', [
             'materials' => $materials,
             'productTypes' => $productTypes,
@@ -85,15 +85,16 @@ class MaterialLive extends Component
     {
         $validatedData = $this->validate([
             // 'material_code' => 'required',
-            'material_name' => 'required',
-            'material_type' => 'required',
+            'material_name' => 'nullable',
+            'material_type' => 'nullable',
             // 'material_balance' => 'required',
-            'material_unit' => 'required',
-            'material_min' => 'required',
+            'material_unit' => 'nullable',
+            'material_min' => 'nullable',
         ]);
-
+        // $validatedData['material_name'] = $this->material_name;
+dd($validatedData);
         Material::create($validatedData);
-      
+
         $this->dispatch(
             'alert',
             position: "center",
@@ -109,13 +110,13 @@ class MaterialLive extends Component
     public function editMaterial($id)
     {
         $material = Material::findOrFail($id);
-    
+
         $this->updateId = $id; // กำหนดค่าให้ updateId
         $this->material_name = $material->material_name;
         $this->material_type = $material->material_type;
         $this->material_unit = $material->material_unit;
         $this->material_min = $material->material_min;
-    
+
         $this->edit = true;  // ตั้งค่าว่าอยู่ในโหมดแก้ไข
         $this->showEdit = true; // เปิด Modal
     }
@@ -132,7 +133,7 @@ class MaterialLive extends Component
        $material =  Material::findOrFail($this->updateId);
        $material->update($validatedData);
 
-       
+
        $this->dispatch(
         'alert',
         position: "center",
@@ -141,7 +142,7 @@ class MaterialLive extends Component
         showConfirmButton: false,
         timer: 1500
     );
-        
+
     } else {
         $this->dispatch('alert', [
             'position' => "center",
@@ -153,7 +154,7 @@ class MaterialLive extends Component
 
     $this->closeModal();
     }
-    
+
     public function confirmDelete($id)
     {
         $this->deleteId = $id;
@@ -180,7 +181,7 @@ class MaterialLive extends Component
     public function deleteItem()
     {
         Material::findOrFail($this->deleteId)->delete();
-        
+
         $this->dispatch(
             'alert',
             position: "center",
@@ -192,7 +193,7 @@ class MaterialLive extends Component
     }
 
     public function saveProductType()
-    { 
+    {
         $validatedData = $this->validate([
             'product_type' => 'required',
         ]);
