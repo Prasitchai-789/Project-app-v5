@@ -45,4 +45,9 @@ class Employee extends Controller
         return view('hre.employee-leave-index');
     }
 
+    public function overTimeList()
+    {
+        return view('hre.over-time-list-index');
+    }
+
 }

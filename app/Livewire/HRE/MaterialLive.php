@@ -85,11 +85,11 @@ class MaterialLive extends Component
     {
         $validatedData = $this->validate([
             // 'material_code' => 'required',
-            'material_name' => 'nullable',
-            'material_type' => 'nullable',
-            // 'material_balance' => 'required',
-            'material_unit' => 'nullable',
-            'material_min' => 'nullable',
+            'material_name' => 'required',
+            'material_type' => 'required',
+            // 'material_balance' => 'nullable',
+            'material_unit' => 'required',
+            'material_min' => 'required',
         ]);
         Material::create($validatedData);
 
