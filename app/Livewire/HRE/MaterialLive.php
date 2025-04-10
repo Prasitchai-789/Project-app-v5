@@ -91,8 +91,6 @@ class MaterialLive extends Component
             'material_unit' => 'nullable',
             'material_min' => 'nullable',
         ]);
-        // $validatedData['material_name'] = $this->material_name;
-dd($validatedData);
         Material::create($validatedData);
 
         $this->dispatch(
