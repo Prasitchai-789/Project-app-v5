@@ -1,0 +1,186 @@
+<?php
+
+namespace App\Livewire\HRE;
+
+use Carbon\Carbon;
+use Livewire\Component;
+use App\Models\WIN\EMDept;
+use App\Models\HRE\Employee;
+use App\Models\HRE\Overtime;
+use Illuminate\Support\Facades\DB;
+
+class OvertimeRequestLive extends Component
+{
+
+    public $OTDate;
+    public $TimeStart = [];
+    public $TimeEnd = [];
+    public $TotalOT = [];
+    public $TypeOTID = 1000;
+    public $Remarks;
+    public $employees = [];
+    public $selectedDepartment;
+    public $selectedEmployees = [];
+
+    protected $listeners = [
+        'confirmedSave' => 'confirmedSave',
+        'confirmedGeneratePDF' => 'confirmedGeneratePDF'
+    ];
+
+    protected $rules = [
+        'OTDate' => 'required|date',
+        'TypeOTID' => 'required',
+        'Remarks' => 'nullable|max:200',
+        'selectedEmployees' => 'required|array|min:1',
+        'TimeStart.*' => 'required|date_format:H:i',
+        'TimeEnd.*' => 'required|date_format:H:i|after:TimeStart.*',
+    ];
+
+    public function calculateTotalOT($empId, $returnValue = false)
+    {
+        if (!isset($this->TimeStart[$empId]) || !isset($this->TimeEnd[$empId])) {
+            return 0;
+        }
+
+        try {
+            $startTime = \Carbon\Carbon::parse($this->TimeStart[$empId]);
+            $endTime = \Carbon\Carbon::parse($this->TimeEnd[$empId]);
+
+            if ($endTime->lessThan($startTime)) {
+                $endTime->addDay();
+            }
+
+            $totalOT = round($endTime->diffInMinutes($startTime) / 60, 2);
+
+            // อัปเดตค่าใน employees array
+            foreach ($this->employees as &$employee) {
+                if ($employee['EmpID'] == $empId) {
+                    $employee['TotalOT'] = $totalOT;
+                    break;
+                }
+            }
+
+            return $returnValue ? $totalOT : null;
+        } catch (\Exception $e) {
+            return 0;
+        }
+    }
+
+    //     public function confirmedSave($selectedEmployees)
+    //     {
+    //         // try {
+    //             // DB::beginTransaction();
+
+    //             foreach ($selectedEmployees as $empId) {
+    //                 // ตรวจสอบให้แน่ใจว่ามีข้อมูล
+    //                 if (!isset($this->TimeStart[$empId]) || !isset($this->TimeEnd[$empId])) {
+    //                     throw new \Exception("ไม่พบข้อมูลเวลาสำหรับพนักงาน ID: $empId");
+    //                 }
+
+    //                 $start = \Carbon\Carbon::parse($this->TimeStart[$empId]);
+    //                 $end = \Carbon\Carbon::parse($this->TimeEnd[$empId]);
+
+    //                 if ($end <= $start) {
+    //                     throw new \Exception("เวลาเลิกงานต้องมากกว่าเวลาเริ่มงานสำหรับพนักงาน ID: $empId");
+    //                 }
+    // dd($start, $end);
+    //                 // $totalOT = $end->diffInHours($start);
+
+    //                 Overtime::create([
+    //                     'OTDate' => $this->OTDate,
+    //                     'EmpID' => $empId,
+    //                     'TimeStart' => $this->TimeStart[$empId],
+    //                     'TimeEnd' => $this->TimeEnd[$empId],
+    //                     // 'TotalOT' => $totalOT,
+    //                     'TypeOTID' => $this->TypeOTID,
+    //                     'Remarks' => $this->Remarks,
+    //                 ]);
+    //             }
+
+    //             DB::commit();
+    //             session()->flash('message', 'บันทึกข้อมูล OT เรียบร้อยแล้ว');
+    //             $this->reset(['TimeStart', 'TimeEnd', 'selectedEmployees']);
+    //         // } catch (\Exception $e) {
+    //         //     DB::rollBack();
+    //         //     session()->flash('error', 'เกิดข้อผิดพลาด: ' . $e->getMessage());
+    //         // }
+    //     }
+
+
+    public function confirmedSave($data)
+    {
+        try {
+            DB::beginTransaction();
+
+            foreach ($data['selectedEmployees'] as $empId) {
+                Overtime::create([
+                    'OTDate' => $data['OTDate'],
+                    'EmpID' => $empId,
+                    'TimeStart' => $data['TimeStart'][$empId],
+                    'TimeEnd' => $data['TimeEnd'][$empId],
+                    'TotalOT' => $data['TotalOTs'][$empId],
+                    'TypeOTID' => $data['TypeOTID'],
+                ]);
+            }
+
+            DB::commit();
+            $this->resetAll();
+            $this->dispatch(
+                'alert',
+                position: "center",
+                icon: "success",
+                title: "บันทึกข้อมูลสำเร็จ",
+                showConfirmButton: false,
+                timer: 1500
+            );
+        } catch (\Exception $e) {
+            session()->flash('error', 'เกิดข้อผิดพลาด: ' . $e->getMessage());
+        }
+    }
+
+    protected function resetAll()
+    {
+        $this->reset([
+            'selectedEmployees',
+            'employees',
+            'TimeStart',
+            'TimeEnd',
+            'OTDate',
+            'TypeOTID',
+            'Remarks'
+        ]);
+
+        // รีเซ็ต error bags ถ้ามี
+        $this->resetErrorBag();
+        $this->resetValidation();
+    }
+
+    public function render()
+    {
+        $departments = EMDept::all();
+        // $overtimeTypes = OvertimeType::all();
+        return view('livewire.hre.overtime-request-live', [
+            'departments' => $departments,
+            // 'overtimeTypes' => $overtimeTypes,
+        ]);
+    }
+
+
+    public function confirmedGeneratePDF($data)
+    {
+        $overtimeData = [];
+        foreach ($this->selectedEmployees as $empId) {
+            $overtimeData[] = [
+                // 'OTDate' => $data['OTDate'],
+                'EmpID' => $empId,
+                'TimeStart' => $data['TimeStart'][$empId],
+                'TimeEnd' => $data['TimeEnd'][$empId],
+                'TotalOT' => $data['TotalOTs'][$empId],
+                // 'TypeOTID' => $data['TypeOTID'],
+            ];
+        }
+        dd($overtimeData);
+        $this->dispatch(
+            'modifyPdfOT',['overtimeData' => $overtimeData]);
+    }
+}

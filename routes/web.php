@@ -31,6 +31,7 @@ use App\Http\Controllers\Dashboard\GraphTotalPalmController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
 use App\Http\Controllers\QMR\DocumentActionRequestController;
 use App\Http\Controllers\User\UserViewController;
+use App\Livewire\HRE\OvertimeRequestLive;
 
 Route::get('/', function () {
     return view('welcome');
@@ -146,4 +147,5 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/leave-list', [Employee::class, 'leaveRequestList'])->name('leave.list');
     Route::get('/employee/leave/list', [UserViewController::class, 'employeeLeaveList'])->name('employee.leave.list');
     Route::get('/employee/view/{employeeViewId}', [Employee::class, 'employeeView'])->name('employee.view');
+    Route::get('/overtime-request', [UserViewController::class, 'overtimeRequest'])->name('overtime.request');
 });
