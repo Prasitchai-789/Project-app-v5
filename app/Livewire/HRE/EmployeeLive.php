@@ -95,6 +95,7 @@ class EmployeeLive extends Component
     public $currentStep = 1;
     public $activeTab = 'working';
     public $CompanySelect = '';
+    public $DeptSelect = 'all';
 
     public function prevStep()
     {
@@ -261,6 +262,9 @@ class EmployeeLive extends Component
             ->when($this->CompanySelect, function ($query) {
                 return $query->where('Company', $this->CompanySelect);
             })
+            ->when($this->DeptSelect && $this->DeptSelect !== 'all', function ($query) {
+                return $query->where('DeptID', $this->DeptSelect);
+            })
             ->when($this->activeTab === 'working', function ($query) {
                 return $query->where('Status', 1);
             })
@@ -393,6 +397,7 @@ class EmployeeLive extends Component
         $this->FamilyName = '';
         $this->oldImage = '';
         $this->Image = '';
+
     }
     public function saveEmployee()
     {

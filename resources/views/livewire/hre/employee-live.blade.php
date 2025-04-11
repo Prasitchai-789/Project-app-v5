@@ -2,38 +2,68 @@
     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายทรัพยากรบุคคล', 'title' => 'ข้อมูลพนักงาน'])
 
     <div class="p-4 mb-0 bg-white rounded-lg shadow-lg">
-        <div class="flex items-center justify-between mb-4">
-            <div class="flex justify-between">
-                <div
-                    class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+        <div class="flex flex-col items-center justify-between gap-4 mb-4 md:flex-row">
+            <!-- Select Box 1 -->
+            <div class="flex flex-1 w-full md:w-auto">
+                <div class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
                     <i class="fa-regular fa-building"></i>
                 </div>
-                <div class="relative flex-1">
-                    <select id="CompanySelect" name="CompanySelect" wire:model="CompanySelect"
+                <div class="relative w-full">
+                    <select id="CompanySelect1" name="CompanySelect1" wire:model="CompanySelect"
                         wire:change="changeCompany"
                         class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white font-anuphan
-                                    border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
                         <option value="ISP">บริษัท อีสานพัฒนาอุตสาหกรรมปาล์ม จำกัด</option>
                         <option value="MUN">บริษัท มั่นสกลการเกษตร จำกัด</option>
                         <option value="INF">บริษัท อินฟินิตี้ มีเดีย แอนด์โปรดักส์ จำกัด</option>
                     </select>
-                    <label for="CompanySelect"
+                    <label for="CompanySelect1"
                         class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 font-anuphan
-                                    scale-75 top-2 z-10 origin-[0] bg-white px-2
-                                    peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
-                                    peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
-                                    peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
                         บริษัทที่สังกัด <span class="text-red-500">*</span>
                     </label>
                 </div>
             </div>
+
+            <!-- Select Box 2 -->
+            <div class="flex flex-1 w-full md:w-auto">
+                <div class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="relative w-full">
+                    <select id="DeptSelect" name="DeptSelect" wire:model="DeptSelect"
+                        wire:change="changeCompany"
+                        class="h-[42px] rounded-s-none rounded-md block px-2.5 pb-2 pt-2.5 w-full text-sm text-gray-900 bg-white font-anuphan
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                        <option value="all">เลือกทุกฝ่าย...</option>
+                        @foreach ($depts as $dept)
+                        <option value="{{ $dept->DeptID }}" {{ old('DeptID')==$dept->DeptID ? 'selected' : ''
+                            }}>
+                            {{ $dept->DeptName }}
+                        </option>
+                        @endforeach
+                    </select>
+                    <label for="DeptSelect"
+                        class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 font-anuphan
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                        ฝ่าย <span class="text-red-500">*</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Create Button -->
             <button type="button"
-                class="px-4 py-2 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500"
-                wire:click=openModal @click="show = true">
+                class="px-4 py-2 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500 whitespace-nowrap"
+                wire:click="openModal" @click="show = true">
                 CREATE
             </button>
         </div>
-
 
 
 
