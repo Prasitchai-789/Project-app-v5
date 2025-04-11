@@ -392,6 +392,7 @@ class EmployeeLive extends Component
         $this->Out = '';
         $this->FamilyName = '';
         $this->oldImage = '';
+        $this->Image = '';
     }
     public function saveEmployee()
     {
