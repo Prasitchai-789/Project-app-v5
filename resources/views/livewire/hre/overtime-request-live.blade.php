@@ -32,7 +32,11 @@
             </div>
         </div>
     </div>
+
+    
 </div>
+
+
 
 <script>
     window.addEventListener('modifyPdfOT', function(event) {
@@ -45,6 +49,8 @@
 
     async function modifyPdf(overtimeData) {
     console.log('overtimeData', overtimeData); // ✅ แสดงค่าอย่างถูกต้อง
+    const loadingElement = document.getElementById("loading");
+    loadingElement.style.display = "block"; // แสดง Loading
 
             function formatThaiDate(dateString) {
             const date = new Date(dateString);
@@ -114,6 +120,9 @@
         console.error("เกิดข้อผิดพลาด:", error);
         alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
     }
+    finally {
+            loadingElement.style.display = "none"; // ซ่อน Loading
+        }
 }
 
 </script>
