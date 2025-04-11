@@ -113,6 +113,7 @@ class OvertimeRequestLive extends Component
             DB::beginTransaction();
 
             foreach ($data['selectedEmployees'] as $empId) {
+
                 Overtime::create([
                     'OTDate' => $data['OTDate'],
                     'EmpID' => $empId,
@@ -168,19 +169,27 @@ class OvertimeRequestLive extends Component
 
     public function confirmedGeneratePDF($data)
     {
+
         $overtimeData = [];
-        foreach ($this->selectedEmployees as $empId) {
-            $overtimeData[] = [
-                // 'OTDate' => $data['OTDate'],
-                'EmpID' => $empId,
-                'TimeStart' => $data['TimeStart'][$empId],
-                'TimeEnd' => $data['TimeEnd'][$empId],
-                'TotalOT' => $data['TotalOTs'][$empId],
-                // 'TypeOTID' => $data['TypeOTID'],
-            ];
+
+        DB::beginTransaction();
+
+        foreach ($data['selectedEmployees'] as $empId) {
+            $employee = Employee::find($empId);
+            if ($employee) {
+                $overtimeData[] = [
+                    'OTDate' => $data['OTDate'],
+                    'EmpName' => $employee->empTitle->EmpTitleName.$employee->EmpName, // 👈 เปลี่ยนจาก EmpID เป็นชื่อ
+                    'EmpDept' => $employee->webDept->DeptName, // 👈 เปลี่ยนจาก EmpID เป็นชื่อ
+                    'TimeStart' => $data['TimeStart'][$empId],
+                    'TimeEnd' => $data['TimeEnd'][$empId],
+                    'TotalOT' => $data['TotalOTs'][$empId],
+                    'TypeOTID' => $data['TypeOTID'],
+                ];
+            }
         }
-        dd($overtimeData);
-        $this->dispatch(
-            'modifyPdfOT',['overtimeData' => $overtimeData]);
+
+        DB::commit();
+        $this->dispatch('modifyPdfOT', overtimeData: $overtimeData);
     }
 }

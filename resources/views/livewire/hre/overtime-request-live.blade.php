@@ -1,5 +1,6 @@
 <div>
-    @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายทรัพยากรบุคคล', 'title' => 'ระบบบันทึกการทำงานล่วงเวลา (OT)'])
+    @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายทรัพยากรบุคคล', 'title' => 'ระบบบันทึกการทำงานล่วงเวลา
+    (OT)'])
 
 
 
@@ -32,3 +33,87 @@
         </div>
     </div>
 </div>
+
+<script>
+    window.addEventListener('modifyPdfOT', function(event) {
+        console.log("ข้อมูล:", event.detail.overtimeData); // ✅ ตรวจดูตรงนี้
+        modifyPdf(event.detail.overtimeData);
+    });
+
+
+    const { degrees, PDFDocument, rgb, StandardFonts } = PDFLib;
+
+    async function modifyPdf(overtimeData) {
+    console.log('overtimeData', overtimeData); // ✅ แสดงค่าอย่างถูกต้อง
+
+            function formatThaiDate(dateString) {
+            const date = new Date(dateString);
+            const thaiMonths = [
+                "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+            ];
+            const day = date.getDate();
+            const month = thaiMonths[date.getMonth()];
+            const year = date.getFullYear() + 543; // แปลงเป็น พ.ศ.
+            return `${day} ${month} ${year}`;
+        }
+
+    try {
+        const pdfUrl = '/pdfs/FM-HRE-59-0020_Rev.02.pdf';
+        const existingPdfBytes = await fetch(pdfUrl).then(res => res.arrayBuffer());
+
+        const pdfDoc = await PDFDocument.load(existingPdfBytes);
+        pdfDoc.registerFontkit(fontkit);
+
+        const thaiFontBytes = await fetch('https://script-app.github.io/font/THSarabunNew.ttf').then(res => res.arrayBuffer());
+        const thaiFont = await pdfDoc.embedFont(thaiFontBytes);
+
+        const firstPage = pdfDoc.getPages()[0];
+        const { width, height } = firstPage.getSize();
+
+        function drawText(text, x, y, size = 14) {
+            if (text) {
+                firstPage.drawText(text, { x, y, size, font: thaiFont, color: rgb(0.1, 0.1, 0.95) });
+            }
+        }
+
+        // ✅ แสดง "วันที่" และ "ฝ่าย" ที่มุมบน
+        if (overtimeData?.length > 0) {
+            drawText( formatThaiDate(overtimeData[0].OTDate || ''), 450, 673, 16);
+            drawText( (overtimeData[0].EmpDept || ''), 65, 673, 16);
+        }
+
+
+        let startY = 605;
+        const rowHeight = 21;
+
+
+        drawText('', 50, startY, 14);
+        drawText('', 130, startY, 14);
+        drawText('', 230, startY, 14);
+        drawText('', 310, startY, 14);
+        drawText('', 400, startY, 14);
+
+        startY -= rowHeight;
+
+        overtimeData.forEach((ot, index) => {
+            drawText((index + 1).toString(), 50, startY);
+
+            drawText(ot.EmpName, 100, startY);
+            drawText(ot.TimeStart, 340, startY);
+            drawText(ot.TimeEnd, 390, startY);
+            drawText(ot.TotalOT, 455, startY);
+            startY -= rowHeight;
+        });
+
+        const pdfBytes = await pdfDoc.save();
+        download(pdfBytes, "ใบขอทำงานล่วงเวลา.pdf", "application/pdf");
+
+        console.log('PDF ได้ถูกสร้างและดาวน์โหลดเรียบร้อยแล้ว');
+    } catch (error) {
+        console.error("เกิดข้อผิดพลาด:", error);
+        alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
+    }
+}
+
+</script>

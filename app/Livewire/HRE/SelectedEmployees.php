@@ -176,7 +176,6 @@ class SelectedEmployees extends Component
         }
 
 
-
         // ส่งข้อมูลทั้งหมดไปยัง confirmedSave
         $this->dispatch('confirmedGeneratePDF', [
             'selectedEmployees' => $this->selectedEmployees,
