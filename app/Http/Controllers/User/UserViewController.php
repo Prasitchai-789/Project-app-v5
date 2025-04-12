@@ -16,4 +16,9 @@ class UserViewController extends Controller
     {
         return view('hre.overtime-request-index');
     }
+
+    public function overtimeList()
+    {
+        return view('user.over-time-list-index');
+    }
 }

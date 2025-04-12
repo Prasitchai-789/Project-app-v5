@@ -9,6 +9,7 @@ class OvertimeType extends Model
 {
     use HasFactory;
     protected $table = 'Webapp_TypeOT';
+    protected $primaryKey = 'TypeOTID'; 
     protected $fillable = [
         'TypeOTName'
     ];

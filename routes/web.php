@@ -84,6 +84,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/leave-requests', [Employee::class, 'leaveRequestList'])->name('leave.requests');
     Route::get('/employee-leave-sum', [Employee::class, 'employeeLeaveSum'])->name('employee.leaveSum');
     Route::get('/overtime-list', [Employee::class, 'overTimeList'])->name('overtime.list');
+    Route::get('/overtime/report', [Employee::class, 'overTimeReport'])->name('overtime.report');
 });
 
 //-------- RPO ------//
@@ -149,4 +150,5 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/employee/leave/list', [UserViewController::class, 'employeeLeaveList'])->name('employee.leave.list');
     Route::get('/employee/view/{employeeViewId}', [Employee::class, 'employeeView'])->name('employee.view');
     Route::get('/overtime-request', [UserViewController::class, 'overtimeRequest'])->name('overtime.request');
+    Route::get('/overtime/list', [UserViewController::class, 'overtimeList'])->name('overtime.list');
 });

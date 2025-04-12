@@ -9,12 +9,24 @@ class Overtime extends Model
 {
     use HasFactory;
     protected $table = 'overtimes';
+    protected $primaryKey = 'OTID'; 
     protected $fillable = [
-        'OTDate',    // เพิ่มฟิลด์นี้
+        'OTDate',
         'EmpID',
         'TimeStart',
         'TimeEnd',
         'TotalOT',
         'TypeOTID',
+        'Status',
     ];
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class, 'EmpID');
+    }
+
+    public function overtimeType()
+    {
+        return $this->belongsTo(OvertimeType::class, 'TypeOTID');
+    }
 }

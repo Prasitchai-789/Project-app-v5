@@ -73,7 +73,7 @@
                     <a href="javascript:void(0)"
                         class="hs-accordion-toggle group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
                         <span class="text-2xl fa-solid fa-circle-user"></span>
-                        <span class="menu-text"> User </span>
+                        <span class="menu-text font-anuphan"> แบบฟอร์ม </span>
                         <span class="menu-arrow"></span>
                     </a>
 
@@ -113,6 +113,14 @@
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
                                     <i class="menu-dot"></i>
                                     <span class="menu-text">บันทึก OT</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="{{ route('overtime.list') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">รายงานบันทึก OT</span>
                                 </a>
                             </li>
                         </ul>
