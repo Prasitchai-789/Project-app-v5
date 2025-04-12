@@ -28,8 +28,8 @@
                 <tr>
                     <th scope="col"
                         class="w-10 px-4 py-3 font-bold tracking-wider text-left text-gray-500 uppercase text-md">
-                        <input type="checkbox"
-                            class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        {{-- <input type="checkbox"
+                            class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"> --}}
                     </th>
                     <th scope="col"
                         class="px-4 py-3 font-bold tracking-wider text-left text-gray-500 uppercase text-md">

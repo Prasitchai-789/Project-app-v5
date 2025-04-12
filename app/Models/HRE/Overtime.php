@@ -9,7 +9,7 @@ class Overtime extends Model
 {
     use HasFactory;
     protected $table = 'overtimes';
-    protected $primaryKey = 'OTID'; 
+    protected $primaryKey = 'OTID';
     protected $fillable = [
         'OTDate',
         'EmpID',
@@ -18,6 +18,7 @@ class Overtime extends Model
         'TotalOT',
         'TypeOTID',
         'Status',
+        'Remarks',
     ];
 
     public function employee()

@@ -8,6 +8,7 @@ use App\Models\WIN\EMDept;
 use App\Models\HRE\Employee;
 use App\Models\HRE\Overtime;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class OvertimeRequestLive extends Component
 {
@@ -21,6 +22,7 @@ class OvertimeRequestLive extends Component
     public $employees = [];
     public $selectedDepartment;
     public $selectedEmployees = [];
+    public $EmpName ;
 
     protected $listeners = [
         'confirmedSave' => 'confirmedSave',
@@ -107,6 +109,22 @@ class OvertimeRequestLive extends Component
     //     }
 
 
+    public function mount()
+    {
+        $employeeUser = Auth::user();
+        if ($employeeUser) {
+            $employeeId = $employeeUser->emp_id;
+        } else {
+            $employeeId = null;
+        }
+        $employees = Employee::where('EmpID', $employeeId)
+            ->first();
+        if ($employees) {
+            $this->EmpName = $employees->EmpName;
+        } else {
+            $this->EmpName = null;
+        }
+    }
     public function confirmedSave($data)
     {
         try {
@@ -117,6 +135,8 @@ class OvertimeRequestLive extends Component
                 Overtime::create([
                     'OTDate' => $data['OTDate'],
                     'EmpID' => $empId,
+                    'Status' => 0,
+                    'Remarks' => $this->EmpName . ' - ' . now()->format('Y-m-d H:i:s'),
                     'TimeStart' => $data['TimeStart'][$empId],
                     'TimeEnd' => $data['TimeEnd'][$empId],
                     'TotalOT' => $data['TotalOTs'][$empId],
