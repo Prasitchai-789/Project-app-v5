@@ -45,12 +45,20 @@
                         <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">
                             วันที่ลา
                         </th>
-                        <th class="px-6 py-3 font-bold tracking-wider text-gray-500 uppercase text-end text-md">จำนวนวัน
+                        <th class="px-6 py-3 font-bold tracking-wider text-gray-500 uppercase text-end text-md">
+                            จำนวนวัน
                         </th>
-                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">สถานะ
+                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">
+                            สถานะ
                         </th>
                         <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">
                             ผู้อนุมัติ
+                        </th>
+                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">
+                            เหตุที่แก้ไข
+                        </th>
+                        <th class="px-6 py-3 font-bold tracking-wider text-center text-gray-500 uppercase text-md">
+                            Action
                         </th>
                     </tr>
                 </thead>
@@ -98,39 +106,63 @@
                             {{ $request->TotalLeave }} วัน
                         </td>
                         <td class="px-6 py-4 text-center whitespace-nowrap">
-                            @if($request->DocStatus == '1000')
-                            @if(Auth::user()->hasAnyRole(['developer', 'admin',
-                            'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR']))
-                            <button
-                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
-                                wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
-                                <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
-                                รออนุมัติ
-                            </button>
-                            @else
-                            <span
-                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px]  transition-transform duration-200">
-                                <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
-                                รออนุมัติ
-                            </span>
+                                @if($request->DocStatus == '1000')
+                                @if(Auth::user()->hasAnyRole(['developer', 'admin',
+                                'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR']))
+                                <button
+                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
+                                    wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
+                                    <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                                    รออนุมัติ
+                                </button>
+                                @else
+                                <span
+                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px]  transition-transform duration-200">
+                                    <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                                    รออนุมัติ
+                                </span>
 
-                            @endif
-                            @elseif($request->DocStatus == '1001')
-                            <span
-                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[80px] max-w-[80px]">
-                                <span class="w-1.5 h-1.5 inline-block bg-green-400 rounded-full"></span>
-                                อนุมัติ
-                            </span>
-                            @else
-                            <span
-                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-red-100 text-red-800 min-w-[80px] max-w-[80px]">
-                                <span class="w-1.5 h-1.5 inline-block bg-danger rounded-full"></span>
-                                ปฏิเสธ
-                            </span>
-                            @endif
+                                @endif
+                                @elseif($request->DocStatus == '1001')
+                                <span
+                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[80px] max-w-[80px]">
+                                    <span class="w-1.5 h-1.5 inline-block bg-green-400 rounded-full"></span>
+                                    อนุมัติ
+                                </span>
+                                @else
+                                <span
+                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-red-100 text-red-800 min-w-[80px] max-w-[80px]">
+                                    <span class="w-1.5 h-1.5 inline-block bg-danger rounded-full"></span>
+                                    ปฏิเสธ
+                                </span>
+                                @endif
+
                         </td>
                         <td class="px-6 py-4 text-sm text-gray-900 whitespace-nowrap text-start">
                             {{ $request->HRE }}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-center text-gray-900 whitespace-nowrap">
+                            @if($request->Status == 1)
+                                เปลี่ยนวัน
+                            @elseif($request->Status == 2)
+                                เปลี่ยนการลา
+                            @elseif($request->Status == 3)
+                                <span class="text-sm font-semibold text-red-700">ยกเลิก</span>
+                            @else
+                                -
+                            @endif
+                        </td>
+                        <td class="px-6 py-3 text-sm text-center whitespace-nowrap">
+                            <a href="javascript:void(0)" wire:click='confirmEdit({{ $request->DocLeaveID }})'>
+                                <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
+                                    style="font-size: 16px; vertical-align: middle;"></i>
+                            </a>
+                            @can('delete user')
+                            <a href="javascript:void(0)" wire:click='confirmDelete({{ $request->DocLeaveID }})'>
+                                <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
+                                    style="font-size: 16px; vertical-align: middle;"></i>
+                            </a>
+                            @endcan
                         </td>
                     </tr>
                     @empty
@@ -276,5 +308,146 @@
         <div class="mt-4">
             {{ $requests->links('vendor.livewire.custom-pagination') }}
         </div>
+    </div>
+
+    <div>
+        <!-- Model ADD  -->
+        <x-modal title="แก้ไขข้อมูล" wire:model="showModal" maxWidth="2xl" zIndex="20" closeModal="closeModal">
+            <form class="p-4 form" wire:submit.prevent="{{ $edit ? 'updateLeave' : 'saveLeave' }}" id="formAddLeave">
+
+                <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-2 font-anuphan">
+                    <div class="">
+                        <label for="EmpID" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            ชื่อ-นามสกุล
+                        </label>
+
+                        <div class="flex">
+                            <div
+                                class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                <i class="fa-solid fa-user-pen"></i>
+                            </div>
+                            <select type="text"
+                                class="font-semibold text-blue-900 form-select rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                id="EmpID" name="EmpID" wire:model="EmpID" required>
+                                <option selected value="">เลือก...</option>
+                                @foreach ($requests as $request)
+                                <option value="{{ $request->EmpID }}">
+                                    {{ $request->employee->empTitle->EmpTitleName }}{{ $request->employee->EmpName }}
+                                </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="">
+                        <label for="TypeDayOffID" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            ประเภทการลา
+                        </label>
+
+                        <div class="flex">
+                            <div
+                                class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                <i class="fa-solid fa-user-pen"></i>
+                            </div>
+                            <select type="text"
+                                class="font-semibold text-blue-900 form-select rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                id="TypeDayOffID" name="TypeDayOffID" wire:model="TypeDayOffID" required>
+                                <option selected value="">เลือก...</option>
+                                @foreach ($leaveTypes as $leaveTypes)
+                                <option value="{{ $leaveTypes->TypeDayOffID }}">
+                                    {{ $leaveTypes->TypeDayOffName }}
+                                </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-2 font-anuphan">
+                    <div class="">
+                        <label for="DateStart" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            วันที่เริ่ม
+                        </label>
+                        <div class="flex">
+                            <div
+                                class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <input type="datetime-local" placeholder=""
+                                class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                id="DateStart" name="DateStart" wire:model="DateStart" required />
+                        </div>
+                    </div>
+                    <div class="">
+                        <label for="DateEnd" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            วันที่สิ้นสุด
+                        </label>
+                        <div class="flex">
+                            <div
+                                class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <input type="datetime-local" placeholder=""
+                                class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                id="DateEnd" name="DateEnd" wire:model="DateEnd" required />
+                        </div>
+                    </div>
+                    <div class="">
+                        <label for="TotalLeave" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            จำนวนวันลา
+                        </label>
+                        <div class="flex">
+                            <div
+                                class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                <i class="fa-solid fa-arrow-up-1-9"></i>
+                            </div>
+                            <input type="text" placeholder=""
+                                class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                id="TotalLeave" name="TotalLeave" wire:model="TotalLeave" required />
+                            @error('TotalLeave') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+                    <div class="">
+                        <label for="Status" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            เหตุที่แก้ไข
+                        </label>
+
+                        <div class="flex">
+                            <div
+                                class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                <i class="fa-solid fa-user-pen"></i>
+                            </div>
+                            <select type="text"
+                                class="font-semibold text-blue-900 form-select rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                id="Status" name="Status" wire:model="Status" required>
+                                <option selected value="">เลือก...</option>
+                                <option value="1">เปลี่ยนวัน</option>
+                                <option value="2">เปลี่ยนการลา</option>
+                                <option value="3">ยกเลิก</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-1 font-anuphan">
+                    <div class="">
+                        <label for="DocText" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            รายละเอียด
+                        </label>
+                        <textarea wire:model="DocText" id="DocText" rows="3"
+                            class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                        @error('DocText') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+
+
+
+                <div class="flex items-center justify-end px-4 py-3 mt-6 border-t gap-x-2 border-default-200">
+                    <button type="submit" class="text-white btn bg-primary" href="#">
+                        {{ $edit ? ' Update' : ' Save' }}
+                    </button>
+                </div>
+            </form>
+        </x-modal>
+        <!-- End Model ADD  -->
     </div>
 </div>

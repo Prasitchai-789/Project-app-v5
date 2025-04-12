@@ -88,10 +88,12 @@
                                 <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
                                     style="font-size: 16px; vertical-align: middle;"></i>
                             </a>
+                            @can('delete user')
                             <a href="javascript:void(0)" wire:click='confirmDelete({{ $overtime->OTID }})'>
                                 <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
                                     style="font-size: 16px; vertical-align: middle;"></i>
                             </a>
+                            @endcan
                         </td>
                     </tr>
                     @empty
