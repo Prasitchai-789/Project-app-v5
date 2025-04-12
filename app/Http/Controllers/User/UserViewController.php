@@ -21,4 +21,9 @@ class UserViewController extends Controller
     {
         return view('user.over-time-list-index');
     }
+
+    public function overtimeUserAll()
+    {
+        return view('user.over-time-all-index');
+    }
 }

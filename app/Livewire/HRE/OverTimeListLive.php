@@ -9,6 +9,7 @@ use App\Models\HRE\Employee;
 use App\Models\HRE\Overtime;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
+use App\Models\WIN\WebappDept;
 use App\Models\HRE\LeaveRequest;
 
 class OverTimeListLive extends Component
@@ -24,6 +25,14 @@ class OverTimeListLive extends Component
     public $activeTab = 'working';
     public $CompanySelect = '';
     public $EmpID = '';
+    public $DeptSelect = 'all';
+    public $isLoading = false;
+    public $loadingMessage;
+
+    // public function initLoading()
+    // {
+    //     $this->isLoading = true;
+    // }
 
     public function sortBy($field)
     {
@@ -41,76 +50,98 @@ class OverTimeListLive extends Component
     public Employee $employee;
     public function mount()
     {
+
         $this->activeTab = 'working'; // ตั้งค่าเริ่มต้นให้แสดงแท็บ "working"
         $this->CompanySelect = session('CompanySelect', 'ISP'); // กำหนดค่าเริ่มต้นให้กับ CompanySelect
     }
+    public function changeCompany()
+    {
+
+        $this->resetPage();
+        // $this->isLoading = false;
+    }
     public function render()
     {
-        Carbon::setLocale('th');
+        try {
+            $this->isLoading = true;
+            $this->loadingMessage = 'กำลังโหลดข้อมูลพนักงาน...';
 
-        $query = Employee::query()
-            ->with(['empTitle', 'webDept', 'education'])
-            ->when($this->CompanySelect, function ($query) {
-                return $query->where('Company', $this->CompanySelect);
-            })
-            ->when($this->activeTab === 'working', function ($query) {
-                return $query->where('Status', 1);
-            })
-            ->when($this->activeTab === 'resigned', function ($query) {
-                return $query->where('Status', 0);
-            })
-            ->when($this->search, function ($query) {
-                return $query->where(function ($q) {
+            Carbon::setLocale('th');
+
+            // สร้าง query พื้นฐาน
+            $query = Employee::query()
+                ->with(['empTitle', 'webDept', 'education'])
+                ->when($this->CompanySelect, fn($q) => $q->where('Company', $this->CompanySelect))
+                ->when($this->DeptSelect && $this->DeptSelect !== 'all', fn($q) => $q->where('DeptID', $this->DeptSelect))
+                ->when($this->activeTab === 'working', fn($q) => $q->where('Status', 1))
+                ->when($this->activeTab === 'resigned', fn($q) => $q->where('Status', 0))
+                ->when($this->search, fn($q) => $q->where(function ($q) {
                     $q->where('EmpName', 'like', '%' . $this->search . '%')
                         ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
                         ->orWhere('Position', 'like', '%' . $this->search . '%')
                         ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
+                }))
+                ->orderBy($this->sortField, $this->sortDirection);
+
+            // คำนวณวันที่
+            $year = now()->year;
+            $month = now()->month;
+            $startDate = Carbon::createFromDate($year, $month - 1, 21);
+            $endDate = Carbon::createFromDate($year, $month, 20);
+            $dates = collect(CarbonPeriod::create($startDate, $endDate))
+                ->map(fn($date) => $date->format('Y-m-d'));
+
+            // ดึงข้อมูล paginate
+            $employees = $query->paginate($this->perPage);
+
+            // Transform ข้อมูล
+            $employees->getCollection()->transform(function ($employee) use ($dates) {
+                $employee->ot_summary = $dates->mapWithKeys(function ($date) use ($employee) {
+                    $ot = Overtime::where('EmpID', $employee->EmpID)
+                        ->whereDate('OTDate', $date)
+                        ->first();
+
+                    return [$date => $ot ? $ot->TotalOT : null];
                 });
-            })
-            ->orderBy($this->sortField, $this->sortDirection);
-
-
-
-        $year = now()->year;
-        $month = now()->month;
-        // กำหนดช่วงวันที่
-        $startDate = Carbon::createFromDate($year, $month - 1, 21); // 21 มี.ค.
-        $endDate = Carbon::createFromDate($year, $month, 20);
-        $daysInMonth = Carbon::createFromDate($year, $month)->daysInMonth;
-
-        $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
-            return $date->format('Y-m-d');
-        });
-
-
-        $employees = $query->paginate($this->perPage);
-        $workingCount = Employee::where('Status', 1)->where('Company', $this->CompanySelect)->count();
-        $resignedCount = Employee::where('Status', 0)->where('Company', $this->CompanySelect)->count();
-        $totalCount = Employee::count();
-
-        $employees->getCollection()->transform(function ($employee) use ($dates) {
-            $employee->ot_summary = $dates->mapWithKeys(function ($date) use ($employee) {
-                // ดึงข้อมูล OT ของพนักงานคนนี้ในวันนั้น
-                $ot = Overtime::where('EmpID', $employee->EmpID)
-                    ->whereDate('OTDate', $date)
-                    ->first();
-
-                return [
-                    $date => $ot ? $ot->TotalOT : null, // หรือแสดง '-' ก็ได้
-                ];
+                return $employee;
             });
 
-            return $employee;
-        });
-        return view('livewire.hre.over-time-list-live', [
-            'employees' => $employees,
-            'workingCount' => $workingCount,
-            'resignedCount' => $resignedCount,
-            'totalCount' => $totalCount,
-            'dates' => $dates,
+            // นับจำนวนพนักงาน
+            $workingCount = Employee::where('Status', 1)
+                ->when($this->CompanySelect, fn($q) => $q->where('Company', $this->CompanySelect))
+                ->count();
 
+            $resignedCount = Employee::where('Status', 0)
+                ->when($this->CompanySelect, fn($q) => $q->where('Company', $this->CompanySelect))
+                ->count();
 
-        ]);
+            $totalCount = Employee::count();
+            $depts = WebappDept::orderBy('DeptID')->get();
+
+            return view('livewire.hre.over-time-list-live', [
+                'employees' => $employees,
+                'workingCount' => $workingCount,
+                'resignedCount' => $resignedCount,
+                'totalCount' => $totalCount,
+                'dates' => $dates,
+                'depts' => $depts
+            ]);
+        } catch (\Exception $e) {
+            $this->isLoading = false;
+            $this->dispatchBrowserEvent('error', [
+                'message' => 'เกิดข้อผิดพลาดในการโหลดข้อมูล: ' . $e->getMessage()
+            ]);
+            return view('livewire.hre.over-time-list-live', [
+                'employees' => collect([]),
+                'workingCount' => 0,
+                'resignedCount' => 0,
+                'totalCount' => 0,
+                'dates' => collect([]),
+                'depts' => collect([])
+            ]);
+        } finally {
+            $this->isLoading = false;
+        }
     }
     private function getOvertimeSummary($empId, $year)
     {

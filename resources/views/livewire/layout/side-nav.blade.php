@@ -115,14 +115,23 @@
                                     <span class="menu-text">บันทึก OT</span>
                                 </a>
                             </li>
-
                             <li class="menu-item">
                                 <a href="{{ route('overtime.user') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
                                     <i class="menu-dot"></i>
-                                    <span class="menu-text">รายงานบันทึก OT</span>
+                                    <span class="menu-text">ข้อมูลบันทึก OT</span>
                                 </a>
                             </li>
+
+                            <li class="menu-item">
+                                <a href="{{ route('overtime.all') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">สรุปข้อมูล OT</span>
+                                </a>
+                            </li>
+
+
                         </ul>
                     </div>
                 </li>

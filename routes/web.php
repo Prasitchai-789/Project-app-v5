@@ -151,4 +151,5 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/employee/view/{employeeViewId}', [Employee::class, 'employeeView'])->name('employee.view');
     Route::get('/overtime-request', [UserViewController::class, 'overtimeRequest'])->name('overtime.request');
     Route::get('/overtime/user', [UserViewController::class, 'overtimeUser'])->name('overtime.user');
+    Route::get('/overtime/all', [UserViewController::class, 'overtimeUserAll'])->name('overtime.all');
 });
