@@ -33,6 +33,7 @@ class LeaveRequestList extends Component
     public $DocDate;
     public $TotalLeave;
     public $Status;
+    public $EmpName;
 
     protected $listeners = [
         'deleteConfirmed' => 'deleteItem',
@@ -162,9 +163,11 @@ class LeaveRequestList extends Component
         $leaveTypes = WebappTypeDayOff::orderBy('TypeDayOffName', 'asc')
             ->get();
 
+            $employees = $query->paginate($this->perPage);
         return view('livewire.hre.leave-request-list', [
             'requests' => $query->paginate($this->perPage),
-            'leaveTypes' => $leaveTypes
+            'leaveTypes' => $leaveTypes,
+            'employees' => $employees
         ]);
     }
 
@@ -175,7 +178,7 @@ class LeaveRequestList extends Component
         $this->updateId = $id;
         $leaveRequest = LeaveRequest::where('DocLeaveID', $id)->first();
         $this->TypeDayOffID = $leaveRequest->TypeDayOffID;
-        $this->EmpID = $leaveRequest->EmpID;
+        $this->EmpName = $leaveRequest->employee->empTitle->EmpTitleName.$leaveRequest->employee->EmpName;
         $this->DateStart = Carbon::parse($leaveRequest->DateStart)->format('Y-m-d H:i:s');
         $this->DateEnd = Carbon::parse($leaveRequest->DateEnd)->format('Y-m-d H:i:s');
         $this->DocText = $leaveRequest->DocText;

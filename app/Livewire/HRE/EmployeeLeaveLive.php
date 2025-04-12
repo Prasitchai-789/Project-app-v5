@@ -100,7 +100,6 @@ class EmployeeLeaveLive extends Component
     {
         return LeaveRequest::where('EmpID', $empId)
             ->whereYear('DateStart', $year)
-            ->whereNotIn('Status', [3])
             ->whereIn('DocStatus', [1001])
             ->selectRaw('TypeDayOffID, SUM(TotalLeave) as total')
             ->groupBy('TypeDayOffID')
