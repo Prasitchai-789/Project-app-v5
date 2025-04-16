@@ -20,7 +20,9 @@
                     {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('d F Y') }}
                 </span>
             </h5>
-            <h1></h1>
+            <button wire:click='openModal' class="px-4 py-2 text-sm font-bold text-white transition bg-green-500 rounded-lg hover:bg-green-600 hover:shadow-lg hover:scale-105 font-anuphan">
+                <span>📥 Export Excel</span>
+            </button>
 
         </div>
 
@@ -224,6 +226,72 @@
             {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('F Y') }}
         </span> (ตัน)</h1>
         <div id="graph-palm-date" class="m-2 mt-4 apex-charts" dir="ltr"></div>
+    </div>
+
+    <div>
+        <!-- Model ADD  -->
+        <x-modal title="เลือกช่วงวันที่" wire:model="showModal" maxWidth="xl" zIndex="20" closeModal="closeModal">
+            <form class="p-4 form" wire:submit.prevent="exportExcel" id="formAddLeave">
+
+
+                <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-2 font-anuphan">
+                    <div class="">
+                        <label for="DateStart" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            วันที่เริ่ม
+                        </label>
+                        <div class="flex">
+                            <div
+                                class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <input type="date" placeholder=""
+                                class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                id="DateStart" name="DateStart" wire:model="DateStart" required />
+                        </div>
+                    </div>
+                    <div class="">
+                        <label for="DateEnd" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            วันที่สิ้นสุด
+                        </label>
+                        <div class="flex">
+                            <div
+                                class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <input type="date" placeholder=""
+                                class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                id="DateEnd" name="DateEnd" wire:model="DateEnd" required />
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+
+
+                <div class="flex items-center justify-end px-4 py-3 mt-6 border-t gap-x-2 border-default-200">
+                    <button type="submit" class="text-white btn bg-primary" href="#">
+                        Export Excel
+                    </button>
+                </div>
+            </form>
+        </x-modal>
+        <!-- End Model ADD  -->
+    </div>
+
+    <div id="loading" wire:click="exportExcel" wire:loading wire:loading.attr="disabled" class="font-prompt" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7); color: white; padding: 15px 20px;
+    border-radius: 15px; font-size: 16px; font-weight: bold; z-index: 9999;">
+        {{ $loadingMessage }}
+        <button type="button"
+            class="inline-flex items-center justify-center gap-3 px-5 py-2 text-base font-semibold tracking-wide text-center align-middle duration-500 rounded-full cursor-default border-primary/10 text-primary hover:text-white">
+            <div class="animate-spin w-5 h-5 border-[3px] border-current border-t-transparent rounded-full"
+                role="status" aria-label="loading">
+                <span class="sr-only">Loading...</span>
+            </div>
+            Loading...
+        </button>
     </div>
 </div>
 

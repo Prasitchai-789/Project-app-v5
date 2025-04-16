@@ -11,6 +11,7 @@ use Livewire\WithPagination;
 use App\Models\WIN\POInvDTCar;
 use App\Models\WIN\WebappPOInv;
 use App\Models\RPO\SetPriceScaler;
+use Rap2hpoutre\FastExcel\FastExcel;
 
 class ReportPOInvLive extends Component
 {
@@ -82,6 +83,9 @@ class ReportPOInvLive extends Component
     public $dataSeriesGD = []; // ข้อมูลผลรวม GoodNet
 
     public bool $isLoading = false;
+    public  $loadingMessage;
+    public  $DateStart;
+    public  $DateEnd;
 
     public function initLoading()
     {
@@ -89,8 +93,18 @@ class ReportPOInvLive extends Component
     }
     public function openModal()
     {
+        $this->edit = false;
         $this->showModal = true;
-        $this->mount();
+    }
+    public function closeModal()
+    {
+        $this->resetInputFields();
+        $this->showModal = false;
+    }
+
+    public function resetInputFields()
+    {
+        //
     }
 
 
@@ -123,9 +137,8 @@ class ReportPOInvLive extends Component
     {
         Carbon::setLocale('th');
         $latestDate = POInvHD::max('DocuDate'); //
-
+        $this->selectedDate = "2025-04-12";
         $POInvQuery = POInvHD::whereDate('DocuDate', $this->selectedDate);
-
         // ดึงข้อมูล POInvHD ที่เกี่ยวข้องเพียงครั้งเดียว
         $poData = POInvHD::whereDate('DocuDate', $this->selectedDate)
             ->with(['poDT' => function ($query) {
@@ -412,5 +425,49 @@ class ReportPOInvLive extends Component
             'formattedDates' => $formattedDates,
             'avgPrices' => $avgPrices,
         ]);
+    }
+
+    public function exportExcel()
+    {
+        $this->showModal = false;
+        $this->isLoading = true; // เริ่มโหลด
+        $this->loadingMessage = 'กำลังโหลดข้อมูล...';
+        $this->selectedDate = Carbon::now()->format('Y-m-d');
+        $webappPOInvs = WebappPOInv::with('empVendor')
+            ->whereBetween('DocuDate', [$this->DateStart, $this->DateEnd])
+            ->get(); // ดึงข้อมูลพร้อมความสัมพันธ์
+
+        $this->isLoading = false;
+
+        return response()->streamDownload(function () use ($webappPOInvs) {
+            (new FastExcel($webappPOInvs))->export('php://output', function ($POInv) {
+
+                return [
+                    'รหัสบิล' => $POInv->BillID,
+                    'วันที่' => $POInv->DocuDate,
+                    'ประเภทรถ' => $POInv->TypeCarID,
+                    'ทะเบียนรถ' => $POInv->VendorCarID,
+                    'น้ำหนักขาเข้า' => $POInv->GoodIB,
+                    'น้ำหนักขาออก' => $POInv->GoodOB,
+                    'น้ำหนักสุทธิ' => $POInv->GoodNet,
+                    'ราคา' => $POInv->Price1,
+                    'ยอดเงิน' => $POInv->Amnt1,
+                    'เกรด' => $POInv->Grade,
+                    'เจือปน' => $POInv->Impurity,
+                    'รหัสลูกค้า' => $POInv->VendorCode ?? '',
+                    'ชื่อลูกค้า' => $POInv->empVendor->VendorName ?? '',
+                    'รหัสกลุ่มลูกค้า' => $POInv->empVendor->VendorGroupID ?? '',
+                    'ชื่อกลุ่มลูกค้า' => ($POInv->empVendor->VendorGroupID ?? null) == 1000 ? 'เกษตรกร' : 'ลานเท',
+                    'ที่อยู่กลุ่มลูกค้า' => collect([
+                        optional($POInv->empVendor)->ContAddr1,
+                        optional($POInv->empVendor)->ContDistrict,
+                        optional($POInv->empVendor)->ContAmphur,
+                        optional($POInv->empVendor)->ContProvince,
+                        optional($POInv->empVendor)->ContPostCode,
+                    ])->filter()->implode(' '),
+
+                ];
+            });
+        }, sprintf('RPO-%s-%s.xlsx', date('Y-m-d'), uniqid()));
     }
 }

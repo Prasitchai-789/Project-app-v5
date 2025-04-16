@@ -12,6 +12,7 @@ use Livewire\WithPagination;
 use App\Models\WIN\POInvDTCar;
 use App\Models\WIN\WebappPOInv;
 use App\Models\RPO\SetPriceScaler;
+use Rap2hpoutre\FastExcel\FastExcel;
 use App\Http\Controllers\Notify\Telegram;
 
 class PalmPurchaseLive extends Component
@@ -344,7 +345,7 @@ class PalmPurchaseLive extends Component
             //      'showConfirmButton' => false,
             //      'timer' => 2500
             //  ]));
-             
+
             $this->closeModal();
         } catch (\Illuminate\Validation\ValidationException $e) {
             $this->dispatch(
@@ -519,5 +520,34 @@ class PalmPurchaseLive extends Component
         );
 
         $this->closeModalSet();
+    }
+
+    public function exportExcel()
+    {
+        $this->isLoading = true;
+        $webappPOInvs = WebappPOInv::all();
+
+        return response()->streamDownload(function () use ($webappPOInvs) {
+            (new FastExcel($webappPOInvs))->export('php://output', function ($POInv) {
+                return [
+                    'รหัสบิล' => $POInv->BillID,
+                    'วันที่' => $POInv->DocuDate->format('Y-m-d'),
+                    'ประเภทรถ' => $POInv->TypeCarID,
+                    'ทะเบียนรถ' => $POInv->VendorCarID,
+                    // 'รหัสกลุ่มลูกค้า' => $POInv->DocCode,
+                    // 'ชื่อกลุ่มลูกค้า' => $POInv->DocName,
+                    'น้ำหนักขาเข้า' => $POInv->GoodIB,
+                    'น้ำหนักขาออก' => $POInv->GoodOB,
+                    'น้ำหนักสุทธิ' => $POInv->GoodNet,
+                    'ราคา' => $POInv->Price1,
+                    'ยอดเงิน' => $POInv->Amnt1,
+                    'เกรด' => $POInv->Grade,
+                    'เจือปน' => $POInv->Impurity,
+                    'รหัสลูกค้า' => $POInv->VendorCode,
+                    'ชื่อลูกค้า' => $POInv->empVendor->VendorName,
+                ];
+            });
+            $this->isLoading = false;
+        }, sprintf('RPO-%s-%s.xlsx', date('Y-m-d'), uniqid()));
     }
 }
