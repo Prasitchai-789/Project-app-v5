@@ -130,9 +130,10 @@
 
                 <div class="flex items-center justify-between mb-4">
                     <div class="mx-6 text-center">
-                        <p class="text-xl font-medium font-bold"><span class="text-sm text-green-900 font-anuphan"> {{
-                                number_format($previous_balance, 0,
-                                '.', ',') }}</span></p>
+                        <p class="text-xl font-medium font-bold"><span class="text-sm text-green-900 font-anuphan">
+                            {{-- {{ number_format($previous_balance, 0,
+                                '.', ',') }} --}}
+                                </span></p>
                         <p class="text-sm text-default-500 font-anuphan">ยอดยกมา</p>
                     </div>
                     <div class="w-[1px] h-8 bg-default-400"></div>
@@ -171,9 +172,10 @@
                 </div>
 
                 <div class="mb-2">
-                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($current_balance, 0,
+                    <h2 class="text-3xl font-medium text-center text-default-800">
+                        {{-- {{ number_format($current_balance, 0,
                         '.', ',') }}
-                        <span class="text-sm"> บาท</span>
+                        <span class="text-sm"> บาท</span> --}}
                     </h2>
                 </div>
 
