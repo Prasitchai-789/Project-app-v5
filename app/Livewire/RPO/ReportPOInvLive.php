@@ -86,6 +86,7 @@ class ReportPOInvLive extends Component
     public  $loadingMessage;
     public  $DateStart;
     public  $DateEnd;
+    public  $dailyStats;
 
     public function initLoading()
     {
@@ -137,197 +138,115 @@ class ReportPOInvLive extends Component
     {
         Carbon::setLocale('th');
         $latestDate = POInvHD::max('DocuDate'); //
-        // $this->selectedDate = "2025-04-12";
-        $POInvQuery = POInvHD::whereDate('DocuDate', $this->selectedDate);
+        // $this->selectedDate = "2025-04-16";
+        // $POInvQuery = POInvHD::whereDate('DocuDate', $this->selectedDate);
+        $this->selectedDate = $this->selectedDate ?? Carbon::today()->toDateString();
         // ดึงข้อมูล POInvHD ที่เกี่ยวข้องเพียงครั้งเดียว
-        $poData = POInvHD::whereDate('DocuDate', $this->selectedDate)
-            ->with(['poDT' => function ($query) {
-                $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
-            }, 'vendor'])
-            ->get();
+        // $poData = POInvHD::whereDate('DocuDate', $this->selectedDate)
+        //     ->with(['poDT' => function ($query) {
+        //         $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
+        //     }, 'vendor'])
+        //     ->get();
 
-        if ($poData->isEmpty()) {
-            // หากไม่มีข้อมูลที่ตรงกับเงื่อนไข
-            dd('No data found');
-        }
-        // รวมข้อมูล poDT ทั้งหมดจาก POInvHD
-        $poDetails = $poData->flatMap(fn($item) => $item->poDT);
+        // if ($poData->isEmpty()) {
+        //     // หากไม่มีข้อมูลที่ตรงกับเงื่อนไข
+        //     dd('No data found');
+        // }
+        // // รวมข้อมูล poDT ทั้งหมดจาก POInvHD
+        // $poDetails = $poData->flatMap(fn($item) => $item->poDT);
 
-        if ($poDetails->isEmpty()) {
-            // หากไม่มีข้อมูล poDT ที่ตรงกับเงื่อนไข
-            dd('No poDT data found');
+        // if ($poDetails->isEmpty()) {
+        //     // หากไม่มีข้อมูล poDT ที่ตรงกับเงื่อนไข
+        //     dd('No poDT data found');
+        // }
+        //----------------------------
+        $this->dailyStats = [];
+
+        for ($i = 0; $i <= 6; $i++) {
+            $date = Carbon::parse($this->selectedDate)->subDays($i)->format('Y-m-d');
+
+            $poData = POInvHD::whereDate('DocuDate', $date)
+                ->with([
+                    'poDT' => fn($query) => $query->where('GoodID', 2156),
+                    'vendor'
+                ])
+                ->orderBy('DocuDate', 'desc')
+                ->get();
+
+                $poDetails = $poData->flatMap(fn($item) => $item->poDT);
+
+                // คำนวณค่ารวม
+                $totalPalm = $poDetails->sum('GoodStockQty');
+                $totalAmnt = $poDetails->sum('GoodAmnt') / 1000000;
+                $avgPrice = ($totalPalm > 0) ? ($totalAmnt * 1000000 / $totalPalm) : 0;
+
+                // คำนวณเฉพาะ VendorGroupID = 1001
+                $sumRam = $poData
+                    ->filter(fn($item) => (string) $item->vendor?->VendorGroupID === '1001')
+                    ->flatMap(fn($item) => collect($item->poDT ?? []))
+                    ->sum('GoodStockQty');
+
+                $this->dailyStats[] = [
+                    'date' => $date,
+                    'totalPalm' => $totalPalm,
+                    'totalAmnt' => $totalAmnt,
+                    'avgPrice' => $avgPrice,
+                    'sumRam' => $sumRam,
+                ];
         }
+
+        //----------------------
+
         // คำนวณค่าที่ต้องการ
-        $this->totalPalmOfDate = $poDetails->sum('GoodStockQty');
-        $this->totalAmnt2OfDate = $poDetails->sum('GoodAmnt') / 1000000;
-        $this->totalItemOfDate = $poDetails->count();
+        $this->totalPalmOfDate = $this->dailyStats[0]['totalPalm'];
+        $this->totalAmnt2OfDate = $this->dailyStats[0]['totalAmnt'];
 
         // คำนวณเฉพาะข้อมูลที่ VendorGroupID = 1001
-        $this->sumRamOfDate = $poData->filter(fn($item) => $item->vendor?->VendorGroupID == '1001')
-            ->flatMap(fn($item) => $item->poDT)
-            ->sum('GoodStockQty');
+        $this->sumRamOfDate = $this->dailyStats[0]['sumRam'];
 
-        // คำนวณจำนวนรถ
-        $this->countRamOfDate = WebappPOInv::whereDate('DocuDate', $this->selectedDate)
-            ->whereIn('TypeCarID', ['10Wheels', '6Wheels', 'Trailer'])
-            ->count();
 
         // คำนวณราคาเฉลี่ย
         $this->AvgPrice = ($this->totalPalmOfDate > 0)
             ? (($this->totalAmnt2OfDate * 1000000) / $this->totalPalmOfDate)
             : 0;
 
+        // คำนวณ totalPalmOfDate และ totalAmnt2OfDate คำนวณค่าเฉลี่ย
+        $totalPalmOfDate = $this->dailyStats[0]['totalPalm'];
+        $totalAmnt2OfDate = $this->dailyStats[0]['totalAmnt'];
+        $avgPrice = $this->dailyStats[0]['avgPrice'];
 
-        $poData = POInvHD::whereDate('DocuDate', Carbon::parse($this->selectedDate)->format('Y-m-d'))
-            ->with(['poDT' => function ($query) {
-                $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
-            }, 'vendor'])
-            ->orderBy('DocuDate', 'desc') // เรียงลำดับตามวันที่จาก POInvHD
-            ->get();
-        // รวมข้อมูล poDT
-        $poDetails = $poData->flatMap(fn($item) => $item->poDT);
+        $totalPalmOfDate1 = $this->dailyStats[1]['totalPalm'];
+        $totalAmnt2OfDate1 = $this->dailyStats[1]['totalAmnt'];
+        $avgPrice1 = $this->dailyStats[1]['avgPrice'];
 
-        // คำนวณ totalPalmOfDate และ totalAmnt2OfDate
-        $totalPalmOfDate = $poDetails->sum('GoodStockQty');
-        $totalAmnt2OfDate = $poDetails->sum('GoodAmnt') / 1000000;
+        $totalPalmOfDate2 = $this->dailyStats[2]['totalPalm'];
+        $totalAmnt2OfDate2 = $this->dailyStats[2]['totalAmnt'];
+        $avgPrice2 = $this->dailyStats[2]['avgPrice'];
 
-        // คำนวณค่าเฉลี่ย
-        $avgPrice = ($totalPalmOfDate > 0)
-            ? (($totalAmnt2OfDate * 1000000) / $totalPalmOfDate)
-            : 0;
+        $totalPalmOfDate3 = $this->dailyStats[3]['totalPalm'];
+        $totalAmnt2OfDate3 = $this->dailyStats[3]['totalAmnt'];
+        $avgPrice3 = $this->dailyStats[3]['avgPrice'];
 
-        $poData1 = POInvHD::whereDate('DocuDate', Carbon::parse($this->selectedDate)->subDays()->format('Y-m-d'))
-            ->with(['poDT' => function ($query) {
-                $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
-            }, 'vendor'])
-            ->orderBy('DocuDate', 'desc') // เรียงลำดับตามวันที่จาก POInvHD
-            ->get();
-        // รวมข้อมูล poDT
-        $poDetails1 = $poData1->flatMap(fn($item) => $item->poDT);
+        $totalPalmOfDate4 = $this->dailyStats[4]['totalPalm'];
+        $totalAmnt2OfDate4 = $this->dailyStats[4]['totalAmnt'];
+        $avgPrice4 = $this->dailyStats[4]['avgPrice'];
 
-        // คำนวณ totalPalmOfDate และ totalAmnt2OfDate
-        $totalPalmOfDate1 = $poDetails1->sum('GoodStockQty');
-        $totalAmnt2OfDate1 = $poDetails1->sum('GoodAmnt') / 1000000;
+        $totalPalmOfDate5 = $this->dailyStats[5]['totalPalm'];
+        $totalAmnt2OfDate5 = $this->dailyStats[5]['totalAmnt'];
+        $avgPrice5 = $this->dailyStats[5]['avgPrice'];
 
-        // คำนวณค่าเฉลี่ย
-        $avgPrice1 = ($totalPalmOfDate1 > 0)
-            ? (($totalAmnt2OfDate1 * 1000000) / $totalPalmOfDate1)
-            : 0;
+        $totalPalmOfDate6 = $this->dailyStats[6]['totalPalm'];
+        $totalAmnt2OfDate6 = $this->dailyStats[6]['totalAmnt'];
+        $avgPrice6 = $this->dailyStats[6]['avgPrice'];
 
-        $poData2 = POInvHD::whereDate('DocuDate', Carbon::parse($this->selectedDate)->subDays(2)->format('Y-m-d'))
-            ->with(['poDT' => function ($query) {
-                $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
-            }, 'vendor'])
-            ->orderBy('DocuDate', 'desc') // เรียงลำดับตามวันที่จาก POInvHD
-            ->get();
-        // รวมข้อมูล poDT
-        $poDetails2 = $poData2->flatMap(fn($item) => $item->poDT);
-
-        // คำนวณ totalPalmOfDate และ totalAmnt2OfDate
-        $totalPalmOfDate2 = $poDetails2->sum('GoodStockQty');
-        $totalAmnt2OfDate2 = $poDetails2->sum('GoodAmnt') / 1000000;
-
-        // คำนวณค่าเฉลี่ย
-        $avgPrice2 = ($totalPalmOfDate2 > 0)
-            ? (($totalAmnt2OfDate2 * 1000000) / $totalPalmOfDate2)
-            : 0;
-
-        // คำนวณค่าเฉลี่ย
-        $avgPrice1 = ($totalPalmOfDate1 > 0)
-            ? (($totalAmnt2OfDate1 * 1000000) / $totalPalmOfDate1)
-            : 0;
-
-        $poData3 = POInvHD::whereDate('DocuDate', Carbon::parse($this->selectedDate)->subDays(3)->format('Y-m-d'))
-            ->with(['poDT' => function ($query) {
-                $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
-            }, 'vendor'])
-            ->orderBy('DocuDate', 'desc') // เรียงลำดับตามวันที่จาก POInvHD
-            ->get();
-        // รวมข้อมูล poDT
-        $poDetails3 = $poData3->flatMap(fn($item) => $item->poDT);
-
-        // คำนวณ totalPalmOfDate และ totalAmnt2OfDate
-        $totalPalmOfDate3 = $poDetails3->sum('GoodStockQty');
-        $totalAmnt2OfDate3 = $poDetails3->sum('GoodAmnt') / 1000000;
-
-        // คำนวณค่าเฉลี่ย
-        $avgPrice3 = ($totalPalmOfDate3 > 0)
-            ? (($totalAmnt2OfDate3 * 1000000) / $totalPalmOfDate3)
-            : 0;
-
-        $poData4 = POInvHD::whereDate('DocuDate', Carbon::parse($this->selectedDate)->subDays(4)->format('Y-m-d'))
-            ->with(['poDT' => function ($query) {
-                $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
-            }, 'vendor'])
-            ->orderBy('DocuDate', 'desc') // เรียงลำดับตามวันที่จาก POInvHD
-            ->get();
-        // รวมข้อมูล poDT
-        $poDetails4 = $poData4->flatMap(fn($item) => $item->poDT);
-
-        // คำนวณ totalPalmOfDate และ totalAmnt2OfDate
-        $totalPalmOfDate4 = $poDetails4->sum('GoodStockQty');
-        $totalAmnt2OfDate4 = $poDetails4->sum('GoodAmnt') / 1000000;
-
-        // คำนวณค่าเฉลี่ย
-        $avgPrice4 = ($totalPalmOfDate4 > 0)
-            ? (($totalAmnt2OfDate4 * 1000000) / $totalPalmOfDate4)
-            : 0;
-
-        $poData5 = POInvHD::whereDate('DocuDate', Carbon::parse($this->selectedDate)->subDays(5)->format('Y-m-d'))
-            ->with(['poDT' => function ($query) {
-                $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
-            }, 'vendor'])
-            ->orderBy('DocuDate', 'desc') // เรียงลำดับตามวันที่จาก POInvHD
-            ->get();
-        // รวมข้อมูล poDT
-        $poDetails5 = $poData5->flatMap(fn($item) => $item->poDT);
-
-        // คำนวณ totalPalmOfDate และ totalAmnt2OfDate
-        $totalPalmOfDate5 = $poDetails5->sum('GoodStockQty');
-        $totalAmnt2OfDate5 = $poDetails5->sum('GoodAmnt') / 1000000;
-
-        // คำนวณค่าเฉลี่ย
-        $avgPrice5 = ($totalPalmOfDate5 > 0)
-            ? (($totalAmnt2OfDate5 * 1000000) / $totalPalmOfDate5)
-            : 0;
-
-        $poData6 = POInvHD::whereDate('DocuDate', Carbon::parse($this->selectedDate)->subDays(6)->format('Y-m-d'))
-            ->with(['poDT' => function ($query) {
-                $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
-            }, 'vendor'])
-            ->orderBy('DocuDate', 'desc') // เรียงลำดับตามวันที่จาก POInvHD
-            ->get();
-        // รวมข้อมูล poDT
-        $poDetails6 = $poData6->flatMap(fn($item) => $item->poDT);
-
-        // คำนวณ totalPalmOfDate และ totalAmnt2OfDate
-        $totalPalmOfDate6 = $poDetails6->sum('GoodStockQty');
-        $totalAmnt2OfDate6 = $poDetails6->sum('GoodAmnt') / 1000000;
-
-        // คำนวณค่าเฉลี่ย
-        $avgPrice6 = ($totalPalmOfDate6 > 0)
-            ? (($totalAmnt2OfDate6 * 1000000) / $totalPalmOfDate6)
-            : 0;
 
         // คำนวณค่าเฉลี่ยย้อนหลัง 7 วัน
-        $dates = [
-            $poData6[0]->DocuDate,
-            $poData5[0]->DocuDate,
-            $poData4[0]->DocuDate,
-            $poData3[0]->DocuDate,
-            $poData2[0]->DocuDate,
-            $poData1[0]->DocuDate,
-            $poData[0]->DocuDate
-        ];
-        $avgPrices = [
-            $avgPrice6,
-            $avgPrice5,
-            $avgPrice4,
-            $avgPrice3,
-            $avgPrice2,
-            $avgPrice1,
-            $avgPrice
-        ];
+
+        $sortedStats = collect($this->dailyStats)->sortBy('date')->values();
+
+        $dates = $sortedStats->pluck('date')->toArray();
+        $avgPrices = $sortedStats->pluck('avgPrice')->toArray();
+
         $formattedDates = collect($dates)->map(function ($date) {
             return Carbon::parse($date)->format('d-m');
         });
@@ -377,8 +296,9 @@ class ReportPOInvLive extends Component
         // คำนวณผลลัพธ์
         $this->sumAgrOfDate = $this->totalPalmOfDate - $this->sumRamOfDate;
         $this->progressFFB = ($palmPlan > 0) ? ($this->totalPalmOfDate / $palmPlan) * 100 : 0;
-        $this->progressMaxPrice2 = ($this->AvgPrice > 0) ? ($this->AvgPrice / $avgPrice1) * 100 : 0;
-        // $this->progressMaxPrice2 = ($this->AvgPrice > 0) ? (($this->AvgPrice - $avgPrice1) / $avgPrice1) * 100 : 0;
+        $this->progressMaxPrice2 = ($this->AvgPrice > 0 && $avgPrice1 > 0)
+            ? ($this->AvgPrice / $avgPrice1) * 100
+            : 0;
         $this->progressAvg = ($this->progressMaxPrice2 > 0) ? (100 - $this->progressMaxPrice2) : 0;
         $this->progressItem = ($listPlan > 0) ? ($this->countRamOfDate / $listPlan) * 100 : 0;
         // โหลดข้อมูลที่จำเป็น
