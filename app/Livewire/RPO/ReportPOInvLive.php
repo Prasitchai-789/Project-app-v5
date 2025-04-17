@@ -137,7 +137,7 @@ class ReportPOInvLive extends Component
     {
         Carbon::setLocale('th');
         $latestDate = POInvHD::max('DocuDate'); //
-        $this->selectedDate = "2025-04-12";
+        // $this->selectedDate = "2025-04-12";
         $POInvQuery = POInvHD::whereDate('DocuDate', $this->selectedDate);
         // ดึงข้อมูล POInvHD ที่เกี่ยวข้องเพียงครั้งเดียว
         $poData = POInvHD::whereDate('DocuDate', $this->selectedDate)
