@@ -291,7 +291,7 @@
                     <i class="mr-2 text-2xl text-white fa-solid fa-person-walking-luggage"></i>
                     <div>
                         <p class="text-sm font-bold text-white">ลากิจ</p>
-                        <p class="text-xs text-white">- วัน</p>
+                        <p class="text-xs text-white">{{ $sum1009 }} วัน</p>
                     </div>
                 </div>
 
@@ -300,7 +300,7 @@
                     <i class="mr-2 text-2xl text-white fa-solid fa-lungs-virus"></i>
                     <div>
                         <p class="text-sm font-bold text-white">ลาป่วย</p>
-                        <p class="text-xs text-white">- วัน</p>
+                        <p class="text-xs text-white">{{ $sum1004 }} วัน</p>
                     </div>
                 </div>
 
@@ -309,7 +309,7 @@
                     <i class="mr-2 text-2xl text-white fa-solid fa-umbrella-beach"></i>
                     <div>
                         <p class="text-sm font-bold text-white">ลาพักร้อน</p>
-                        <p class="text-xs text-white">- วัน</p>
+                        <p class="text-xs text-white">{{ $sum1008 }} วัน</p>
                     </div>
                 </div>
 

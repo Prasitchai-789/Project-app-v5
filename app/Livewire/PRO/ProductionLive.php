@@ -8,6 +8,7 @@ use Livewire\WithPagination;
 use App\Models\PRO\Production;
 use App\Models\WIN\WebappPOInv;
 use Illuminate\Support\Facades\Date;
+use Rap2hpoutre\FastExcel\FastExcel;
 use App\Models\PRO\FFBCountProduction;
 
 class ProductionLive extends Component
@@ -21,6 +22,7 @@ class ProductionLive extends Component
     public $edit = false;
     public Production $production;
     public $showModal = false;
+    public $showModalExport = false;
     public $deleteId;
     public $cancelId;
     public $updateId;
@@ -43,7 +45,11 @@ class ProductionLive extends Component
     public $FFBRemain;
     public $CS1;
     public $CS2;
+    public $selectedDate;
+    public $DateStart;
+    public $DateEnd;
     public $use_check = 0;
+    public $loadingMessage = '';
     public bool $isLoading = false;
 
     public function openModal()
@@ -55,6 +61,11 @@ class ProductionLive extends Component
     {
         $this->resetInputFields();
         $this->showModal = false;
+    }
+
+    public function openModalExport()
+    {
+        $this->showModalExport = true;
     }
     public function updatedUseCheck($value)
     {
@@ -367,5 +378,40 @@ class ProductionLive extends Component
                 timer: 1500
             );
         }
+    }
+
+    public function exportExcel()
+    {
+
+        $this->showModal = false;
+        $this->isLoading = true; // เริ่มโหลด
+        $this->loadingMessage = 'กำลังโหลดข้อมูล...';
+        $this->selectedDate = Carbon::now()->format('Y-m-d');
+        $productions = Production::whereBetween('Date', [$this->DateStart, $this->DateEnd])
+            ->get(); // ดึงข้อมูลพร้อมความสัมพันธ์
+
+        $this->isLoading = false;
+
+        return response()->streamDownload(function () use ($productions) {
+            (new FastExcel($productions))->export('php://output', function ($production) {
+
+                return [
+                    'วันที่' => \Carbon\Carbon::parse($production->Date)->locale('th')->translatedFormat('j M Y'),
+                    'ยอดยกมา' => number_format($production->FFBRemain, 2),
+                    'ยอดรับเข้า' => number_format($production->FFBForward, 2),
+                    'ยอดรวม' => number_format($production->TotalFFB, 2),
+                    'กะ A' => $production->ShiftA,
+                    'กะ B' => $production->ShiftB,
+                    'กะ 3' => $production->Shift3,
+                    'ปริมาณการผลิต' => $production->FFBGoodQty,
+                    'ค่าเฉลี่ย' => number_format($production->AvgPikup, 2), // ค่าเฉลี่ย
+                    'อบรม' => $production->Steam,
+                    'บรรจุ' => $production->StuckIn,
+                    'ลานเท่า' => number_format($production->RamRemain2, 2),
+                    'ปาล์มคงค้าง' => number_format($production->FFBRemain, 2),
+
+                ];
+            });
+        }, sprintf('PRO-%s-%s.xlsx', date('Y-m-d'), uniqid()));
     }
 }

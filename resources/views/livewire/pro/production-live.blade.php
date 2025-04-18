@@ -4,12 +4,15 @@
     <div class="page-header">
         <div class="page-header">
             <div class="p-6 bg-white rounded-lg shadow-lg">
-                <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center justify-start mb-2">
                     <!-- ส่วนของปุ่มต่างๆ -->
                     <button type="button"
-                        class="px-4 py-2 text-sm font-bold text-white transition rounded-lg bg-primary hover:bg-blue-500 hover:shadow-lg hover:scale-105"
+                        class="px-4 py-2 text-sm font-bold text-white transition rounded-lg bg-primary hover:bg-blue-500 hover:shadow-lg hover:scale-105 me-2"
                         wire:click='openModal'>
                         CREATE
+                    </button>
+                    <button wire:click='openModalExport' class="px-4 py-2 text-sm font-bold text-white transition bg-green-500 rounded-lg hover:bg-green-600 hover:shadow-lg hover:scale-105 font-anuphan">
+                        <span>📥 Export Excel</span>
                     </button>
                 </div>
 
@@ -130,6 +133,57 @@
                 <!-- End Table -->
             </div>
 
+            <div>
+                <!-- Model ADD  -->
+                <x-modal title="เลือกช่วงวันที่" wire:model="showModalExport" maxWidth="xl" zIndex="20" closeModal="closeModal">
+                    <form class="p-4 form" wire:submit.prevent="exportExcel" id="formAddLeave">
+
+
+                        <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-2 font-anuphan">
+                            <div class="">
+                                <label for="DateStart" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                                    วันที่เริ่ม
+                                </label>
+                                <div class="flex">
+                                    <div
+                                        class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                    </div>
+                                    <input type="date" placeholder=""
+                                        class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                        id="DateStart" name="DateStart" wire:model="DateStart" required />
+                                </div>
+                            </div>
+                            <div class="">
+                                <label for="DateEnd" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                                    วันที่สิ้นสุด
+                                </label>
+                                <div class="flex">
+                                    <div
+                                        class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                    </div>
+                                    <input type="date" placeholder=""
+                                        class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                        id="DateEnd" name="DateEnd" wire:model="DateEnd" required />
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+
+
+                        <div class="flex items-center justify-end px-4 py-3 mt-6 border-t gap-x-2 border-default-200">
+                            <button type="submit" class="text-white btn bg-primary" href="#">
+                                Export Excel
+                            </button>
+                        </div>
+                    </form>
+                </x-modal>
+                <!-- End Model ADD  -->
+            </div>
 
 
             <!-- Model ADD  -->
