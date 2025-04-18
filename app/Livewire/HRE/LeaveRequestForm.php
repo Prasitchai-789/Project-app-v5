@@ -92,7 +92,7 @@ class LeaveRequestForm extends Component
         $leaveRequest->TotalLeave = $this->TotalLeave;
         $leaveRequest->DocStatus = $this->DocStatus;
         $leaveRequest->DocText = $this->DocText;
-        // $leaveRequest->save();
+        $leaveRequest->save();
 
         $message = "แจ้งขออนุญาต" .
             "\n" . "🙎‍♂️ : "  . $leaveRequest->employee->empTitle->EmpTitleName . $leaveRequest->employee->EmpName .
@@ -102,40 +102,40 @@ class LeaveRequestForm extends Component
             "\n" . "🔵 จํานวน : " . $leaveRequest->TotalLeave . " วัน \n" .
             "\n" . "📩  : " . "http://isanpalm.dyndns.info:8000/leave-list";
 
-        // $Telegram = new Telegram();
-        // if ($leaveRequest->employee->DeptID == 1012) {
-        //     $Telegram->sendToTelegramITE($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } elseif ($leaveRequest->employee->DeptID == 1000) {
-        //     $Telegram->sendToTelegramHRE($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } elseif ($leaveRequest->employee->DeptID == 1001) {
-        //     $Telegram->sendToTelegramACC($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } elseif ($leaveRequest->employee->DeptID == 1002) {
-        //     $Telegram->sendToTelegramRPO($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } elseif ($leaveRequest->employee->DeptID == 1003) {
-        //     $Telegram->sendToTelegramMAR($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } elseif ($leaveRequest->employee->DeptID == 1004) {
-        //     $Telegram->sendToTelegramPUR($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } elseif ($leaveRequest->employee->DeptID == 1005) {
-        //     $Telegram->sendToTelegramQAC($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } elseif ($leaveRequest->employee->DeptID == 1006) {
-        //     $Telegram->sendToTelegramPRO($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } elseif ($leaveRequest->employee->DeptID == 1007) {
-        //     $Telegram->sendToTelegramSEC($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } elseif ($leaveRequest->employee->DeptID == 1009) {
-        //     $Telegram->sendToTelegramQMR($message);
-        //     $Telegram->sendToTelegramHRE($message);
-        // } else  {
-        //     $Telegram->sendToTelegramHRE($message);
-        // }
+        $Telegram = new Telegram();
+        if ($leaveRequest->employee->DeptID == 1012) {
+            $Telegram->sendToTelegramITE($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1000) {
+            $Telegram->sendToTelegramHRE($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1001) {
+            $Telegram->sendToTelegramACC($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1002) {
+            $Telegram->sendToTelegramRPO($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1003) {
+            $Telegram->sendToTelegramMAR($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1004) {
+            $Telegram->sendToTelegramPUR($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1005) {
+            $Telegram->sendToTelegramQAC($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1006) {
+            $Telegram->sendToTelegramPRO($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1007) {
+            $Telegram->sendToTelegramSEC($message);
+            $Telegram->sendToTelegramHRE($message);
+        } elseif ($leaveRequest->employee->DeptID == 1009) {
+            $Telegram->sendToTelegramQMR($message);
+            $Telegram->sendToTelegramHRE($message);
+        } else  {
+            $Telegram->sendToTelegramHRE($message);
+        }
 
         session()->flash('message', 'ดำเนินการส่งคำขอการลา ของคุณ' . $leaveRequest->employee->EmpName . ' เรียบร้อยแล้ว');
         $this->dispatch(
