@@ -132,16 +132,16 @@ class OvertimeRequestLive extends Component
 
             foreach ($data['selectedEmployees'] as $empId) {
 
-                // Overtime::create([
-                //     'OTDate' => $data['OTDate'],
-                //     'EmpID' => $empId,
-                //     'Status' => 0,
-                //     'Remarks' => $this->EmpName . ' - ' . now()->format('Y-m-d H:i:s'),
-                //     'TimeStart' => $data['TimeStart'][$empId],
-                //     'TimeEnd' => $data['TimeEnd'][$empId],
-                //     'TotalOT' => $data['TotalOTs'][$empId],
-                //     'TypeOTID' => $data['TypeOTID'],
-                // ]);
+                Overtime::create([
+                    'OTDate' => $data['OTDate'],
+                    'EmpID' => $empId,
+                    'Status' => 0,
+                    'Remarks' => $this->EmpName . ' - ' . now()->format('Y-m-d H:i:s'),
+                    'TimeStart' => $data['TimeStart'][$empId],
+                    'TimeEnd' => $data['TimeEnd'][$empId],
+                    'TotalOT' => $data['TotalOTs'][$empId],
+                    'TypeOTID' => $data['TypeOTID'],
+                ]);
             }
 
             DB::commit();
@@ -211,6 +211,6 @@ class OvertimeRequestLive extends Component
 
         DB::commit();
         $this->dispatch('modifyPdfOT', overtimeData: $overtimeData);
-        
+
     }
 }
