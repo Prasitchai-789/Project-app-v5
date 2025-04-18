@@ -49,7 +49,7 @@ class ProductionLive extends Component
     public $DateStart;
     public $DateEnd;
     public $use_check = 0;
-    public $loadingMessage = '';
+    public $loadingMessage;
     public bool $isLoading = false;
 
     public function openModal()
@@ -383,7 +383,7 @@ class ProductionLive extends Component
     public function exportExcel()
     {
 
-        $this->showModal = false;
+        $this->showModalExport = false;
         $this->isLoading = true; // เริ่มโหลด
         $this->loadingMessage = 'กำลังโหลดข้อมูล...';
         $this->selectedDate = Carbon::now()->format('Y-m-d');
@@ -409,7 +409,6 @@ class ProductionLive extends Component
                     'บรรจุ' => $production->StuckIn,
                     'ลานเท่า' => number_format($production->RamRemain2, 2),
                     'ปาล์มคงค้าง' => number_format($production->FFBRemain, 2),
-
                 ];
             });
         }, sprintf('PRO-%s-%s.xlsx', date('Y-m-d'), uniqid()));
