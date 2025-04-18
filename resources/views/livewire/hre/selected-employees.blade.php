@@ -21,10 +21,10 @@
                     class="flex items-center justify-center flex-1 px-4 py-2.5 text-white transition duration-200 bg-green-600 rounded-lg hover:bg-green-700">
                     <i class="mr-2 fas fa-save"></i> บันทึก
                 </button>
-                <button wire:click="generatePDF"
+                {{-- <button wire:click="generatePDF"
                     class="flex items-center justify-center flex-1 px-4 py-2.5 text-white transition duration-200 bg-red-600 rounded-lg hover:bg-red-700">
                     <i class="mr-2 fas fa-file-pdf"></i> PDF
-                </button>
+                </button> --}}
             </div>
         </div>
     </div>

@@ -141,7 +141,7 @@
                     <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
                         <div class="">
                             <label for="Date"
-                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-gray-900 font-prompt">
                                 วันที่ผลิต
                             </label>
                             <div class="flex">
@@ -171,7 +171,7 @@
                     <div class="grid grid-cols-1 gap-4 m-4 mt-1 mb-3 md:grid-cols-2 font-anuphan">
                         <div class="">
                             <label for="FFBForward"
-                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">ยอดยกมา</label>
+                                class="block mb-2 text-sm font-medium text-gray-900 ">ยอดยกมา</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -188,7 +188,7 @@
 
                         <div>
                             <label for="FFBPurchase"
-                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">ยอดรับเข้า</label>
+                                class="block mb-2 text-sm font-medium text-gray-900 ">ยอดรับเข้า</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -207,7 +207,7 @@
                     @if ($use_check == 1)
                     <div class="grid grid-cols-2 gap-4 m-4 mt-1 mb-3 md:grid-cols-3 font-anuphan">
                         <div>
-                            <label for="ShiftA" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">กะ A</label>
+                            <label for="ShiftA" class="block mb-2 text-sm font-medium text-gray-900 ">กะ A</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -220,10 +220,10 @@
                         </div>
 
                         <div>
-                            <label for="ShiftB" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">กะ B</label>
+                            <label for="ShiftB" class="block mb-2 text-sm font-medium text-gray-900 ">กะ B</label>
                             <div class="flex">
                                 <span
-                                    class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md dark:bg-gray-600">
+                                    class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md ">
                                     <i class="w-4 h-4 text-gray-500 fa-solid fa-circle-user"></i>
                                 </span>
                                 <input type="text" id="ShiftB" name="ShiftB" wire:model="ShiftB" wire:change="sumFFBGoodQty"
@@ -232,7 +232,7 @@
                             </div>
                         </div>
                         <div>
-                            <label for="Shift3" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">กะ 3</label>
+                            <label for="Shift3" class="block mb-2 text-sm font-medium text-gray-900 ">กะ 3</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -249,7 +249,7 @@
 
                     <div class="grid grid-cols-2 gap-4 m-4 mt-1 mb-3 md:grid-cols- font-anuphan">
                         <div>
-                            <label for="PikupRemain" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">ค้างกะบะ</label>
+                            <label for="PikupRemain" class="block mb-2 text-sm font-medium text-gray-900 ">ค้างกะบะ</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -262,7 +262,7 @@
                         </div>
 
                         <div>
-                            <label for="RamRemain" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">คาดการณ์บนลาน</label>
+                            <label for="RamRemain" class="block mb-2 text-sm font-medium text-gray-900 ">คาดการณ์บนลาน</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -277,7 +277,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4 m-4 mt-1 mb-3 md:grid-cols- font-anuphan">
                         <div>
-                            <label for="AvgPikup" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">ค่าเฉลี่ย/กะบะ (ตัน)</label>
+                            <label for="AvgPikup" class="block mb-2 text-sm font-medium text-gray-900 ">ค่าเฉลี่ย/กะบะ (ตัน)</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -290,7 +290,7 @@
                         </div>
 
                         <div>
-                            <label for="FFBGoodQty" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">ปริมาณการผลิต (ตัน)</label>
+                            <label for="FFBGoodQty" class="block mb-2 text-sm font-medium text-gray-900 ">ปริมาณการผลิต (ตัน)</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -304,7 +304,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4 m-4 mt-1 mb-3 md:grid-cols- font-anuphan">
                         <div>
-                            <label for="Steam" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">อบ</label>
+                            <label for="Steam" class="block mb-2 text-sm font-medium text-gray-900 ">อบ</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -317,7 +317,7 @@
                         </div>
 
                         <div>
-                            <label for="StuckIn" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">บรรจุ</label>
+                            <label for="StuckIn" class="block mb-2 text-sm font-medium text-gray-900 ">บรรจุ</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -331,7 +331,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4 m-4 mt-1 mb-3 md:grid-cols- font-anuphan">
                         <div>
-                            <label for="RawFFB" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">ปาล์มดิบ</label>
+                            <label for="RawFFB" class="block mb-2 text-sm font-medium text-gray-900 ">ปาล์มดิบ</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -344,7 +344,7 @@
                         </div>
 
                         <div>
-                            <label for="FFBRemain" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">ปาล์มคงค้าง</label>
+                            <label for="FFBRemain" class="block mb-2 text-sm font-medium text-gray-900 ">ปาล์มคงค้าง</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
@@ -358,27 +358,27 @@
                     </div>
                     {{-- <div class="grid grid-cols-2 gap-4 m-4 mt-1 mb-3 md:grid-cols- font-anuphan">
                         <div>
-                            <label for="CS1" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">CS 1</label>
+                            <label for="CS1" class="block mb-2 text-sm font-medium text-gray-900 ">CS 1</label>
                             <div class="flex">
                                 <span
-                                    class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600">
+                                    class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md dark:text-gray-400 dark:border-gray-600">
                                     <i class="w-4 h-4 text-gray-500 fa-solid fa-circle-user"></i>
                                 </span>
                                 <input type="text" id="CS1" name="CS1" wire:model="CS1"
-                                    class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-100 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                    class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-100  dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                     placeholder="cm.">
                             </div>
                         </div>
 
                         <div>
-                            <label for="CS2" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">CS 2</label>
+                            <label for="CS2" class="block mb-2 text-sm font-medium text-gray-900 ">CS 2</label>
                             <div class="flex">
                                 <span
-                                    class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600">
+                                    class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md dark:text-gray-400 dark:border-gray-600">
                                     <i class="w-4 h-4 text-gray-500 fa-solid fa-circle-user"></i>
                                 </span>
                                 <input type="text" id="CS2" name="CS2" wire:model="CS2"
-                                    class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-100 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                    class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-100  dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                     placeholder="cm.">
                             </div>
                         </div>

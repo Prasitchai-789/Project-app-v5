@@ -33,7 +33,7 @@
         </div>
     </div>
 
-    
+
 </div>
 
 
@@ -122,7 +122,57 @@
     }
     finally {
             loadingElement.style.display = "none"; // ซ่อน Loading
+            location.reload();
         }
 }
+
+window.addEventListener("alertLoadPDF", (event) => {
+    let data = event.detail;
+    const swalWithBootstrapButtons = Swal.mixin({
+        customClass: {
+            cancelButton: "bg-danger me-2 p-3 rounded text-white font-anuphan",
+            confirmButton: "bg-green-600 me-2 p-3 rounded text-white font-anuphan",
+            title: "font-prompt text-2xl",
+            htmlContainer: "font-prompt text-lg",
+        },
+        buttonsStyling: false
+    });
+
+    swalWithBootstrapButtons.fire({
+        title: "บันทึกข้อมูลสำเร็จ",
+        text: "คุณต้องการโหลด PDF หรือไม่?",
+        icon: "success",
+        showCancelButton: true,
+        confirmButtonText: "Yes, load PDF!",
+        cancelButtonText: "No, cancel!",
+        reverseButtons: true
+    }).then((result) => {
+        if (result.isConfirmed) {
+            swalWithBootstrapButtons.fire({
+                title: "กำลังโหลด PDF...",
+                text: "กรุณารอสักครู่",
+                icon: "info",
+                showConfirmButton: false,
+                timer: 1500
+            });
+            Livewire.dispatch("generatePDF");
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+            swalWithBootstrapButtons.fire({
+                title: "ยกเลิกแล้ว",
+                text: "ระบบจะไม่โหลด PDF",
+                icon: "error"
+            });
+            setTimeout(() => {
+            location.reload();
+            }, 1500);
+        }
+    });
+});
+
+
+window.addEventListener("pdfGenerated", () => {
+    // โหลดเสร็จแล้ว ค่อยรีโหลด
+    location.reload(); // หรือ location.href = location.href;
+});
 
 </script>

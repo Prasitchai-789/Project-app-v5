@@ -18,7 +18,10 @@ class SelectedEmployees extends Component
     public $TypeOTID = 1000;
 
 
-    protected $listeners = ['employeesSelected' => 'updateSelectedEmployees'];
+    protected $listeners = [
+        'employeesSelected' => 'updateSelectedEmployees',
+        'generatePDF' => 'generatePDF',
+    ];
 
     public function mount()
     {
