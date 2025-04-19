@@ -175,7 +175,11 @@ class ReportProLive extends Component
 
             $this->PikupRemain = $production->PikupRemain;
             $this->RamRemain = $production->RamRemain;
-            $this->sumPikUpRemain = $this->sumPikUpRemain();
+            if ($this->StuckIn == '-' && $this->Steam == '-') {
+                $this->sumPikUpRemain = 0;
+            } else {
+                $this->sumPikUpRemain = $this->sumPikUpRemain();
+            }
             $this->sumShiftPikUp = $this->sumShiftPikUp() > 0 ? $this->sumShiftPikUp() : '-';
 
             $RamRemain2 = $production->FFBRemain - $this->sumPikUpRemain;
