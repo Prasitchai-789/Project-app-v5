@@ -87,7 +87,7 @@ class LeaveRequestForm extends Component
         $leaveRequest->DocDate = now();
         $leaveRequest->EmpID = $this->EmpID;
         $leaveRequest->DateStart = $this->DateStart = Carbon::parse($this->DateStart)->format('Y-m-d H:i:s');
-        $leaveRequest->DateEnd = $this->DateStart = Carbon::parse($this->DateEnd)->format('Y-m-d H:i:s');
+        $leaveRequest->DateEnd = $this->DateEnd = Carbon::parse($this->DateEnd)->format('Y-m-d H:i:s');
         $leaveRequest->TypeDayOffID = $this->TypeDayOffID;
         $leaveRequest->TotalLeave = $this->TotalLeave;
         $leaveRequest->DocStatus = $this->DocStatus;
@@ -169,7 +169,7 @@ class LeaveRequestForm extends Component
             'DateStart' => $this->DateStart,
             'DateEnd' => $this->DateEnd
         ];
-
+dd($leaveData);
         $this->dispatch(
             'modifyPdfLeave',
             leaveData: $leaveData
