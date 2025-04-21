@@ -86,10 +86,14 @@
                             $carbonDate = Carbon::parse($date);
                             $dayOfWeek = $carbonDate->dayOfWeek; // 0 = อาทิตย์
                             $dayShort = $thaiDays[$dayOfWeek];
-                            $isSunday = $dayOfWeek === 0;
+                            // $isSunday = $dayOfWeek === 0;
+                            $employeeDayOff = $employee->DayOff ?? 0;
+
+                            $isEmployeeDayOff = $dayOfWeek == $employeeDayOff;
                             @endphp
-                            <td class="px-4 py-2 text-center border {{ $isSunday ? 'bg-red-300 text-white' : '' }}">
-                                {{ $employee->ot_summary[$date] ?? '-' }} {{-- OT ชั่วโมง หรือ - --}}
+                            <td
+                                class="px-4 py-2 text-center border {{ $isEmployeeDayOff ? 'bg-red-300 text-white' : '' }}">
+                                {{ $employee->ot_summary[$date] ?? '-' }}
                             </td>
                             @endforeach
 

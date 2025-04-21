@@ -26,6 +26,7 @@ class OverTimeAll extends Component
     public $CompanySelect = '';
     public $EmpID = '';
     public $DeptID = '';
+    public $DayOff = 0;
 
     public function sortBy($field)
     {
@@ -149,6 +150,7 @@ class OverTimeAll extends Component
             return $date->format('Y-m-d'); // เก็บเฉพาะวันที่
         });
 
+
         // $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
         //     return $date->format('Y-m-d');
         // });
@@ -173,6 +175,7 @@ class OverTimeAll extends Component
 
             return $employee;
         });
+
         return view('livewire.user.over-time-all', [
             'employees' => $employees,
             'workingCount' => $workingCount,
