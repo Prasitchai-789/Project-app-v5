@@ -66,71 +66,70 @@ class OverTimeAll extends Component
         }
 
         if (Auth::user()->hasAnyRole(['developer'])) {
-        $query = Employee::query()
-            ->with(['empTitle', 'webDept', 'education'])
-            ->when($this->CompanySelect, function ($query) {
-                return $query->where('Company', $this->CompanySelect);
-            })
-            ->when($this->activeTab === 'working', function ($query) {
-                return $query->where('Status', 1);
-            })
-            ->when($this->activeTab === 'resigned', function ($query) {
-                return $query->where('Status', 0);
-            })
-            ->when($this->search, function ($query) {
-                return $query->where(function ($q) {
-                    $q->where('EmpName', 'like', '%' . $this->search . '%')
-                        ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
-                        ->orWhere('Position', 'like', '%' . $this->search . '%')
-                        ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
-                });
-            })
-            ->orderBy($this->sortField, $this->sortDirection);
-        } elseif (Auth::user()->hasAnyRole(['admin', 'GM', 'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR','admin-QAC','admin-SEC','admin-PUR','admin-MT'])) {
             $query = Employee::query()
-            ->with(['empTitle', 'webDept', 'education'])
-            ->where('DeptID', $this->DeptID)
-            ->when($this->CompanySelect, function ($query) {
-                return $query->where('Company', $this->CompanySelect);
-            })
-            ->when($this->activeTab === 'working', function ($query) {
-                return $query->where('Status', 1);
-            })
-            ->when($this->activeTab === 'resigned', function ($query) {
-                return $query->where('Status', 0);
-            })
-            ->when($this->search, function ($query) {
-                return $query->where(function ($q) {
-                    $q->where('EmpName', 'like', '%' . $this->search . '%')
-                        ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
-                        ->orWhere('Position', 'like', '%' . $this->search . '%')
-                        ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
-                });
-            })
-            ->orderBy($this->sortField, $this->sortDirection);
+                ->with(['empTitle', 'webDept', 'education'])
+                ->when($this->CompanySelect, function ($query) {
+                    return $query->where('Company', $this->CompanySelect);
+                })
+                ->when($this->activeTab === 'working', function ($query) {
+                    return $query->where('Status', 1);
+                })
+                ->when($this->activeTab === 'resigned', function ($query) {
+                    return $query->where('Status', 0);
+                })
+                ->when($this->search, function ($query) {
+                    return $query->where(function ($q) {
+                        $q->where('EmpName', 'like', '%' . $this->search . '%')
+                            ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
+                            ->orWhere('Position', 'like', '%' . $this->search . '%')
+                            ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
+                    });
+                })
+                ->orderBy($this->sortField, $this->sortDirection);
+        } elseif (Auth::user()->hasAnyRole(['admin', 'GM', 'admin-HRE', 'admin-ACC', 'admin-QMR', 'admin-PRO', 'admin-RPO', 'admin-MAR', 'admin-QAC', 'admin-SEC', 'admin-PUR', 'admin-MT'])) {
+            $query = Employee::query()
+                ->with(['empTitle', 'webDept', 'education'])
+                ->where('DeptID', $this->DeptID)
+                ->when($this->CompanySelect, function ($query) {
+                    return $query->where('Company', $this->CompanySelect);
+                })
+                ->when($this->activeTab === 'working', function ($query) {
+                    return $query->where('Status', 1);
+                })
+                ->when($this->activeTab === 'resigned', function ($query) {
+                    return $query->where('Status', 0);
+                })
+                ->when($this->search, function ($query) {
+                    return $query->where(function ($q) {
+                        $q->where('EmpName', 'like', '%' . $this->search . '%')
+                            ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
+                            ->orWhere('Position', 'like', '%' . $this->search . '%')
+                            ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
+                    });
+                })
+                ->orderBy($this->sortField, $this->sortDirection);
         } else {
             $query = Employee::query()
-            ->with(['empTitle', 'webDept', 'education'])
-            ->where('EmpID', $this->EmpID)
-            ->when($this->CompanySelect, function ($query) {
-                return $query->where('Company', $this->CompanySelect);
-            })
-            ->when($this->activeTab === 'working', function ($query) {
-                return $query->where('Status', 1);
-            })
-            ->when($this->activeTab === 'resigned', function ($query) {
-                return $query->where('Status', 0);
-            })
-            ->when($this->search, function ($query) {
-                return $query->where(function ($q) {
-                    $q->where('EmpName', 'like', '%' . $this->search . '%')
-                        ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
-                        ->orWhere('Position', 'like', '%' . $this->search . '%')
-                        ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
-                });
-            })
-            ->orderBy($this->sortField, $this->sortDirection);
-
+                ->with(['empTitle', 'webDept', 'education'])
+                ->where('EmpID', $this->EmpID)
+                ->when($this->CompanySelect, function ($query) {
+                    return $query->where('Company', $this->CompanySelect);
+                })
+                ->when($this->activeTab === 'working', function ($query) {
+                    return $query->where('Status', 1);
+                })
+                ->when($this->activeTab === 'resigned', function ($query) {
+                    return $query->where('Status', 0);
+                })
+                ->when($this->search, function ($query) {
+                    return $query->where(function ($q) {
+                        $q->where('EmpName', 'like', '%' . $this->search . '%')
+                            ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
+                            ->orWhere('Position', 'like', '%' . $this->search . '%')
+                            ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
+                    });
+                })
+                ->orderBy($this->sortField, $this->sortDirection);
         }
 
 
@@ -141,9 +140,18 @@ class OverTimeAll extends Component
         $endDate = Carbon::createFromDate($year, $month, 20);
         $daysInMonth = Carbon::createFromDate($year, $month)->daysInMonth;
 
+        Carbon::setLocale('th'); // ตั้ง locale เป็นภาษาไทย
+
+        // $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
+        //     return $date->translatedFormat('Y-m-d (D)'); // D = ชื่อวันแบบย่อ เช่น จ., อ.
+        // });
         $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
-            return $date->format('Y-m-d');
+            return $date->format('Y-m-d'); // เก็บเฉพาะวันที่
         });
+
+        // $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
+        //     return $date->format('Y-m-d');
+        // });
 
 
         $employees = $query->paginate($this->perPage);

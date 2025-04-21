@@ -45,8 +45,25 @@
                                 class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
                                 ฝ่าย
                             </th>
+
+                            @php
+                            use Carbon\Carbon;
+                            Carbon::setLocale('th');
+
+                            $thaiDays = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+                            @endphp
+
                             @foreach($dates as $date)
-                            <th class="px-4 py-2 text-center">{{ \Carbon\Carbon::parse($date)->format('j M') }}</th>
+                            @php
+                            $carbonDate = Carbon::parse($date);
+                            $dayOfWeek = $carbonDate->dayOfWeek; // 0 = อาทิตย์
+                            $dayShort = $thaiDays[$dayOfWeek];
+                            $isSunday = $dayOfWeek === 0;
+                            @endphp
+
+                            <th class="px-4 py-2 text-center  {{ $isSunday ? 'bg-red-500 text-white' : '' }}">
+                                {{ $dayShort }} {{ $carbonDate->format('j M') }}
+                            </th>
                             @endforeach
                         </tr>
                     </thead>
@@ -65,7 +82,13 @@
                                 <div class="text-sm">{{$employee->webDept->DeptName ?? ''}}</div>
                             </td>
                             @foreach($dates as $date)
-                            <td class="px-4 py-2 text-center border">
+                            @php
+                            $carbonDate = Carbon::parse($date);
+                            $dayOfWeek = $carbonDate->dayOfWeek; // 0 = อาทิตย์
+                            $dayShort = $thaiDays[$dayOfWeek];
+                            $isSunday = $dayOfWeek === 0;
+                            @endphp
+                            <td class="px-4 py-2 text-center border {{ $isSunday ? 'bg-red-300 text-white' : '' }}">
                                 {{ $employee->ot_summary[$date] ?? '-' }} {{-- OT ชั่วโมง หรือ - --}}
                             </td>
                             @endforeach
@@ -88,4 +111,3 @@
 
     </div>
 </div>
-
