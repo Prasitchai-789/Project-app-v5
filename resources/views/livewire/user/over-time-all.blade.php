@@ -92,7 +92,7 @@
                             $isEmployeeDayOff = $dayOfWeek == $employeeDayOff;
                             @endphp
                             <td
-                                class="px-4 py-2 text-center border {{ $isEmployeeDayOff ? 'bg-red-300 text-white' : '' }}">
+                                class="px-4 py-2 text-center border {{ $isEmployeeDayOff ? 'bg-red-400 text-white font-bold' : '' }}">
                                 {{ $employee->ot_summary[$date] ?? '-' }}
                             </td>
                             @endforeach
