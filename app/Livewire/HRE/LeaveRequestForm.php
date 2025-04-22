@@ -169,7 +169,6 @@ class LeaveRequestForm extends Component
             'DateStart' => $this->DateStart,
             'DateEnd' => $this->DateEnd
         ];
-dd($leaveData);
         $this->dispatch(
             'modifyPdfLeave',
             leaveData: $leaveData
