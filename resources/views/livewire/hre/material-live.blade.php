@@ -44,7 +44,7 @@
                         </thead>
                         <tbody class="text-gray-700">
                             @foreach ($materials as $material)
-                            <tr class="transition duration-200 border hover:bg-gray-100">
+                            <tr class="transition duration-200 border hover:bg-gray-100 font-anuphan">
                                 <td class="p-2 text-center border">{{ $materials->firstItem() + $loop->index }}</td>
                                 <td class="p-2 border">{{ $material->material_name }}</td>
                                 <td class="p-2 border">{{ $material->productType->product_type }}</td>

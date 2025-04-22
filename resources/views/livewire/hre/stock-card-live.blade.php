@@ -46,7 +46,7 @@
                             </tr>
                         </thead>
                         @foreach ($stocks as $stock)
-                        <tbody class="text-gray-700">
+                        <tbody class="text-gray-700 font-anuphan">
                             <tr
                                 class="border transition duration-200 @if ($stock->status == 1) hover:bg-green-100 @else hover:bg-red-100 @endif">
                                 <td class="p-2 text-center border">
@@ -57,12 +57,12 @@
                                 <td class="p-2 border">{{ $stock->stock->material_name ?? 'ไม่พบข้อมูล' }}</td>
                                 <td class="p-2 border text-end">
                                     @if ($stock->status == 1)
-                                    <span class="text-green-500">+</span>
-                                    <span class="font-semibold text-green-500">{{ $stock->stock_volume }}</span>
+                                    <span class="text-green-500">+ </span>
+                                    <span class="font-semibold text-green-500">{{ $stock->stock_volume }} </span>
                                     <span class="text-green-500 fa-solid fa-caret-up"></span>
                                     @elseif ($stock->status == 2)
-                                    <span class="text-red-500">-</span>
-                                    <span class="font-semibold text-red-500">{{ $stock->stock_volume }}</span>
+                                    <span class="text-red-500">- </span>
+                                    <span class="font-semibold text-red-500">{{ $stock->stock_volume }} </span>
                                     <span class="text-red-500 fa-solid fa-caret-down"></span>
                                     @endif
                                 </td>
