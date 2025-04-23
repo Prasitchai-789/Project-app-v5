@@ -173,13 +173,13 @@ class OverTimeAll extends Component
 
         $employees->getCollection()->transform(function ($employee) use ($dates) {
             $employee->ot_summary = $dates->mapWithKeys(function ($date) use ($employee) {
-                // ดึงข้อมูล OT ของพนักงานคนนี้ในวันนั้น
-                $ot = Overtime::where('EmpID', $employee->EmpID)
+                // รวม OT ทั้งหมดของพนักงานในวันนั้น
+                $totalOT = Overtime::where('EmpID', $employee->EmpID)
                     ->whereDate('OTDate', $date)
-                    ->first();
+                    ->sum('TotalOT');
 
                 return [
-                    $date => $ot ? $ot->TotalOT : null, // หรือแสดง '-' ก็ได้
+                    $date => $totalOT > 0 ? $totalOT : null, // หรือใส่ '-' ถ้าไม่มี
                 ];
             });
 
@@ -295,10 +295,10 @@ class OverTimeAll extends Component
         $month = $this->monthFilter;
         $startDate = Carbon::createFromDate($year, $month - 1, 21);
         $endDate = Carbon::createFromDate($year, $month, 20);
+
         $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
             return $date->format('Y-m-d');
         });
-
 
         $data = $employees->map(function ($employee) use ($dates) {
             $row = [
@@ -308,11 +308,12 @@ class OverTimeAll extends Component
             ];
 
             foreach ($dates as $date) {
-                $ot = Overtime::where('EmpID', $employee->EmpID)
+                // รวม OT ของวันนั้นทั้งหมด
+                $totalOT = Overtime::where('EmpID', $employee->EmpID)
                     ->whereDate('OTDate', $date)
-                    ->first();
+                    ->sum('TotalOT');
 
-                $row[$date] = $ot ? $ot->TotalOT : '-';
+                $row[$date] = $totalOT > 0 ? $totalOT : '-';
             }
 
             return $row;
