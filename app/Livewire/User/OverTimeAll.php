@@ -69,7 +69,7 @@ class OverTimeAll extends Component
             $this->EmpID = null;
         }
 
-        if (Auth::user()->hasAnyRole(['developer'])) {
+        if (Auth::user()->hasAnyRole(['developer', 'admin-HRE'])) {
             $query = Employee::query()
                 ->with(['empTitle', 'webDept', 'education'])
                 ->when($this->CompanySelect, function ($query) {
