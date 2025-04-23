@@ -50,6 +50,7 @@ class Employee extends Model
         'Longitude',
         'Out',
         'FamilyName',
+        'DayOff',
     ];
 
     public function education()
@@ -180,5 +181,5 @@ class Employee extends Model
         return $this->hasMany(LeaveRequest::class, 'EmpID');
     }
 
-    
+
 }

@@ -29,6 +29,7 @@ use App\Http\Controllers\Dashboard\ReportAllController;
 use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
+use App\Http\Controllers\PUR\StockCardController;
 use App\Http\Controllers\QMR\DocumentActionRequestController;
 use App\Http\Controllers\User\UserViewController;
 use App\Livewire\HRE\OvertimeRequestLive;
@@ -85,6 +86,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/employee-leave-sum', [Employee::class, 'employeeLeaveSum'])->name('employee.leaveSum');
     Route::get('/overtime-list', [Employee::class, 'overTimeList'])->name('overtime.list');
     Route::get('/overtime/report', [Employee::class, 'overTimeReport'])->name('overtime.report');
+    Route::get('/employee/dashboard', [Employee::class, 'employeeDashboard'])->name('employee.dashboard');
 });
 
 //-------- RPO ------//
@@ -152,4 +154,12 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/overtime-request', [UserViewController::class, 'overtimeRequest'])->name('overtime.request');
     Route::get('/overtime/user', [UserViewController::class, 'overtimeUser'])->name('overtime.user');
     Route::get('/overtime/all', [UserViewController::class, 'overtimeUserAll'])->name('overtime.all');
+});
+
+
+//-------- PUR ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-HRE|user']], function () {
+    Route::get('/products', [StockCardController::class, 'ProductList'])->name('products');
+    Route::get('/inventory/transaction', [StockCardController::class, 'StockTransaction'])->name('inventory.transaction');
+
 });

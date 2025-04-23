@@ -37,7 +37,7 @@ var options = {
         name: 'ราคา',
         data: dataSeries
     }],
-    colors: ['#008FFB', '#008FFB', '#FF4560', '#00E396', '#FEB019', '#a5cbcb', '#a5a2cf',],
+    colors: ['#008FFB', '#008FFB', '#FF4560', '#00E396', '#75C4FF','#FF4560', '#FEB019', '#a5a2cf',],
     grid: {
         borderColor: '#f1f1f1',
         show: true, // ปิดการแสดงเส้นกริดทั้งหมด
