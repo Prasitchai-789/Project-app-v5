@@ -313,7 +313,7 @@ class OverTimeAll extends Component
                     ->whereDate('OTDate', $date)
                     ->sum('TotalOT');
 
-                $row[$date] = $totalOT > 0 ? $totalOT : '-';
+                    $row[$date] = $totalOT > 0 ? number_format($totalOT, 1) : '-';
             }
 
             return $row;
