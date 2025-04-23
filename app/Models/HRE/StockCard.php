@@ -22,6 +22,7 @@ class StockCard extends Model
         'user_id',
         'department_id',
         'status',
+        'detail',
         'updated_at',
         'created_at',
     ];
@@ -33,7 +34,7 @@ class StockCard extends Model
     // ในโมเดล Employee
     public function department()
     {
-       
+
         return $this->belongsTo(WebappDept::class, 'department_id', 'DeptID');
     }
 
@@ -42,5 +43,5 @@ class StockCard extends Model
         return $this->belongsTo(Material::class, 'stock_name', 'id');
     }
 
-    
+
 }
