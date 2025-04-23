@@ -17,7 +17,7 @@ use App\Models\Location\WebCity;
 use App\Models\Location\Province;
 
 class StockCardLive extends Component
-{    
+{
     use WithPagination;
     protected $paginationTheme = 'tailwind';
     protected $listeners = ['deleteConfirmed' => 'deleteItem'];
@@ -28,20 +28,17 @@ class StockCardLive extends Component
     public $updateId;
     public $created_at;
     public $status=2;
-    public 
+    public
         $stock_date,
         $stock_code,
         $stock_name,
         $stock_volume,
         $stock_balance,
         $stock_unit,
-        // $user_id,
-        // $department_id,
+        $detail,
         $user_id,
         $department_id,
         $startDate,
-
-        // $note;
         $date;
 
     public bool $isLoading = false;
@@ -66,7 +63,7 @@ class StockCardLive extends Component
         $this->resetInputFields();
         $this->showModal = false;
         $this->showEdit = false;
-    }    
+    }
 
     public function updatedUserId($value)
 {
@@ -87,6 +84,7 @@ class StockCardLive extends Component
         $this->stock_volume = '';
         $this->stock_unit = '';
         $this->user_id = '';
+        $this->detail = '';
         $this->department_id = '';
     }
 
@@ -108,7 +106,7 @@ class StockCardLive extends Component
         $stocks = StockCard::with('stock')  // ดึงข้อมูล stock ที่เกี่ยวข้อง
         ->OrderBy('created_at', 'desc')->paginate(10);
         }
-        
+
 
         return view('livewire.hre.stock-card-live', [
             'depts' => $depts,
@@ -126,9 +124,9 @@ class StockCardLive extends Component
         'stock_volume' => 'required',
         'user_id' => 'required',
         'status' => 'nullable',
+        'detail' => 'nullable',
         'department_id' => 'required',
     ]);
-
     // เรียกใช้ฟังก์ชัน updatedUserId เพื่ออัปเดต department_id
     $this->updatedUserId($validatedData['user_id']);
 
@@ -138,8 +136,9 @@ class StockCardLive extends Component
     } else {
         $material->update(['material_balance' => $material->material_balance - $validatedData['stock_volume']]);
     }
-    
+
     StockCard::create($validatedData);
+
     $this->dispatch(
         'alert',
         position: "center",
@@ -160,6 +159,7 @@ class StockCardLive extends Component
         $this->stock_volume = $stock->stock_volume;
         $this->user_id = $stock->user_id;
         $this->status = $stock->status;
+        $this->detail = $stock->detail;
         $this->edit = true;  // ตั้งค่าว่าอยู่ในโหมดแก้ไข
         $this->showEdit = true; // เปิด Modal
     }
@@ -170,6 +170,7 @@ class StockCardLive extends Component
         'stock_volume' => 'required',
         'user_id' => 'required',
         'status' => 'nullable',
+        'detail' => 'nullable',
         'department_id' => 'nullable',
     ]);
 
@@ -182,11 +183,11 @@ class StockCardLive extends Component
         $stock = StockCard::findOrFail($this->updateId);
         $oldStockVolume = $stock->stock_volume; // เก็บค่า stock_volume เดิม
         $oldStatus = $stock->status;
-        
+
         // เก็บค่า department_id เดิม หากไม่มีการเปลี่ยนแปลง
         $validatedData['department_id'] = $this->department_id ?: $stock->department_id;
-        $validatedData['updated_at'] = now(); 
-        $validatedData['created_at'] = $this->created_at; 
+        $validatedData['updated_at'] = now();
+        $validatedData['created_at'] = $this->created_at;
 
         // อัปเดต StockCard
         $stock->update($validatedData);

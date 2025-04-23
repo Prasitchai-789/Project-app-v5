@@ -42,6 +42,7 @@
                                 <th class="p-3 border"> หน่วย</th>
                                 <th class="p-3 border"> ผู้ดำเนินการ</th>
                                 <th class="p-3 border"> ฝ่าย / แผนก</th>
+                                <th class="p-3 border"> รายละเอียด</th>
                                 <th class="p-3 border"> Action </th>
                             </tr>
                         </thead>
@@ -69,33 +70,22 @@
                                 <td class="p-2 text-center border">
                                     {{ $stock->stock->material_unit ?? 'ไม่พบข้อมูล' }}</td>
                                 <td class="p-2 border">{{ $stock->employee->EmpName ?? 'ไม่พบข้อมูล' }}</td>
-                                <td class="p-2 border">{{ $stock->department->DeptName ?? 'ไม่พบข้อมูล' }}
+                                <td class="p-2 border">{{ $stock->department->DeptName ?? 'ไม่พบข้อมูล' }} </td>
+                                <td class="p-2 border">{{ $stock->detail }}</td>
+
+                                <td class="px-6 py-3 text-sm text-center whitespace-nowrap">
+                                    <a href="javascript:void(0)" wire:click="editStockCard({{ $stock->id }})">
+                                        <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
+                                            style="font-size: 16px; vertical-align: middle;"></i>
+                                    </a>
+                                    @can('delete user')
+                                    <a href="javascript:void(0)" wire:click='confirmDelete({{ $stock->id }})'>
+                                        <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
+                                            style="font-size: 16px; vertical-align: middle;"></i>
+                                    </a>
+                                    @endcan
                                 </td>
 
-                                <td class="p-2 text-center border">
-                                    <div class="relative inline-block" x-data="{ open: false }">
-                                        <button @click="open = !open"
-                                            class="text-gray-500 hover:text-gray-900 focus:outline-none">
-                                            <div class="text-xl font-medium">⋮</div>
-                                        </button>
-                                        <!-- Dropdown menu -->
-                                        <ul class="absolute right-0 w-40 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg text-start"
-                                            x-show="open" @click.away="open = false" x-transition>
-                                            <li>
-                                                <a href="#" wire:click="editStockCard({{ $stock->id }})"
-                                                    class="block px-4 py-2 text-yellow-500 hover:bg-gray-100">
-                                                    <i class="fa-solid fa-pen-to-square me-2"></i> Edit
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="#" wire:click='confirmDelete({{ $stock->id }})'
-                                                    class="block px-4 py-2 text-red-500 hover:bg-gray-100">
-                                                    <i class="fa-solid fa-trash me-2"></i> Delete
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </td>
                             </tr>
                             @endforeach
                         </tbody>
@@ -217,10 +207,19 @@
                             </select>
                         </div>
                     </div>
-
+                </div>
+                <div class="grid grid-cols-1 gap-4 p-4 mb-0 md:grid-cols-1 font-anuphan">
+                    <div class="">
+                        <label for="detail"
+                            class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            รายละเอียด
+                        </label>
+                        <textarea wire:model="detail" id="detail" rows="3" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                        @error('detail') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-1 font-anuphan">
+                <div class="grid grid-cols-1 gap-4 mb-3 md:grid-cols-1 font-anuphan">
 
                     <div class="flex items-center justify-end px-4 py-3 mt-6 border-t gap-x-2 border-default-200">
 
@@ -344,9 +343,15 @@
 
                 </div>
 
-                <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
-
-
+                <div class="grid grid-cols-1 gap-4 p-4 mb-0 md:grid-cols-1 font-anuphan">
+                    <div class="">
+                        <label for="detail"
+                            class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                            รายละเอียด
+                        </label>
+                        <textarea wire:model="detail" id="detail" rows="3" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                        @error('detail') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-1 font-anuphan">

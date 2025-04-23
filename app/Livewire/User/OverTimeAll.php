@@ -44,11 +44,26 @@ class OverTimeAll extends Component
     protected $listeners = ['deleteConfirmed' => 'deleteItem'];
     public $edit = false;
     public $showModal = false;
+    public $month;
+    public $monthFilter = '';
     public Employee $employee;
     public function mount()
     {
         $this->activeTab = 'working';
         $this->CompanySelect = session('CompanySelect', 'ISP');
+        $now = now();
+
+        if ($now->day > 21) {
+            $nextMonth = $now->copy()->addMonth();
+            $this->monthFilter = $nextMonth->month;
+        } else {
+            $this->monthFilter = $now->month;
+        }
+    }
+
+    public function changeMonth()
+    {
+        //
     }
     public function render()
     {
@@ -138,8 +153,7 @@ class OverTimeAll extends Component
 
 
         $year = now()->year;
-        $month = now()->month;
-
+        $month = $this->monthFilter;
         // กำหนดช่วงวันที่
         $startDate = Carbon::createFromDate($year, $month - 1, 21); // 21 มี.ค.
         $endDate = Carbon::createFromDate($year, $month, 20);
