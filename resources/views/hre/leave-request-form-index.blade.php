@@ -115,6 +115,7 @@ window.addEventListener('modifyPdfLeave', function(event) {
         drawText(leaveData.Position, 302, 580);
         drawText(leaveData.DeptName, 435, 580);
         drawText(leaveData.TypeDayOffID, 95, 638);
+        drawText(leaveData.mgr, 95, 620);
         drawText(leaveData.DocText, 170, 555);
         drawText(formatThaiDate(leaveData.DateStart), 105, 535);
         drawText(formatThaiDate(leaveData.DateEnd), 260, 535);
