@@ -30,6 +30,7 @@ class AveragePriceLive extends Component
     public $price_wijit;
     public $price_uni;
     public $price_chaw;
+    public $price_nongkhaipalm;
     public $remark;
     public bool $isLoading = false;
 
@@ -65,6 +66,7 @@ class AveragePriceLive extends Component
         $this->price_wijit = '';
         $this->price_uni = '';
         $this->price_chaw = '';
+        $this->price_nongkhaipalm = '';
         $this->remark = '';
     }
     public function render()
@@ -90,6 +92,7 @@ class AveragePriceLive extends Component
                     'price_wijit' => 'nullable',
                     'price_uni' => 'nullable',
                     'price_chaw' => 'nullable',
+                    'price_nongkhaipalm' => 'nullable',
                 ]
             );
             $validatedData['created_at'] = $this->created_at;
@@ -136,6 +139,7 @@ class AveragePriceLive extends Component
         $this->price_see = number_format($this->averagePrice->price_see, 2);
         $this->price_wijit = number_format($this->averagePrice->price_wijit, 2);
         $this->price_uni = number_format($this->averagePrice->price_uni, 2);
+        $this->price_nongkhaipalm = number_format($this->averagePrice->price_nongkhaipalm, 2);
         $this->price_chaw = number_format($this->averagePrice->price_chaw, 2);
     }
 
@@ -153,6 +157,7 @@ class AveragePriceLive extends Component
                     'price_see' => 'nullable',
                     'price_wijit' => 'nullable',
                     'price_uni' => 'nullable',
+                    'price_nongkhaipalm' => 'nullable',
                     'price_chaw' => 'nullable',
                 ]
             );

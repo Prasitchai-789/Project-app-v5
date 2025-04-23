@@ -108,7 +108,7 @@
 
                         <div class="">
                             <label for="created_at"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
                                 วันที่
                             </label>
                             <div class="flex">
@@ -126,7 +126,7 @@
 
                         <div class="">
                             <label for="price_font"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-blue-600 font-prompt">
                                 ราคาหน้าป้าย
                             </label>
                             <div class="flex">
@@ -141,7 +141,7 @@
                         </div>
                         <div class="">
                             <label for="price_isp"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-blue-600 font-prompt">
                                 บริษัท อีสานพัฒนาอุตสาหกรรมปาล์ม จำกัด
                             </label>
                             <div class="flex">
@@ -159,7 +159,7 @@
 
                         <div class="">
                             <label for="price_ssg_sakon"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
                                 บริษัท สุขสมบูรณ์ สกลนคร
                             </label>
                             <div class="flex">
@@ -174,7 +174,7 @@
                         </div>
                         <div class="">
                             <label for="price_app"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
                                 บริษัท แอ๊บโซลูท ปาล์ม จำกัด
                             </label>
                             <div class="flex">
@@ -192,7 +192,7 @@
 
                         <div class="">
                             <label for="price_ssg_chon"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
                                 บริษัท สุขสมบูรณ์ ชลบุรี
                             </label>
                             <div class="flex">
@@ -207,7 +207,7 @@
                         </div>
                         <div class="">
                             <label for="price_sang"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
                                 บริษัท แสงศิริ น้ำมันปาล์ม จำกัด
                             </label>
                             <div class="flex">
@@ -224,7 +224,7 @@
                     <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
                         <div class="">
                             <label for="price_see"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
                                 บริษัท ศรีเจริญปาล์มออยล์ จำกัด
                             </label>
                             <div class="flex">
@@ -239,7 +239,7 @@
                         </div>
                         <div class="">
                             <label for="price_wijit"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
                                 บริษัท วิจิตรภัณฑ์สวนปาล์ม จำกัด
                             </label>
                             <div class="flex">
@@ -257,7 +257,7 @@
 
                         <div class="">
                             <label for="price_uni"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
                                 บริษัท ยูนิวานิจ จำกัด
                             </label>
                             <div class="flex">
@@ -272,7 +272,7 @@
                         </div>
                         <div class="">
                             <label for="price_chaw"
-                                class="block mb-2 text-sm font-medium text-default-600 dark:text-white font-prompt">
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
                                 บริษัท ชุมนุมสหกรณ์ชาวสวน จำกัด
                             </label>
                             <div class="flex">
@@ -287,6 +287,26 @@
                         </div>
 
                     </div>
+                    <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
+
+                        <div class="">
+                            <label for="price_nongkhaipalm"
+                                class="block mb-2 text-sm font-medium text-default-600 font-prompt">
+                                บริษัท หนองคายปาล์มออยล์ จำกัด
+                            </label>
+                            <div class="flex">
+                                <div
+                                    class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                                    <i class="fa-solid fa-money-bill"></i>
+                                </div>
+                                <input type="number" placeholder=""
+                                    class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                                    id="price_nongkhaipalm" name="price_nongkhaipalm" wire:model="price_nongkhaipalm" required step="0.01" min="0" />
+                            </div>
+                        </div>
+
+
+                    </div>
 
                     {{-- <label for="website-admin" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Username</label>
                     <div class="flex">
@@ -295,7 +315,7 @@
                               <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z"/>
                           </svg>
                         </span>
-                        <input type="text" id="website-admin" class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-100 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="elonmusk">
+                        <input type="text" id="website-admin" class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-100 dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="elonmusk">
                       </div> --}}
 
                     <div class="flex items-center justify-end px-4 py-3 mt-6 border-t gap-x-2 border-default-200">

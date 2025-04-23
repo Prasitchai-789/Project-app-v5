@@ -28,21 +28,21 @@
                     <thead class="text-center bg-gray-200">
                         <tr>
                             <th wire:click="sortBy('EmpCode')"
-                                class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase border cursor-pointer font-base text-md">
+                                class="sticky left-0 min-w-[140px] z-10 px-6 py-3 tracking-wider text-left text-gray-500 uppercase bg-gray-200 border cursor-pointer font-base text-md">
                                 รหัสพนักงาน
                                 @if($sortField === 'EmpCode')
                                 {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
                                 @endif
                             </th>
                             <th wire:click="sortBy('EmpName')"
-                                class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase border cursor-pointer font-base text-md">
+                                class="sticky left-[135px] min-w-[200px] z-10 bg-gray-200 px-6 py-3 border px-6 py-3 tracking-wider text-left text-gray-500 uppercase border cursor-pointer font-base text-md">
                                 ชื่อ - นามสกุล
                                 @if($sortField === 'EmpName')
                                 {!! $sortDirection === 'asc' ? '&uarr;' : '&darr;' !!}
                                 @endif
                             </th>
                             <th wire:click="sortBy('DeptName')"
-                                class="px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
+                                class="sticky left-[285px] min-w-[180px] z-10 bg-gray-200 px-6 py-3 border px-6 py-3 tracking-wider text-left text-gray-500 uppercase cursor-pointer font-base text-md">
                                 ฝ่าย
                             </th>
 
@@ -72,13 +72,13 @@
                         <tr
                             class="{{ $employee->Status == 1 ? 'text-gray-800 hover:bg-gray-100 hover:text-primary border' : 'text-red-800 hover:bg-gray-100 hover:text-primary border' }}">
 
-                            <td class="px-4 py-4 border whitespace-nowrap">
+                            <td class="sticky left-0 min-w-[140px] px-4 py-4 bg-white border whitespace-nowrap">
                                 <div class="text-sm font-medium">{{ $employee->EmpCode }}</div>
                             </td>
-                            <td class="px-2 py-4 border whitespace-nowrap">
+                            <td class="sticky left-[107px] min-w-[200px] bg-white border px-4 py-4 px-2 py-4 border whitespace-nowrap">
                                 <div class="text-sm">{{$employee->empTitle->EmpTitleName}}{{$employee->EmpName}}</div>
                             </td>
-                            <td class="px-2 py-4 border whitespace-nowrap">
+                            <td class="sticky left-[285px] min-w-[180px] bg-white border px-4 py-4 px-2 py-4 border whitespace-nowrap">
                                 <div class="text-sm">{{$employee->webDept->DeptName ?? ''}}</div>
                             </td>
                             @foreach($dates as $date)
