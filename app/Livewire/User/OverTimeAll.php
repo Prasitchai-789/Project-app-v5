@@ -223,7 +223,7 @@ class OverTimeAll extends Component
             $this->EmpID = null;
         }
 
-        if (Auth::user()->hasAnyRole(['developer'])) {
+        if (Auth::user()->hasAnyRole(['developer', 'admin-HRE'])) {
             $query = Employee::query()
                 ->with(['empTitle', 'webDept', 'education'])
                 ->when($this->CompanySelect, function ($query) {
@@ -292,14 +292,13 @@ class OverTimeAll extends Component
 
         $employees = $query->get();
         $year = now()->year;
-        $month = now()->month;
+        $month = $this->monthFilter;
         $startDate = Carbon::createFromDate($year, $month - 1, 21);
         $endDate = Carbon::createFromDate($year, $month, 20);
         $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
             return $date->format('Y-m-d');
         });
 
-        // $employees = Employee::where('Company', $this->CompanySelect)->get();
 
         $data = $employees->map(function ($employee) use ($dates) {
             $row = [
