@@ -188,7 +188,6 @@ class StockCardLive extends Component
         $validatedData['department_id'] = $this->department_id ?: $stock->department_id;
         $validatedData['updated_at'] = now();
         $validatedData['created_at'] = $this->created_at;
-
         // อัปเดต StockCard
         $stock->update($validatedData);
 
