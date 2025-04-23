@@ -17,6 +17,9 @@
                     </div>
                 </div>
             </div>
+            <button wire:click='exportOvertimeExcel' class="px-4 py-2 text-sm font-bold text-white transition bg-green-500 rounded-lg shadow-md  hover:bg-green-600 hover:shadow-md hover:scale-105 font-anuphan">
+                <span><i class="fa-solid fa-file-excel"></i> Export OT Excel</span>
+            </button>
         </div>
 
 
@@ -113,5 +116,18 @@
             </div>
         </div>
 
+    </div>
+    <div id="loading" wire:click="exportOvertimeExcel" wire:loading wire:loading.attr="disabled" class="font-prompt" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7); color: white; padding: 15px 20px;
+    border-radius: 15px; font-size: 16px; font-weight: bold; z-index: 9999;">
+        Export To Excel...
+        <button type="button"
+            class="inline-flex items-center justify-center gap-3 px-5 py-2 text-base font-semibold tracking-wide text-center align-middle duration-500 rounded-full cursor-default border-primary/10 text-primary hover:text-white">
+            <div class="animate-spin w-5 h-5 border-[3px] border-current border-t-transparent rounded-full"
+                role="status" aria-label="loading">
+                <span class="sr-only">Loading...</span>
+            </div>
+            Loading...
+        </button>
     </div>
 </div>

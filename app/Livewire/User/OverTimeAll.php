@@ -11,6 +11,7 @@ use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use App\Models\HRE\LeaveRequest;
 use Illuminate\Support\Facades\Auth;
+use Rap2hpoutre\FastExcel\FastExcel;
 
 class OverTimeAll extends Component
 {
@@ -26,7 +27,9 @@ class OverTimeAll extends Component
     public $CompanySelect = '';
     public $EmpID = '';
     public $DeptID = '';
+    public $loadingMessage = '';
     public $DayOff = 0;
+    public $isLoading = false;
 
     public function sortBy($field)
     {
@@ -44,8 +47,8 @@ class OverTimeAll extends Component
     public Employee $employee;
     public function mount()
     {
-        $this->activeTab = 'working'; // ตั้งค่าเริ่มต้นให้แสดงแท็บ "working"
-        $this->CompanySelect = session('CompanySelect', 'ISP'); // กำหนดค่าเริ่มต้นให้กับ CompanySelect
+        $this->activeTab = 'working';
+        $this->CompanySelect = session('CompanySelect', 'ISP');
     }
     public function render()
     {
@@ -136,24 +139,17 @@ class OverTimeAll extends Component
 
         $year = now()->year;
         $month = now()->month;
+
         // กำหนดช่วงวันที่
         $startDate = Carbon::createFromDate($year, $month - 1, 21); // 21 มี.ค.
         $endDate = Carbon::createFromDate($year, $month, 20);
         $daysInMonth = Carbon::createFromDate($year, $month)->daysInMonth;
 
-        Carbon::setLocale('th'); // ตั้ง locale เป็นภาษาไทย
+        Carbon::setLocale('th');
 
-        // $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
-        //     return $date->translatedFormat('Y-m-d (D)'); // D = ชื่อวันแบบย่อ เช่น จ., อ.
-        // });
         $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
             return $date->format('Y-m-d'); // เก็บเฉพาะวันที่
         });
-
-
-        // $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
-        //     return $date->format('Y-m-d');
-        // });
 
 
         $employees = $query->paginate($this->perPage);
@@ -194,5 +190,123 @@ class OverTimeAll extends Component
             ->groupBy('TypeDayOffID')
             ->get()
             ->pluck('total', 'TypeDayOffID');
+    }
+
+    public function exportOvertimeExcel()
+    {
+        $employeeUser = Auth::user();
+        if ($employeeUser) {
+            $employeeId = $employeeUser->emp_id;
+        } else {
+            $employeeId = null;
+        }
+        $employees = Employee::where('EmpID', $employeeId)
+            ->first();
+        if ($employees) {
+            $this->EmpID = $employees->EmpID;
+            $this->DeptID = $employees->DeptID;
+        } else {
+            $this->EmpID = null;
+        }
+
+        if (Auth::user()->hasAnyRole(['developer'])) {
+            $query = Employee::query()
+                ->with(['empTitle', 'webDept', 'education'])
+                ->when($this->CompanySelect, function ($query) {
+                    return $query->where('Company', $this->CompanySelect);
+                })
+                ->when($this->activeTab === 'working', function ($query) {
+                    return $query->where('Status', 1);
+                })
+                ->when($this->activeTab === 'resigned', function ($query) {
+                    return $query->where('Status', 0);
+                })
+                ->when($this->search, function ($query) {
+                    return $query->where(function ($q) {
+                        $q->where('EmpName', 'like', '%' . $this->search . '%')
+                            ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
+                            ->orWhere('Position', 'like', '%' . $this->search . '%')
+                            ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
+                    });
+                })
+                ->orderBy($this->sortField, $this->sortDirection);
+        } elseif (Auth::user()->hasAnyRole(['admin', 'GM', 'admin-HRE', 'admin-ACC', 'admin-QMR', 'admin-PRO', 'admin-RPO', 'admin-MAR', 'admin-QAC', 'admin-SEC', 'admin-PUR', 'admin-MT'])) {
+            $query = Employee::query()
+                ->with(['empTitle', 'webDept', 'education'])
+                ->where('DeptID', $this->DeptID)
+                ->when($this->CompanySelect, function ($query) {
+                    return $query->where('Company', $this->CompanySelect);
+                })
+                ->when($this->activeTab === 'working', function ($query) {
+                    return $query->where('Status', 1);
+                })
+                ->when($this->activeTab === 'resigned', function ($query) {
+                    return $query->where('Status', 0);
+                })
+                ->when($this->search, function ($query) {
+                    return $query->where(function ($q) {
+                        $q->where('EmpName', 'like', '%' . $this->search . '%')
+                            ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
+                            ->orWhere('Position', 'like', '%' . $this->search . '%')
+                            ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
+                    });
+                })
+                ->orderBy($this->sortField, $this->sortDirection);
+        } else {
+            $query = Employee::query()
+                ->with(['empTitle', 'webDept', 'education'])
+                ->where('EmpID', $this->EmpID)
+                ->when($this->CompanySelect, function ($query) {
+                    return $query->where('Company', $this->CompanySelect);
+                })
+                ->when($this->activeTab === 'working', function ($query) {
+                    return $query->where('Status', 1);
+                })
+                ->when($this->activeTab === 'resigned', function ($query) {
+                    return $query->where('Status', 0);
+                })
+                ->when($this->search, function ($query) {
+                    return $query->where(function ($q) {
+                        $q->where('EmpName', 'like', '%' . $this->search . '%')
+                            ->orWhere('EmpCode', 'like', '%' . $this->search . '%')
+                            ->orWhere('Position', 'like', '%' . $this->search . '%')
+                            ->orWhere('IDCardNumber', 'like', '%' . $this->search . '%');
+                    });
+                })
+                ->orderBy($this->sortField, $this->sortDirection);
+        }
+
+        $employees = $query->get();
+        $year = now()->year;
+        $month = now()->month;
+        $startDate = Carbon::createFromDate($year, $month - 1, 21);
+        $endDate = Carbon::createFromDate($year, $month, 20);
+        $dates = collect(CarbonPeriod::create($startDate, $endDate))->map(function ($date) {
+            return $date->format('Y-m-d');
+        });
+
+        // $employees = Employee::where('Company', $this->CompanySelect)->get();
+
+        $data = $employees->map(function ($employee) use ($dates) {
+            $row = [
+                'รหัสพนักงาน' => $employee->EmpCode,
+                'ชื่อ' => $employee->empTitle->EmpTitleName . $employee->EmpName,
+                'ฝ่าย' => $employee->webDept->DeptName ?? '-',
+            ];
+
+            foreach ($dates as $date) {
+                $ot = Overtime::where('EmpID', $employee->EmpID)
+                    ->whereDate('OTDate', $date)
+                    ->first();
+
+                $row[$date] = $ot ? $ot->TotalOT : '-';
+            }
+
+            return $row;
+        });
+
+        return response()->streamDownload(function () use ($data) {
+            (new FastExcel($data))->export('php://output');
+        }, 'overtime-summary-' . now()->format('Y-m-d') . '.xlsx');
     }
 }
