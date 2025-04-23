@@ -189,6 +189,7 @@
                                     <option value="พวง">พวง</option>
                                     <option value="หลอด">หลอด</option>
                                     <option value="เครื่อง">เครื่อง</option>
+                                    <option value="ตัว">ตัว</option>
                                 </select>
                             </div>
                         </div>
