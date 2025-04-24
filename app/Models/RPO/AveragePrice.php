@@ -21,6 +21,7 @@ class AveragePrice extends Model
         'price_wijit',
         'price_uni',
         'price_chaw',
+        'price_nongkhaipalm',
         'remark',
     ];
 
