@@ -1,0 +1,360 @@
+<?php
+
+namespace App\Livewire\QAC;
+
+use Carbon\Carbon;
+use Livewire\Component;
+use App\Events\PusherCOA;
+use App\Models\HRE\Employee;
+use Livewire\WithPagination;
+use App\Models\MAR\SalesPlan;
+use App\Models\QAC\Certificate;
+use Illuminate\Support\Facades\Auth;
+
+class CertificateLive extends Component
+{
+    use WithPagination;
+    protected $listeners = [
+        'deleteConfirmed' => 'deleteItem',
+        'approveCOA' => 'approveCOA',
+        'rejectCOA' => 'rejectCOA',
+    ];
+    public $edit = false;
+    public SalesPlan $salesPlan;
+    public $showModal = false;
+    public $deleteId;
+    public $cancelId;
+    public $updateId;
+    public $SOPID;
+    public $selectedDate;
+    public $spec_FFA;
+    public $spec_moisture;
+    public $spec_IV;
+    public $spec_dobi;
+    public $result_FFA;
+    public $result_moisture;
+    public $result_IV;
+    public $result_dobi;
+    public $coa_number;
+    public $coa_lot;
+    public $coa_tank;
+    public $coa_user;
+    public $coa_mgr;
+    public $coa_remark;
+    public $status = 'W';
+    public $status_approve;
+    public $status_reject;
+    public $date_coa;
+    public $EmpName;
+    public $certificate;
+    public $approveId;
+    public $search = '';
+
+    public function openModal()
+    {
+        $this->edit = false;
+        $this->showModal = true;
+    }
+    public function closeModal()
+    {
+        $this->resetInputFields();
+        $this->showModal = false;
+    }
+    public function resetInputFields()
+    {
+        $this->salesPlan = new SalesPlan();
+        $this->edit = false;
+        $this->showModal = false;
+        $this->deleteId = null;
+        $this->cancelId = null;
+        $this->updateId = null;
+        $this->SOPID = null;
+    }
+
+    public function mount()
+    {
+        $this->selectedDate = now()->format('Y-m-d');
+        $employeeUser = Auth::user();
+        if ($employeeUser) {
+            $employeeId = $employeeUser->emp_id;
+        } else {
+            $employeeId = null;
+        }
+        $employees = Employee::where('EmpID', $employeeId)
+            ->first();
+        if ($employees) {
+            $this->EmpName = $employees->EmpName;
+        } else {
+            $this->EmpName = null;
+        }
+    }
+
+    public function SelectedDate()
+    {
+        if (Carbon::parse($this->selectedDate)->greaterThan(Carbon::today())) {
+            $this->selectedDate = Carbon::today()->toDateString(); // รีเซ็ตเป็นวันนี้
+            $this->dispatch(
+                'alertDate',
+                position: "center",
+                icon: "error",
+                title: "ไม่พบข้อมูล",
+                text: "ไม่สามารถเลือกวันที่มากกว่าวันปัจจุบันได้ !",
+                showConfirmButton: false,
+                timer: 2500
+            );
+        }
+    }
+    public function render()
+    {
+        $salesPlans = SalesPlan::whereDate('SOPDate', $this->selectedDate)
+            ->where('Status', '=', 'P')
+            ->whereNull('Status_coa')
+            ->where('GoodID',  '2147')
+            ->orderBy('SOPID', 'desc')
+            ->paginate(10);
+
+        $certificates = Certificate::whereDate('created_at', $this->selectedDate)
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
+
+        return view('livewire.qac.certificate-live', [
+            'salesPlans' => $salesPlans,
+            'certificates' => $certificates
+        ]);
+    }
+
+    public function addCOA($id)
+    {
+        $this->showModal = true;
+        $this->SOPID = $id;
+        $this->spec_FFA = '< 5.00 %';
+        $this->spec_moisture = '< 0.50 %';
+        $this->spec_IV = '50 - 55 %';
+        $this->spec_dobi = '> 2.00';
+        $this->coa_user = $this->EmpName;
+    }
+
+    public function saveCOA()
+    {
+        try {
+            $validatedData = $this->validate(
+                [
+                    'coa_number' => 'required',
+                    'coa_lot' => 'required',
+                    'coa_tank' => 'required',
+                    'result_FFA' => 'required',
+                    'result_moisture' => 'required',
+                    'result_IV' => 'required',
+                    'result_dobi' => 'required',
+                ]
+            );
+            $validatedData['spec_FFA'] = $this->spec_FFA;
+            $validatedData['spec_moisture'] = $this->spec_moisture;
+            $validatedData['spec_IV'] = $this->spec_IV;
+            $validatedData['spec_dobi'] = $this->spec_dobi;
+            $validatedData['SOPID'] = $this->SOPID;
+            $validatedData['coa_user'] = $this->EmpName;
+            $validatedData['status'] = $this->status;
+
+
+            Certificate::create($validatedData);
+
+            SalesPlan::where('SOPID', $this->SOPID)->update(
+                [
+                    'Status_coa' => 'W',
+                ]
+            );
+
+            $this->dispatch(
+                'alert',
+                position: "center",
+                icon: "success",
+                title: "บันทึกข้อมูลสำเร็จ",
+                showConfirmButton: false,
+                timer: 1500
+            );
+
+            $this->closeModal();
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->dispatch(
+                'alert',
+                position: "center",
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                showConfirmButton: false,
+                timer: 1500
+            );
+
+            $this->closeModal();
+        }
+    }
+    public function confirmEdit($id)
+    {
+        $this->showModal = true;
+        $this->edit = true;
+        $this->updateId = $id;
+        $this->certificate = Certificate::find($id);
+        $this->SOPID = $this->certificate->SOPID;
+        $this->coa_number = $this->certificate->coa_number;
+        $this->coa_lot = $this->certificate->coa_lot;
+        $this->coa_tank = $this->certificate->coa_tank;
+        $this->result_FFA = $this->certificate->result_FFA;
+        $this->result_moisture = $this->certificate->result_moisture;
+        $this->result_IV = $this->certificate->result_IV;
+        $this->result_dobi = $this->certificate->result_dobi;
+        $this->spec_FFA = $this->certificate->spec_FFA;
+        $this->spec_moisture = $this->certificate->spec_moisture;
+        $this->spec_IV = $this->certificate->spec_IV;
+        $this->spec_dobi = $this->certificate->spec_dobi;
+        $this->coa_user = $this->certificate->coa_user;
+    }
+
+    public function updateCOA()
+    {
+        try {
+            $validatedData = $this->validate(
+                [
+                    'coa_number' => 'required',
+                    'coa_lot' => 'required',
+                    'coa_tank' => 'required',
+                    'result_FFA' => 'required',
+                    'result_moisture' => 'required',
+                    'result_IV' => 'required',
+                    'result_dobi' => 'required',
+                ]
+            );
+            $validatedData['spec_FFA'] = $this->spec_FFA;
+            $validatedData['spec_moisture'] = $this->spec_moisture;
+            $validatedData['spec_IV'] = $this->spec_IV;
+            $validatedData['spec_dobi'] = $this->spec_dobi;
+            $validatedData['SOPID'] = $this->SOPID;
+            $validatedData['coa_user'] = $this->EmpName;
+
+            $certificate = Certificate::find($this->updateId);
+            $certificate->update($validatedData);
+
+            $this->dispatch(
+                'alert',
+                position: "center",
+                icon: "success",
+                title: "แก้ไขข้อมูลสำเร็จ",
+                showConfirmButton: false,
+                timer: 1500
+            );
+
+            $this->closeModal();
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->dispatch(
+                'alert',
+                position: "center",
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                showConfirmButton: false,
+                timer: 1500
+            );
+
+            $this->closeModal();
+        }
+    }
+
+    public function confirmApproveCOA($id)
+    {
+        $this->approveId = $id;
+        $certificate = Certificate::find($id);
+        if ($certificate) {
+            $this->dispatch(
+                'confirmApproveCOA',
+                approveId: $this->approveId,
+                text: "COA No. : " . $certificate->coa_number . " , " . "LOT No. : " . $certificate->coa_lot . " , " . "สินค้า : " . $certificate->soPlan->GoodName ?? '',
+                // text: "สินค้า : " . $certificate->soPlan->GoodName ?? '',
+            );
+        } else {
+            session()->flash('error', 'Car Request not found.');
+        }
+    }
+
+    public function approveCOA()
+    {
+        $certificate = Certificate::find($this->approveId);
+        if ($certificate) {
+            $certificate->update([
+                'status' => 'A',
+                'coa_mgr' => Auth::user()->name,
+            ]);
+            SalesPlan::where('SOPID', $certificate->SOPID)->update(
+                [
+                    'Status_coa' => 'A',
+                ]
+            );
+            event(new PusherCOA([
+                // 'title' => "COA Approved",
+                'text' => "COA Approved",
+            ]));
+
+            session()->flash('message', 'Car Request Approved Successfully.');
+        } else {
+            session()->flash('error', 'Car Request not found.');
+        }
+    }
+
+    public function rejectCOA()
+    {
+        $certificate = Certificate::find($this->approveId);
+        if ($certificate) {
+            $certificate->update([
+                'status' => 'C',
+                'coa_mgr' => Auth::user()->name,
+            ]);
+
+            session()->flash('message', 'Car Request Rejected Successfully.');
+        } else {
+            session()->flash('error', 'Car Request not found.');
+        }
+    }
+
+    public function generatePdf($id)
+    {
+        $employeeUser = Auth::user();
+        if ($employeeUser) {
+            $employeeId = $employeeUser->emp_id;
+        } else {
+            $employeeId = null;
+        }
+
+        $certificate = Certificate::find($id);
+
+        if ($employeeId == 1149 ) {
+            $signature = '/images/signature/prasitchai.png';
+        } elseif ($employeeId == 1149 ) {
+            $signature = '/images/signature/prapaporn.png';
+        } elseif ($employeeId == 1149 ) {
+            $signature = '/images/signature/prapaporn.png';
+        } elseif ($employeeId == 1149 ) {
+            $signature = '/images/signature/prapaporn.png';
+        } else {
+            $signature = $certificate->coa_user;
+        }
+
+
+
+        $COAData = [
+            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'customer' => $certificate->soPlan->emCust->CustName ?? '',
+            'product' => $certificate->soPlan->GoodName ?? '',
+            'car_number' => $certificate->soPlan->NumberCar ?? '',
+            'coa_number' => $certificate->coa_number,
+            'coa_lot' => $certificate->coa_lot,
+            'coa_tank' => $certificate->coa_tank,
+            'result_FFA' => $certificate->result_FFA,
+            'result_moisture' => $certificate->result_moisture,
+            'result_IV' => $certificate->result_IV,
+            'result_dobi' => $certificate->result_dobi,
+            'coa_user' => $signature,
+            'coa_mgr' => $certificate->coa_mgr,
+        ];
+        $this->dispatch(
+            'modifyPdfCOA',
+            COAData: $COAData
+        );
+    }
+}

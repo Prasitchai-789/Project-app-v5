@@ -200,7 +200,7 @@
                                         {{
                                         \Carbon\Carbon::parse($salesPlan->SOPDate)->locale('th')->translatedFormat('d/m/Y')
                                         }}
-                                        </td>
+                                    </td>
                                     <td class="p-2 text-center border">
                                         {{ $salesPlan->GoodName }}
                                     </td>
@@ -239,6 +239,16 @@
                                     </td>
 
                                     <td class="p-2 border text-end">
+                                        @if ($salesPlan->Status_coa == 'A')
+                                        <a href="#" wire:click='generatePdfISP({{ $salesPlan->SOPID }})'>
+                                            <i class="text-blue-500 me-4 fa-regular fa-file-pdf hover:text-blue-700 hover:scale-110"
+                                                style="font-size: 18px; vertical-align: middle;"></i>
+                                        </a>
+                                        <a href="#" wire:click='generatePdfMUN({{ $salesPlan->SOPID }})'>
+                                            <i class="text-yellow-500 me-4 fa-regular fa-file-pdf hover:text-yellow-700 hover:scale-110"
+                                                style="font-size: 18px; vertical-align: middle;"></i>
+                                        </a>
+                                        @endif
                                         @if ($salesPlan->Status == 'W')
                                         <a href="#" wire:click='confirmEdit({{ $salesPlan->SOPID  }})'>
                                             <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"

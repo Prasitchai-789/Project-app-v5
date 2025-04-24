@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\QAC\CertificateController;
 use App\Livewire\Test\DataTable;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HRE\Employee;
@@ -33,6 +34,7 @@ use App\Http\Controllers\PUR\StockCardController;
 use App\Http\Controllers\QMR\DocumentActionRequestController;
 use App\Http\Controllers\User\UserViewController;
 use App\Livewire\HRE\OvertimeRequestLive;
+use App\Models\QAC\Certificate;
 
 Route::get('/', function () {
     return view('welcome');
@@ -161,5 +163,11 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
 Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-HRE|user']], function () {
     Route::get('/products', [StockCardController::class, 'ProductList'])->name('products');
     Route::get('/inventory/transaction', [StockCardController::class, 'StockTransaction'])->name('inventory.transaction');
+
+});
+
+//-------- QAC ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|admin-QAC|user-QAC']], function () {
+    Route::get('/certificate', [CertificateController::class, 'Certificate'])->name('certificate');
 
 });

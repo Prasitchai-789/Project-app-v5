@@ -32,6 +32,7 @@ class SalesPlan extends Model
         'GoodPrice',
         'GoodAmnt',
         'Status',
+        'Status_coa',
         'ReceivedDate',
         'Remarks',
     ];

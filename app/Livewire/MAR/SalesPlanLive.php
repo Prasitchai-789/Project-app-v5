@@ -7,7 +7,9 @@ use Livewire\Component;
 use App\Models\WIN\EMCust;
 use App\Models\WIN\EMGood;
 use App\Models\MAR\SalesPlan;
+use App\Models\QAC\Certificate;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class SalesPlanLive extends Component
 {
@@ -29,6 +31,7 @@ class SalesPlanLive extends Component
     public $NumberCar;
     public $DriverName;
     public $CustID;
+    public $CustCode;
     public $Recipient;
     public $AmntLoad;
     public $IBWei;
@@ -439,5 +442,95 @@ class SalesPlanLive extends Component
                 timer: 1500
             );
         }
+    }
+
+    public function generatePdfISP($id)
+    {
+        $employeeUser = Auth::user();
+        if ($employeeUser) {
+            $employeeId = $employeeUser->emp_id;
+        } else {
+            $employeeId = null;
+        }
+
+        $certificate = Certificate::where('SOPID', $id)->first();
+
+        if ($employeeId == 1149 ) {
+            $signature = '/images/signature/prasitchai.png';
+        } elseif ($employeeId == 1149 ) {
+            $signature = '/images/signature/prapaporn.png';
+        } elseif ($employeeId == 1149 ) {
+            $signature = '/images/signature/prapaporn.png';
+        } elseif ($employeeId == 1149 ) {
+            $signature = '/images/signature/prapaporn.png';
+        } else {
+            $signature = $certificate->coa_user;
+        }
+
+        $COAData = [
+            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'customer' => $certificate->soPlan->emCust->CustName ?? '',
+            'product' => $certificate->soPlan->GoodName ?? '',
+            'car_number' => $certificate->soPlan->NumberCar ?? '',
+            'coa_number' => $certificate->coa_number,
+            'coa_lot' => $certificate->coa_lot,
+            'coa_tank' => $certificate->coa_tank,
+            'result_FFA' => $certificate->result_FFA,
+            'result_moisture' => $certificate->result_moisture,
+            'result_IV' => $certificate->result_IV,
+            'result_dobi' => $certificate->result_dobi,
+            'coa_user' => $signature,
+            'coa_mgr' => $certificate->coa_mgr,
+        ];
+
+        $this->dispatch(
+            'modifyPdfCOA_ISP',
+            COAData: $COAData
+        );
+    }
+
+    public function generatePdfMUN($id)
+    {
+        $employeeUser = Auth::user();
+        if ($employeeUser) {
+            $employeeId = $employeeUser->emp_id;
+        } else {
+            $employeeId = null;
+        }
+
+        $certificate = Certificate::where('SOPID', $id)->first();
+
+        if ($employeeId == 1149 ) {
+            $signature = '/images/signature/prasitchai.png';
+        } elseif ($employeeId == 1149 ) {
+            $signature = '/images/signature/prapaporn.png';
+        } elseif ($employeeId == 1149 ) {
+            $signature = '/images/signature/prapaporn.png';
+        } elseif ($employeeId == 1149 ) {
+            $signature = '/images/signature/prapaporn.png';
+        } else {
+            $signature = $certificate->coa_user;
+        }
+
+        $COAData = [
+            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'customer' => $certificate->soPlan->Recipient ?? '',
+            'product' => $certificate->soPlan->GoodName ?? '',
+            'car_number' => $certificate->soPlan->NumberCar ?? '',
+            'coa_number' => $certificate->coa_number,
+            'coa_lot' => $certificate->coa_lot,
+            'coa_tank' => $certificate->coa_tank,
+            'result_FFA' => $certificate->result_FFA,
+            'result_moisture' => $certificate->result_moisture,
+            'result_IV' => $certificate->result_IV,
+            'result_dobi' => $certificate->result_dobi,
+            'coa_user' => $signature,
+            'coa_mgr' => $certificate->coa_mgr,
+        ];
+
+        $this->dispatch(
+            'modifyPdfCOA_MUN',
+            COAData: $COAData
+        );
     }
 }

@@ -29,7 +29,7 @@
                                     <th class="p-3 text-white bg-blue-500 border">บริษัท อีสานพัฒนาอุตสาหกรรมปาล์ม จำกัด</th>
                                     <th class="p-3 text-white bg-red-300 border">บริษัท สุขสมบูรณ์ สกลนคร</th>
                                     <th class="p-3 text-white bg-green-400 border">บริษัท แอ๊บโซลูท ปาล์ม จำกัด</th>
-                                    <th class="p-3 text-white bg-green-400 border">บริษัท หนองคายปาล์มออยล์ จำกัด</th>
+                                    <th class="p-3 text-white border bg-primary-400">บริษัท หนองคายปาล์มออยล์ จำกัด</th>
                                     <th class="p-3 text-white bg-red-300 border">บริษัท สุขสมบูรณ์ ชลบุรี</th>
                                     <th class="p-3 border">บริษัท แสงศิริ น้ำมันปาล์ม จำกัด</th>
                                     <th class="p-3 border">บริษัท ศรีเจริญปาล์มออยล์ จำกัด</th>
@@ -56,7 +56,7 @@
                                     <td class="p-2 font-bold text-center bg-green-200 border">
                                         {{ isset($avgPrice->price_app) ? number_format($avgPrice->price_app, 2, '.', ',') : '' }}
                                     </td>
-                                    <td class="p-2 font-bold text-center bg-green-200 border">
+                                    <td class="p-2 font-bold text-center border bg-primary/20">
                                         {{ isset($avgPrice->price_nongkhaipalm) ? number_format($avgPrice->price_nongkhaipalm, 2, '.', ',') : '' }}
                                     </td>
                                     <td class="p-2 font-bold text-center bg-red-100 border">
