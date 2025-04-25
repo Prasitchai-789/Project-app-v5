@@ -328,6 +328,8 @@ class CertificateLive extends Component
 
         if ($signatureId == 1149 ) {
             $signature = '/images/signature/prasitchai.png';
+        } elseif ($signatureId == 1143 ) {
+            $signature = '/images/signature/prapaporn.png';
         } elseif ($signatureId == 1177 ) {
             $signature = '/images/signature/yapha.png';
         } elseif ($signatureId == 1183 ) {
