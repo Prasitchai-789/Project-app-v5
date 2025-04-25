@@ -100,7 +100,7 @@ class CertificateLive extends Component
             $this->EmpName = null;
         }
 
-        $countCOA = Certificate::whereIn('SOPID', SalesPlan::where('GoodID', '2147')->pluck('SOPID'))
+        $countCOA = Certificate::whereIn('SOPID', SalesPlan::where('GoodID', '2147')->whereYear('SOPDate', now()->year)->pluck('SOPID'))
             ->whereYear('created_at', now()->year) // เงื่อนไขนับเฉพาะปีปัจจุบัน
             ->orderBy('created_at', 'desc')
             ->count();
