@@ -259,6 +259,194 @@
 }
 </script>
 
+<script>
+    window.addEventListener('modifyPdfCOA_ISPkn', function(event) {
+        modifyPdfCOA_ISPkn(event.detail.COAData);
+    });
+
+    async function modifyPdfCOA_ISPkn(COAData) {
+        const loadingElement = document.getElementById("loading");
+        loadingElement.style.display = "block"; // แสดง Loading
+
+            function formatThaiDate(dateString) {
+            const date = new Date(dateString);
+            const thaiMonths = [
+                "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+            ];
+            const day = date.getDate();
+            const month = thaiMonths[date.getMonth()];
+            const year = date.getFullYear() + 543; // แปลงเป็น พ.ศ.
+            return `${day} ${month} ${year}`;
+        }
+
+    try {
+        const pdfUrl = '/pdfs/isp_coa_kn.pdf';
+        const existingPdfBytes = await fetch(pdfUrl).then(res => res.arrayBuffer());
+
+        const pdfDoc = await PDFDocument.load(existingPdfBytes);
+        pdfDoc.registerFontkit(fontkit);
+
+        // 🔹 โหลดภาพลายเซ็น
+        const signatureBytes = await fetch('/images/signature/prapaporn.png').then(res => res.arrayBuffer());
+        const signatureImage = await pdfDoc.embedPng(signatureBytes);
+        // 🔹 กำหนดขนาดภาพและวาดลงในหน้า PDF
+        const sigDims = signatureImage.scale(0.25);
+
+         // 🔹 โหลดภาพลายเซ็น
+         const signatureUser = await fetch(COAData.coa_user).then(res => res.arrayBuffer());
+        const signatureImageUser = await pdfDoc.embedPng(signatureUser);
+        // 🔹 กำหนดขนาดภาพและวาดลงในหน้า PDF
+        const sigDimsUser = signatureImageUser.scale(0.10);
+
+        const coaNumber = COAData.car_number;
+        const fileName = `COA_${coaNumber}.pdf`;
+
+        const thaiFontBytes = await fetch('https://script-app.github.io/font/THSarabunNew.ttf').then(res => res.arrayBuffer());
+        const thaiFont = await pdfDoc.embedFont(thaiFontBytes);
+
+        const firstPage = pdfDoc.getPages()[0];
+        const { width, height } = firstPage.getSize();
+
+        function drawText(text, x, y, size = 14) {
+            if (text) {
+                firstPage.drawText(text, { x, y, size, font: thaiFont, color: rgb(0.1, 0.1, 0.95) });
+            }
+        }
+
+       // 🔹 ใส่ข้อมูลในเอกสาร
+        drawText(COAData.Date, 153, 620);
+        drawText(COAData.customer, 150, 600);
+        drawText(COAData.product, 410, 600);
+        drawText(COAData.car_number, 410, 584);
+        drawText(COAData.coa_number, 410, 640);
+        drawText(COAData.coa_lot, 410, 620);
+        drawText(COAData.coa_tank, 153, 585);
+        drawText(COAData.result_shell, 425, 530);
+        drawText(COAData.result_kn_moisture, 425, 512);
+        firstPage.drawImage(signatureImageUser, {
+            x: 175, // พิกัด x
+            y: 262, // พิกัด y
+            width: sigDimsUser.width,
+            height: sigDimsUser.height,
+        });
+        firstPage.drawImage(signatureImage, {
+            x: 425, // พิกัด x
+            y: 262, // พิกัด y
+            width: sigDims.width,
+            height: sigDims.height,
+        });
+        drawText(COAData.Date, 175, 209);
+        drawText(COAData.Date, 425, 209);
+
+        const pdfBytes = await pdfDoc.save();
+        download(pdfBytes, fileName, "application/pdf");
+
+        console.log('PDF ได้ถูกสร้างและดาวน์โหลดเรียบร้อยแล้ว');
+    } catch (error) {
+        console.error("เกิดข้อผิดพลาด:", error);
+        alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
+    }
+    finally {
+        loadingElement.style.display = "none"; // ซ่อน Loading
+        }
+}
+</script>
+
+<script>
+    window.addEventListener('modifyPdfCOA_MUNkn', function(event) {
+        modifyPdfCOA_MUNkn(event.detail.COAData);
+    });
+
+    async function modifyPdfCOA_MUNkn(COAData) {
+        const loadingElement = document.getElementById("loading");
+        loadingElement.style.display = "block"; // แสดง Loading
+
+            function formatThaiDate(dateString) {
+            const date = new Date(dateString);
+            const thaiMonths = [
+                "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+            ];
+            const day = date.getDate();
+            const month = thaiMonths[date.getMonth()];
+            const year = date.getFullYear() + 543; // แปลงเป็น พ.ศ.
+            return `${day} ${month} ${year}`;
+        }
+
+    try {
+        const pdfUrl = '/pdfs/mun_coa_kn.pdf';
+        const existingPdfBytes = await fetch(pdfUrl).then(res => res.arrayBuffer());
+
+        const pdfDoc = await PDFDocument.load(existingPdfBytes);
+        pdfDoc.registerFontkit(fontkit);
+
+        // 🔹 โหลดภาพลายเซ็น
+        const signatureBytes = await fetch('/images/signature/peach.png').then(res => res.arrayBuffer());
+        const signatureImage = await pdfDoc.embedPng(signatureBytes);
+        // 🔹 กำหนดขนาดภาพและวาดลงในหน้า PDF
+        const sigDims = signatureImage.scale(0.15);
+
+         // 🔹 โหลดภาพลายเซ็น
+         const signatureUser = await fetch('/images/signature/fan.png').then(res => res.arrayBuffer());
+        const signatureImageUser = await pdfDoc.embedPng(signatureUser);
+        // 🔹 กำหนดขนาดภาพและวาดลงในหน้า PDF
+        const sigDimsUser = signatureImageUser.scale(0.25);
+
+        const coaNumber = COAData.car_number;
+        const fileName = `COA_MUN_${coaNumber}.pdf`;
+
+        const thaiFontBytes = await fetch('https://script-app.github.io/font/THSarabunNew.ttf').then(res => res.arrayBuffer());
+        const thaiFont = await pdfDoc.embedFont(thaiFontBytes);
+
+        const firstPage = pdfDoc.getPages()[0];
+        const { width, height } = firstPage.getSize();
+
+        function drawText(text, x, y, size = 14) {
+            if (text) {
+                firstPage.drawText(text, { x, y, size, font: thaiFont, color: rgb(0.1, 0.1, 0.95) });
+            }
+        }
+
+       // 🔹 ใส่ข้อมูลในเอกสาร
+        drawText(COAData.Date, 153, 620);
+        drawText(COAData.customer, 150, 600);
+        drawText(COAData.product, 410, 600);
+        drawText(COAData.car_number, 410, 581);
+        drawText(COAData.coa_number, 410, 640);
+        drawText(COAData.coa_lot, 410, 620);
+        drawText(COAData.coa_tank, 153, 585);
+        drawText(COAData.result_shell, 425, 530);
+        drawText(COAData.result_kn_moisture, 425, 512);
+        firstPage.drawImage(signatureImageUser, {
+            x: 175, // พิกัด x
+            y: 262, // พิกัด y
+            width: sigDimsUser.width,
+            height: sigDimsUser.height,
+        });
+        firstPage.drawImage(signatureImage, {
+            x: 425, // พิกัด x
+            y: 262, // พิกัด y
+            width: sigDims.width,
+            height: sigDims.height,
+        });
+        drawText(COAData.Date, 175, 209);
+        drawText(COAData.Date, 425, 209);
+
+        const pdfBytes = await pdfDoc.save();
+        download(pdfBytes, fileName, "application/pdf");
+
+        console.log('PDF ได้ถูกสร้างและดาวน์โหลดเรียบร้อยแล้ว');
+    } catch (error) {
+        console.error("เกิดข้อผิดพลาด:", error);
+        alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
+    }
+    finally {
+        loadingElement.style.display = "none"; // ซ่อน Loading
+        }
+}
+</script>
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 @endsection

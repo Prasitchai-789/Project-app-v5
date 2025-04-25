@@ -239,6 +239,7 @@
                                     </td>
 
                                     <td class="p-2 border text-end">
+                                        @if ($salesPlan->GoodID == 2147)
                                         @if ($salesPlan->Status_coa == 'A')
                                         <a href="#" wire:click='generatePdfISP({{ $salesPlan->SOPID }})'>
                                             <i class="text-blue-500 me-4 fa-regular fa-file-pdf hover:text-blue-700 hover:scale-110"
@@ -248,6 +249,18 @@
                                             <i class="text-yellow-500 me-4 fa-regular fa-file-pdf hover:text-yellow-700 hover:scale-110"
                                                 style="font-size: 18px; vertical-align: middle;"></i>
                                         </a>
+                                        @endif
+                                        @elseif ($salesPlan->GoodID == 2152)
+                                        @if ($salesPlan->Status_coa == 'A')
+                                        <a href="#" wire:click='generatePdfISPkn({{ $salesPlan->SOPID }})'>
+                                            <i class="text-pink-500 me-4 fa-regular fa-file-pdf hover:text-pink-700 hover:scale-110"
+                                                style="font-size: 18px; vertical-align: middle;"></i>
+                                        </a>
+                                        <a href="#" wire:click='generatePdfMUNkn({{ $salesPlan->SOPID }})'>
+                                            <i class="text-green-500 me-4 fa-regular fa-file-pdf hover:text-green-700 hover:scale-110"
+                                                style="font-size: 18px; vertical-align: middle;"></i>
+                                        </a>
+                                        @endif
                                         @endif
                                         @if ($salesPlan->Status == 'W')
                                         <a href="#" wire:click='confirmEdit({{ $salesPlan->SOPID  }})'>

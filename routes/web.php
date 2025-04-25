@@ -169,5 +169,6 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
 //-------- QAC ------//
 Route::group(['middleware' => ['auth', 'role:developer|admin|admin-QAC|user-QAC']], function () {
     Route::get('/certificate', [CertificateController::class, 'Certificate'])->name('certificate');
+    Route::get('/certificate/kn', [CertificateController::class, 'CertificateKN'])->name('certificate.kn');
 
 });

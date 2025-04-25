@@ -300,7 +300,14 @@
                                 <a href="{{ route('certificate') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
                                     <i class="menu-dot"></i>
-                                    <span class="menu-text">Certificate Of Analysis</span>
+                                    <span class="menu-text">COA น้ำมันปาล์มดิบ</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ route('certificate.kn') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">COA เมล็ดในปาล์ม</span>
                                 </a>
                             </li>
                         </ul>

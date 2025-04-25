@@ -119,7 +119,7 @@ class CertificateLive extends Component
         $salesPlans = SalesPlan::whereDate('SOPDate', $this->selectedDate)
             ->where('Status', '!=', 'C')
             ->whereNull('Status_coa')
-            ->whereIn('GoodID', ['2147', '2152'])
+            ->whereIn('GoodID', ['2147'])
             ->orderBy('SOPID', 'desc')
             ->paginate(10);
 

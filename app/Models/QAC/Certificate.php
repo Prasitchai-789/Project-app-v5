@@ -30,6 +30,10 @@ class Certificate extends Model
         'status_approve',
         'status_reject',
         'coa_remark',
+        'result_shell',
+        'result_kn_moisture',
+        'spec_shell',
+        'spec_kn_moisture',
     ];
 
     public function soPlan()

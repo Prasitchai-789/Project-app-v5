@@ -11,4 +11,9 @@ class CertificateController extends Controller
     {
         return view('qac.certificate-index');
     }
+
+    public function CertificateKN()
+    {
+        return view('qac.certificate-kn-index');
+    }
 }
