@@ -70,7 +70,6 @@ class CertificateLive extends Component
         $this->cancelId = null;
         $this->updateId = null;
         $this->SOPID = null;
-        $this->selectedDate = null;
         $this->spec_IV = null;
         $this->result_FFA = null;
         $this->result_moisture = null;

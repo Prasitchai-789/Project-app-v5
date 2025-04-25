@@ -180,7 +180,7 @@
                                     {{ number_format($certificate->result_FFA, 2, '.', ',') ?? '' }}
                                 </td>
                                 <td class="p-2 pl-4 text-center border ">
-                                    {{ number_format($certificate->result_MI, 2, '.', ',') ?? '' }}
+                                    {{ number_format($certificate->result_moisture, 2, '.', ',') ?? '' }}
                                 </td>
                                 <td class="p-2 pl-4 text-center border ">
                                     {{ number_format($certificate->result_IV, 2, '.', ',') ?? '' }}
