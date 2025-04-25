@@ -96,7 +96,7 @@ class CertificateKNLive extends Component
         $countCOA = Certificate::whereIn('SOPID', SalesPlan::where('GoodID', '2152')->pluck('SOPID'))
             ->orderBy('created_at', 'desc')->count();
 
-        $runNumber = $countCOA + 62;
+        $runNumber = $countCOA + 63;
 
         if ($runNumber < 1000) {
             $this->formattedNumber = str_pad($runNumber, 4, '0', STR_PAD_LEFT);
