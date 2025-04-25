@@ -100,20 +100,20 @@ class CertificateLive extends Component
             $this->EmpName = null;
         }
 
-        $countCOA = Certificate::whereIn('SOPID', SalesPlan::where('GoodID', '2147')->whereYear('SOPDate', now()->year)->pluck('SOPID'))
-            ->whereYear('created_at', now()->year) // เงื่อนไขนับเฉพาะปีปัจจุบัน
-            ->orderBy('created_at', 'desc')
-            ->count();
+        // $countCOA = Certificate::whereIn('SOPID', SalesPlan::where('GoodID', '2147')->whereYear('SOPDate', now()->year)->pluck('SOPID'))
+        //     ->whereYear('created_at', now()->year) // เงื่อนไขนับเฉพาะปีปัจจุบัน
+        //     ->orderBy('created_at', 'desc')
+        //     ->count();
 
-        $runNumber = $countCOA + 215;
+        // $runNumber = $countCOA + 215;
 
-        if ($runNumber < 1000) {
-            $this->formattedNumber = str_pad($runNumber, 4, '0', STR_PAD_LEFT);
-        } else {
-            $this->formattedNumber = $runNumber;
-        }
+        // if ($runNumber < 1000) {
+        //     $this->formattedNumber = str_pad($runNumber, 4, '0', STR_PAD_LEFT);
+        // } else {
+        //     $this->formattedNumber = $runNumber;
+        // }
 
-        $this->thaiYear = now()->year + 543;
+        // $this->thaiYear = now()->year + 543;
     }
 
     public function SelectedDate()
@@ -160,8 +160,8 @@ class CertificateLive extends Component
         $this->spec_IV = '50 - 55 %';
         $this->spec_dobi = '> 2.00';
         $this->coa_user = $this->EmpName;
-        $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
-        $this->coa_lot = 'QAC' . $this->thaiYear;
+        // $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
+        // $this->coa_lot = 'QAC' . $this->thaiYear;
     }
 
     public function saveCoaCPO()
