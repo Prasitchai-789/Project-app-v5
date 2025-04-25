@@ -571,7 +571,6 @@ class EmployeeLive extends Component
             ]
         );
         $employee = Employee::findOrFail($this->updateId);
-        $validatedData['EmpID'] = $employee->EmpID;
 
         // $validatedData['Image'] = $this->Image;
         if ($this->Image instanceof \Illuminate\Http\UploadedFile) {
