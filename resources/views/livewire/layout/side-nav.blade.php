@@ -284,7 +284,7 @@
                 </li>
                 @endcan
 
-                @can('create MAR')
+                @can('create QAC')
                 <li class="menu-item hs-accordion font-prompt">
                     <a href="javascript:void(0)"
                         class="hs-accordion-toggle group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
