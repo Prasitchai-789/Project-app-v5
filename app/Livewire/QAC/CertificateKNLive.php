@@ -375,4 +375,50 @@ class CertificateKNLive extends Component
             COAData: $COAData
         );
     }
+
+    public function generatePdfCar($id)
+    {
+        $employeeUser = Auth::user();
+        if ($employeeUser) {
+            $employeeId = $employeeUser->emp_id;
+        } else {
+            $employeeId = null;
+        }
+
+        $certificate = Certificate::find($id);
+        $signatureId = $certificate->coa_user;
+
+        if ($signatureId == 1149) {
+            $signature = '/images/signature/prasitchai.png';
+        } elseif ($signatureId == 1143) {
+            $signature = '/images/signature/prapaporn.png';
+        } elseif ($signatureId == 1177) {
+            $signature = '/images/signature/yapha.png';
+        } elseif ($signatureId == 1183) {
+            $signature = '/images/signature/sukanya.png';
+        } elseif ($signatureId == 1434) {
+            $signature = '/images/signature/than.png';
+        } else {
+            $signature =  '';
+        }
+
+
+        $COAData = [
+            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'customer' => $certificate->soPlan->emCust->CustName ?? '',
+            'product' => $certificate->soPlan->GoodName ?? '',
+            'car_number' => $certificate->soPlan->NumberCar ?? '',
+            'coa_number' => $certificate->coa_number,
+            'coa_lot' => $certificate->coa_lot,
+            'coa_tank' => $certificate->coa_tank,
+            'result_shell' => '/',
+            'result_kn_moisture' => '/',
+            'coa_user' => $signature,
+            'coa_mgr' => $certificate->coa_mgr,
+        ];
+        $this->dispatch(
+            'modifyPdfCar',
+            COAData: $COAData
+        );
+    }
 }

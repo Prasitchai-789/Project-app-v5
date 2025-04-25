@@ -260,6 +260,10 @@
                                             <i class="text-green-500 me-4 fa-regular fa-file-pdf hover:text-green-700 hover:scale-110"
                                                 style="font-size: 18px; vertical-align: middle;"></i>
                                         </a>
+                                        <a href="#" wire:click='generatePdfCar({{ $salesPlan->SOPID }})'>
+                                            <i class="text-orange-500 me-4 fa-solid fa-truck-front hover:text-orange-700 hover:scale-110"
+                                                style="font-size: 18px; vertical-align: middle;"></i>
+                                        </a>
                                         @endif
                                         @endif
                                         @if ($salesPlan->Status == 'W')

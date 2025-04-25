@@ -195,6 +195,10 @@
                                         <i class="text-blue-500 me-4 fa-regular fa-file-pdf hover:text-blue-700 hover:scale-110"
                                             style="font-size: 18px; vertical-align: middle;"></i>
                                     </a>
+                                    <a href="#" wire:click='generatePdfCar({{ $certificateKN->id }})'>
+                                        <i class="text-orange-500 me-4 fa-solid fa-truck-front hover:text-orange-700 hover:scale-110"
+                                            style="font-size: 18px; vertical-align: middle;"></i>
+                                    </a>
                                     @endif
                                     @can('delete IT')
                                     <a href="#" wire:click='confirmDelete({{ $certificateKN->id }})'>
