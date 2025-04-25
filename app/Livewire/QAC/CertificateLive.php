@@ -325,12 +325,12 @@ class CertificateLive extends Component
 
         if ($employeeId == 1149 ) {
             $signature = '/images/signature/prasitchai.png';
-        } elseif ($employeeId == 1149 ) {
-            $signature = '/images/signature/prapaporn.png';
-        } elseif ($employeeId == 1149 ) {
-            $signature = '/images/signature/prapaporn.png';
-        } elseif ($employeeId == 1149 ) {
-            $signature = '/images/signature/prapaporn.png';
+        } elseif ($employeeId == 1177 ) {
+            $signature = '/images/signature/yapha.png';
+        } elseif ($employeeId == 1183 ) {
+            $signature = '/images/signature/sukanya.png';
+        } elseif ($employeeId == 1434 ) {
+            $signature = '/images/signature/than.png';
         } else {
             $signature = $certificate->coa_user;
         }
