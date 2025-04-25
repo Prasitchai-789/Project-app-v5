@@ -22,7 +22,7 @@ class EmployeeLive extends Component
 
     public $perPage = 10;
     public $search = '';
-    public $sortField = 'EmpID';
+    public $sortField = 'EmpCode';
     public $sortDirection = 'asc';
 
     public function sortBy($field)
@@ -366,7 +366,6 @@ class EmployeeLive extends Component
     }
     public function resetInputFields()
     {
-        $this->EmpID = '';
         $this->IDCardNumber = '';
         $this->EmpCode = '';
         $this->EmpTitle = '';
