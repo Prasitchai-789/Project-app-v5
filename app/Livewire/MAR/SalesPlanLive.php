@@ -453,18 +453,21 @@ class SalesPlanLive extends Component
             $employeeId = null;
         }
 
-        $certificate = Certificate::where('SOPID', $id)->first();
+        $certificate = Certificate::find($id);
+        $signatureId = $certificate->coa_user;
 
-        if ($employeeId == 1149 ) {
+        if ($signatureId == 1149 ) {
             $signature = '/images/signature/prasitchai.png';
-        } elseif ($employeeId == 1149 ) {
+        } elseif ($signatureId == 1143 ) {
             $signature = '/images/signature/prapaporn.png';
-        } elseif ($employeeId == 1149 ) {
-            $signature = '/images/signature/prapaporn.png';
-        } elseif ($employeeId == 1149 ) {
-            $signature = '/images/signature/prapaporn.png';
+        } elseif ($signatureId == 1177 ) {
+            $signature = '/images/signature/yapha.png';
+        } elseif ($signatureId == 1183 ) {
+            $signature = '/images/signature/sukanya.png';
+        } elseif ($signatureId == 1434 ) {
+            $signature = '/images/signature/than.png';
         } else {
-            $signature = $certificate->coa_user;
+            $signature =  '';
         }
 
         $COAData = [
