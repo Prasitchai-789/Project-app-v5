@@ -101,7 +101,9 @@ class CertificateLive extends Component
         }
 
         $countCOA = Certificate::whereIn('SOPID', SalesPlan::where('GoodID', '2147')->pluck('SOPID'))
-            ->orderBy('created_at', 'desc')->count();
+            ->whereYear('created_at', now()->year) // เงื่อนไขนับเฉพาะปีปัจจุบัน
+            ->orderBy('created_at', 'desc')
+            ->count();
 
         $runNumber = $countCOA + 215;
 
@@ -138,7 +140,7 @@ class CertificateLive extends Component
             ->orderBy('SOPID', 'desc')
             ->paginate(10);
 
-            $certificates = Certificate::whereDate('created_at', $this->selectedDate)
+        $certificates = Certificate::whereDate('created_at', $this->selectedDate)
             ->whereIn('SOPID', SalesPlan::where('GoodID', '2147')->pluck('SOPID'))
             ->orderBy('created_at', 'desc')
             ->paginate(10);

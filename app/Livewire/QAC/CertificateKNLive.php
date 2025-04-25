@@ -92,9 +92,10 @@ class CertificateKNLive extends Component
         } else {
             $this->EmpName = null;
         }
-
         $countCOA = Certificate::whereIn('SOPID', SalesPlan::where('GoodID', '2152')->pluck('SOPID'))
-            ->orderBy('created_at', 'desc')->count();
+            ->whereYear('created_at', now()->year) // เงื่อนไขนับเฉพาะปีปัจจุบัน
+            ->orderBy('created_at', 'desc')
+            ->count();
 
         $runNumber = $countCOA + 63;
 
