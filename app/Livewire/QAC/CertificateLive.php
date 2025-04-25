@@ -70,6 +70,15 @@ class CertificateLive extends Component
         $this->cancelId = null;
         $this->updateId = null;
         $this->SOPID = null;
+        $this->selectedDate = null;
+        $this->spec_IV = null;
+        $this->result_FFA = null;
+        $this->result_moisture = null;
+        $this->result_IV = null;
+        $this->result_dobi = null;
+        $this->coa_number = null;
+        $this->coa_lot = null;
+        $this->coa_tank = null;
     }
 
     public function mount()
