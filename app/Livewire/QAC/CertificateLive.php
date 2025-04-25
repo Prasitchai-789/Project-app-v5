@@ -49,6 +49,8 @@ class CertificateLive extends Component
     public $certificate;
     public $approveId;
     public $EmpID;
+    public $formattedNumber;
+    public $thaiYear;
     public $search = '';
 
     public function openModal()
@@ -97,6 +99,19 @@ class CertificateLive extends Component
         } else {
             $this->EmpName = null;
         }
+
+        $countCOA = Certificate::whereIn('SOPID', SalesPlan::where('GoodID', '2147')->pluck('SOPID'))
+            ->orderBy('created_at', 'desc')->count();
+
+        $runNumber = $countCOA + 214;
+
+        if ($runNumber < 1000) {
+            $this->formattedNumber = str_pad($runNumber, 4, '0', STR_PAD_LEFT);
+        } else {
+            $this->formattedNumber = $runNumber;
+        }
+
+        $this->thaiYear = now()->year + 543;
     }
 
     public function SelectedDate()
@@ -142,6 +157,8 @@ class CertificateLive extends Component
         $this->spec_IV = '50 - 55 %';
         $this->spec_dobi = '> 2.00';
         $this->coa_user = $this->EmpName;
+        $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
+        $this->coa_lot = 'QAC' . $this->thaiYear;
     }
 
     public function saveCoaCPO()
@@ -334,15 +351,15 @@ class CertificateLive extends Component
         $certificate = Certificate::find($id);
         $signatureId = $certificate->coa_user;
 
-        if ($signatureId == 1149 ) {
+        if ($signatureId == 1149) {
             $signature = '/images/signature/prasitchai.png';
-        } elseif ($signatureId == 1143 ) {
+        } elseif ($signatureId == 1143) {
             $signature = '/images/signature/prapaporn.png';
-        } elseif ($signatureId == 1177 ) {
+        } elseif ($signatureId == 1177) {
             $signature = '/images/signature/yapha.png';
-        } elseif ($signatureId == 1183 ) {
+        } elseif ($signatureId == 1183) {
             $signature = '/images/signature/sukanya.png';
-        } elseif ($signatureId == 1434 ) {
+        } elseif ($signatureId == 1434) {
             $signature = '/images/signature/than.png';
         } else {
             $signature =  '';

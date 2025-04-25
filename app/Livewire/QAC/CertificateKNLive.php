@@ -45,6 +45,8 @@ class CertificateKNLive extends Component
     public $certificate;
     public $approveId;
     public $EmpID;
+    public $formattedNumber;
+    public $thaiYear;
     public $search = '';
 
     public function openModal()
@@ -90,6 +92,19 @@ class CertificateKNLive extends Component
         } else {
             $this->EmpName = null;
         }
+
+        $countCOA = Certificate::whereIn('SOPID', SalesPlan::where('GoodID', '2152')->pluck('SOPID'))
+            ->orderBy('created_at', 'desc')->count();
+
+        $runNumber = $countCOA + 62;
+
+        if ($runNumber < 1000) {
+            $this->formattedNumber = str_pad($runNumber, 4, '0', STR_PAD_LEFT);
+        } else {
+            $this->formattedNumber = $runNumber;
+        }
+
+        $this->thaiYear = now()->year + 543;
     }
 
     public function SelectedDate()
@@ -136,6 +151,8 @@ class CertificateKNLive extends Component
         $this->spec_shell = '< 10.00 %';
         $this->spec_kn_moisture = '< 8.00 %';
         $this->coa_user = $this->EmpName;
+        $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
+        $this->coa_lot = 'QAC' . $this->thaiYear;
     }
 
     public function saveCoaKN()
