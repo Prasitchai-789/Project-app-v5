@@ -106,6 +106,9 @@
         // 🔹 กำหนดขนาดภาพและวาดลงในหน้า PDF
         const sigDimsUser = signatureImageUser.scale(0.10);
 
+        const coaNumber = COAData.car_number;
+        const fileName = `COA_${coaNumber}.pdf`;
+
         const thaiFontBytes = await fetch('https://script-app.github.io/font/THSarabunNew.ttf').then(res => res.arrayBuffer());
         const thaiFont = await pdfDoc.embedFont(thaiFontBytes);
 
@@ -146,7 +149,7 @@
         drawText(COAData.Date, 425, 209);
 
         const pdfBytes = await pdfDoc.save();
-        download(pdfBytes, "COA_ISP.pdf", "application/pdf");
+        download(pdfBytes, fileName, "application/pdf");
 
         console.log('PDF ได้ถูกสร้างและดาวน์โหลดเรียบร้อยแล้ว');
     } catch (error) {
@@ -200,6 +203,9 @@
         // 🔹 กำหนดขนาดภาพและวาดลงในหน้า PDF
         const sigDimsUser = signatureImageUser.scale(0.25);
 
+        const coaNumber = COAData.car_number;
+        const fileName = `COA_MUN_${coaNumber}.pdf`;
+
         const thaiFontBytes = await fetch('https://script-app.github.io/font/THSarabunNew.ttf').then(res => res.arrayBuffer());
         const thaiFont = await pdfDoc.embedFont(thaiFontBytes);
 
@@ -240,7 +246,7 @@
         drawText(COAData.Date, 425, 209);
 
         const pdfBytes = await pdfDoc.save();
-        download(pdfBytes, "COA_MUN.pdf", "application/pdf");
+        download(pdfBytes, fileName, "application/pdf");
 
         console.log('PDF ได้ถูกสร้างและดาวน์โหลดเรียบร้อยแล้ว');
     } catch (error) {
