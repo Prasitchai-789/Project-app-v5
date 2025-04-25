@@ -94,10 +94,17 @@
                                     </td>
 
                                     <td class="p-2 text-center border">
-                                        <a href="#" wire:click='addCOA({{ $salesPlan->SOPID  }})'>
+                                        @if($salesPlan->GoodID == 2147)
+                                        <a href="#" wire:click='addCoaCPO({{ $salesPlan->SOPID  }})'>
                                             <i class="me-4 fa-solid fa-floppy-disk text-primary hover:text-blue-700 hover:scale-110"
                                                 style="font-size: 16px; vertical-align: middle;"></i>
                                         </a>
+                                        @elseif ($salesPlan->GoodID == 2152)
+                                        <a href="#" wire:click='addCoaKN({{ $salesPlan->SOPID  }})'>
+                                            <i class="me-4 fa-solid fa-floppy-disk text-primary hover:text-blue-700 hover:scale-110"
+                                                style="font-size: 16px; vertical-align: middle;"></i>
+                                        </a>
+                                        @endif
                                     </td>
                                 </tr>
                                 @endforeach
@@ -240,7 +247,7 @@
         <!-- Model ADD  -->
         <x-modal title="แผนการโหลดสินค้า" wire:model="showModal" maxWidth="2xl" zIndex="20" closeModal="closeModal">
 
-            <form wire:submit.prevent="{{ $edit ? 'updateCOA' : 'saveCOA' }}" id="formAddCOA">
+            <form wire:submit.prevent="{{ $edit ? 'updateCoaCPO' : 'saveCoaCPO' }}" id="formAddCoaCPO">
                 <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
                     <div>
                         <h1 class="mb-2 text-lg font-bold md:grid-cols-1 font-anuphan">แผนการโหลดสินค้า</h1>

@@ -109,9 +109,9 @@ class CertificateLive extends Component
     public function render()
     {
         $salesPlans = SalesPlan::whereDate('SOPDate', $this->selectedDate)
-            ->where('Status', '=', 'P')
+            ->where('Status', '!=', 'C')
             ->whereNull('Status_coa')
-            ->where('GoodID',  '2147')
+            ->whereIn('GoodID', ['2147', '2152'])
             ->orderBy('SOPID', 'desc')
             ->paginate(10);
 
@@ -125,7 +125,7 @@ class CertificateLive extends Component
         ]);
     }
 
-    public function addCOA($id)
+    public function addCoaCPO($id)
     {
         $this->showModal = true;
         $this->SOPID = $id;
@@ -136,7 +136,7 @@ class CertificateLive extends Component
         $this->coa_user = $this->EmpName;
     }
 
-    public function saveCOA()
+    public function saveCoaCPO()
     {
         try {
             $validatedData = $this->validate(
@@ -211,7 +211,7 @@ class CertificateLive extends Component
         $this->coa_user = $this->certificate->coa_user;
     }
 
-    public function updateCOA()
+    public function updateCoaCPO()
     {
         try {
             $validatedData = $this->validate(
@@ -337,9 +337,8 @@ class CertificateLive extends Component
         } elseif ($signatureId == 1434 ) {
             $signature = '/images/signature/than.png';
         } else {
-            $signature = $certificate->coa_user;
+            $signature =  '';
         }
-
 
 
         $COAData = [
@@ -361,5 +360,16 @@ class CertificateLive extends Component
             'modifyPdfCOA',
             COAData: $COAData
         );
+    }
+
+    public function addCoaKN($id)
+    {
+        $this->showModal = true;
+        $this->SOPID = $id;
+        $this->spec_FFA = '< 5.00 %';
+        $this->spec_moisture = '< 0.50 %';
+        $this->spec_IV = '50 - 55 %';
+        $this->spec_dobi = '> 2.00';
+        $this->coa_user = $this->EmpName;
     }
 }
