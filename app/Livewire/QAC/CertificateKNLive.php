@@ -109,6 +109,9 @@ class CertificateKNLive extends Component
         }
 
         $this->thaiYear = now()->year + 543;
+
+        $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
+        $this->coa_lot = 'QAC' . $this->thaiYear;
     }
 
     public function SelectedDate()
@@ -155,8 +158,7 @@ class CertificateKNLive extends Component
         $this->spec_shell = '< 10.00 %';
         $this->spec_kn_moisture = '< 8.00 %';
         $this->coa_user = $this->EmpName;
-        $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
-        $this->coa_lot = 'QAC' . $this->thaiYear;
+
     }
 
     public function saveCoaKN()

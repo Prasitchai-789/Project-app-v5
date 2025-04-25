@@ -117,6 +117,9 @@ class CertificateLive extends Component
         }
 
         $this->thaiYear = now()->year + 543;
+
+        $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
+        $this->coa_lot = 'QAC' . $this->thaiYear;
     }
 
     public function SelectedDate()
@@ -163,8 +166,7 @@ class CertificateLive extends Component
         $this->spec_IV = '50 - 55 %';
         $this->spec_dobi = '> 2.00';
         $this->coa_user = $this->EmpName;
-        $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
-        $this->coa_lot = 'QAC' . $this->thaiYear;
+
     }
 
     public function saveCoaCPO()
