@@ -48,6 +48,7 @@ class CertificateLive extends Component
     public $EmpName;
     public $certificate;
     public $approveId;
+    public $EmpID;
     public $search = '';
 
     public function openModal()
@@ -84,6 +85,7 @@ class CertificateLive extends Component
             ->first();
         if ($employees) {
             $this->EmpName = $employees->EmpName;
+            $this->EmpID = $employees->EmpID;
         } else {
             $this->EmpName = null;
         }
@@ -153,7 +155,7 @@ class CertificateLive extends Component
             $validatedData['spec_IV'] = $this->spec_IV;
             $validatedData['spec_dobi'] = $this->spec_dobi;
             $validatedData['SOPID'] = $this->SOPID;
-            $validatedData['coa_user'] = $this->EmpName;
+            $validatedData['coa_user'] = $this->EmpID;
             $validatedData['status'] = $this->status;
 
 
@@ -228,7 +230,7 @@ class CertificateLive extends Component
             $validatedData['spec_IV'] = $this->spec_IV;
             $validatedData['spec_dobi'] = $this->spec_dobi;
             $validatedData['SOPID'] = $this->SOPID;
-            $validatedData['coa_user'] = $this->EmpName;
+            $validatedData['coa_user'] = $this->EmpID;
 
             $certificate = Certificate::find($this->updateId);
             $certificate->update($validatedData);
@@ -322,14 +324,15 @@ class CertificateLive extends Component
         }
 
         $certificate = Certificate::find($id);
+        $signatureId = $certificate->coa_user;
 
-        if ($employeeId == 1149 ) {
+        if ($signatureId == 1149 ) {
             $signature = '/images/signature/prasitchai.png';
-        } elseif ($employeeId == 1177 ) {
+        } elseif ($signatureId == 1177 ) {
             $signature = '/images/signature/yapha.png';
-        } elseif ($employeeId == 1183 ) {
+        } elseif ($signatureId == 1183 ) {
             $signature = '/images/signature/sukanya.png';
-        } elseif ($employeeId == 1434 ) {
+        } elseif ($signatureId == 1434 ) {
             $signature = '/images/signature/than.png';
         } else {
             $signature = $certificate->coa_user;
