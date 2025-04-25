@@ -20,7 +20,6 @@ class Employee extends Model
     protected $primaryKey = 'EmpID'; // ระบุชื่อคอลัมน์ที่เป็น Primary Key ของตาราง
     public $timestamps = false; // ปิดการใช้งานคุณสมบัติ timestamps
     protected $fillable = [
-        'EmpID',
         'IDCardNumber',
         'EmpCode',
         'EmpTitle',
