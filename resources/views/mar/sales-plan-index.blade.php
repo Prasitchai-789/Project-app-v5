@@ -195,7 +195,7 @@
         const sigDims = signatureImage.scale(0.15);
 
          // 🔹 โหลดภาพลายเซ็น
-         const signatureUser = await fetch(COAData.coa_user).then(res => res.arrayBuffer());
+         const signatureUser = await fetch('/images/signature/fan.png').then(res => res.arrayBuffer());
         const signatureImageUser = await pdfDoc.embedPng(signatureUser);
         // 🔹 กำหนดขนาดภาพและวาดลงในหน้า PDF
         const sigDimsUser = signatureImageUser.scale(0.25);
