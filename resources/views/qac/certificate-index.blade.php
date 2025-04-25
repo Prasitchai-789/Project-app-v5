@@ -69,7 +69,7 @@
          const signatureUser = await fetch(COAData.coa_user).then(res => res.arrayBuffer());
         const signatureImageUser = await pdfDoc.embedPng(signatureUser);
         // 🔹 กำหนดขนาดภาพและวาดลงในหน้า PDF
-        const sigDimsUser = signatureImageUser.scale(0.15);
+        const sigDimsUser = signatureImageUser.scale(0.10);
 
         const thaiFontBytes = await fetch('https://script-app.github.io/font/THSarabunNew.ttf').then(res => res.arrayBuffer());
         const thaiFont = await pdfDoc.embedFont(thaiFontBytes);
