@@ -453,7 +453,8 @@ class SalesPlanLive extends Component
             $employeeId = null;
         }
 
-        $certificate = Certificate::find($id);
+        $certificate = Certificate::where('SOPID', $id)->first();
+      
         $signatureId = $certificate->coa_user;
 
         if ($signatureId == 1149 ) {
