@@ -249,9 +249,21 @@
 
             <form wire:submit.prevent="{{ $edit ? 'updateCoaCPO' : 'saveCoaCPO' }}" id="formAddCoaCPO">
                 <div class="grid grid-cols-1 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
+                    @if ($edit == true)
                     <div>
                         <h1 class="mb-2 text-lg font-bold md:grid-cols-1 font-anuphan">แผนการโหลดสินค้า</h1>
-                        <h3 class="pl-4 mb-1 font-semibold text-blue-900">ประเภทสินค้า : {{ $salesPlan->GoodName ??
+                        <h3 class="pl-4 mb-1 font-semibold text-blue-900">ประเภทสินค้า : {{ $good_name  ??
+                            ''}}</h3>
+
+                        <h3 class="pl-4 mb-1 font-semibold text-blue-900">ลูกค้า : {{ $cust_name
+                            ?? '' }}</h3>
+                        <h3 class="pl-4 mb-1 font-semibold text-blue-900">ทะเบียนรถ : {{ $car_number ??
+                            ''}}</h3>
+                    </div>
+                    @elseif($edit == false)
+                    <div>
+                        <h1 class="mb-2 text-lg font-bold md:grid-cols-1 font-anuphan">แผนการโหลดสินค้า</h1>
+                        <h3 class="pl-4 mb-1 font-semibold text-blue-900">ประเภทสินค้า : {{ $salesPlan->GoodName  ??
                             ''}}</h3>
 
                         <h3 class="pl-4 mb-1 font-semibold text-blue-900">ลูกค้า : {{ $salesPlan->emCust->CustName
@@ -259,6 +271,7 @@
                         <h3 class="pl-4 mb-1 font-semibold text-blue-900">ทะเบียนรถ : {{ $salesPlan->NumberCar ??
                             ''}}</h3>
                     </div>
+                    @endif
                 </div>
 
                 <hr>

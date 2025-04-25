@@ -51,6 +51,9 @@ class CertificateLive extends Component
     public $EmpID;
     public $formattedNumber;
     public $thaiYear;
+    public $good_name;
+    public $cust_name;
+    public $car_number;
     public $search = '';
 
     public function openModal()
@@ -237,6 +240,9 @@ class CertificateLive extends Component
         $this->spec_IV = $this->certificate->spec_IV;
         $this->spec_dobi = $this->certificate->spec_dobi;
         $this->coa_user = $this->certificate->coa_user;
+        $this->good_name = $this->certificate->soPlan->GoodName;
+        $this->cust_name = $this->certificate->soPlan->emCust->CustName;
+        $this->car_number = $this->certificate->soPlan->NumberCar;
     }
 
     public function updateCoaCPO()

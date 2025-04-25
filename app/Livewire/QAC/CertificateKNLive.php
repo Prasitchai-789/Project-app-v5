@@ -47,6 +47,9 @@ class CertificateKNLive extends Component
     public $EmpID;
     public $formattedNumber;
     public $thaiYear;
+    public $good_name;
+    public $cust_name;
+    public $car_number;
     public $search = '';
 
     public function openModal()
@@ -221,6 +224,9 @@ class CertificateKNLive extends Component
         $this->spec_shell = $this->certificate->spec_shell;
         $this->spec_kn_moisture = $this->certificate->spec_kn_moisture;
         $this->coa_user = $this->certificate->coa_user;
+        $this->good_name = $this->certificate->soPlan->GoodName;
+        $this->cust_name = $this->certificate->soPlan->emCust->CustName;
+        $this->car_number = $this->certificate->soPlan->NumberCar;
     }
 
     public function updateCoaKN()
