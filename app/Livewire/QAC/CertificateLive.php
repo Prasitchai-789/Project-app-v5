@@ -141,7 +141,7 @@ class CertificateLive extends Component
             ->paginate(10);
 
         $certificates = Certificate::whereDate('created_at', $this->selectedDate)
-            ->whereIn('SOPID', SalesPlan::where('GoodID', '2147')->pluck('SOPID'))
+            ->whereIn('SOPID', SalesPlan::where('GoodID', '2147')->whereYear('SOPDate', now()->year)->pluck('SOPID'))
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
