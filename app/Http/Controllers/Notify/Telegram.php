@@ -215,4 +215,15 @@ class Telegram extends Controller
             'text' => $message,
         ]);
     }
+
+    public function sendToTelegramCOA($message)
+    {
+        $telegram = new Api('7758595144:AAFbgkQ3LyyP3QdLZeszsxfbrpOBttdswug');
+        $chatId =  -4549872150;
+
+        $telegram->sendMessage([
+            'chat_id' => $chatId,
+            'text' => $message,
+        ]);
+    }
 }

@@ -29,6 +29,7 @@ use App\Http\Controllers\ACC\PurchasePriceController;
 use App\Http\Controllers\Dashboard\ReportAllController;
 use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
+use App\Http\Controllers\Dashboard\RecordController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
 use App\Http\Controllers\PUR\StockCardController;
 use App\Http\Controllers\QMR\DocumentActionRequestController;
@@ -136,6 +137,7 @@ Route::group(['middleware' => ['auth', 'role:developer|GM']], function () {
     Route::get('/graph-total-palm', [GraphTotalPalmController::class, 'graphTotalPalm'])->name('graph-total-palm');
     Route::get('/report-all', [ReportAllController::class, 'reportAll'])->name('report-all');
     Route::get('/test', [DataTableController::class, 'test'])->name('test');
+    Route::get('/stock/record', [RecordController::class, 'stockRecordForm'])->name('stock.record');
 });
 
 //-------- QMR ------//

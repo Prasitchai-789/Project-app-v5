@@ -10,6 +10,7 @@ use Livewire\WithPagination;
 use App\Models\MAR\SalesPlan;
 use App\Models\QAC\Certificate;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Notify\Telegram;
 
 class CertificateKNLive extends Component
 {
@@ -318,11 +319,25 @@ class CertificateKNLive extends Component
     public function rejectCOA()
     {
         $certificate = Certificate::find($this->approveId);
+        
         if ($certificate) {
             $certificate->update([
                 'status' => 'C',
                 'coa_mgr' => Auth::user()->name,
             ]);
+            $message = "แจ้ง COA" .
+                "\n" . "🙎‍♂️ :"  . $certificate->coa_number .
+                "\n" . "📦 :"  . $certificate->soPlan->GoodName .
+                "\n" . "🚍 : "  . $certificate->soPlan->NumberCar .
+                "\n" . "🌐 : " . "http://isanpalm.dyndns.info:8000/";
+
+            event(new PusherCOA([
+                // 'title' => "COA Approved",
+                'text' => "COA Approved",
+            ]));
+
+            $Telegram = new Telegram();
+            $Telegram->sendToTelegramCOA($message);
 
             session()->flash('message', 'Car Request Rejected Successfully.');
         } else {
