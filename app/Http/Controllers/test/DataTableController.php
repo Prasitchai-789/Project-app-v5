@@ -16,4 +16,9 @@ class DataTableController extends Controller
     {
         return view('test.employee-table-index');
     }
+
+    public function test()
+    {
+        return view('test.employee-table-index');
+    }
 }

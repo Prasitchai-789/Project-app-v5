@@ -16,4 +16,14 @@ class CertificateController extends Controller
     {
         return view('qac.certificate-kn-index');
     }
+
+    public function FfbCalculator()
+    {
+        return view('qac.ffa-calculator-index');
+    }
+
+    public function oilMoistureCalculator()
+    {
+        return view('qac.oil-moisture-calculator-index');
+    }
 }

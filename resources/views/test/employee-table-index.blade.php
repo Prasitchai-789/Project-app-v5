@@ -8,7 +8,8 @@
 
 @section('content')
 
-<livewire:test.employee-table/>
+<livewire:qac.ffa-calculator-live/>
+<livewire:qac.oil-moisture-calculator-live/>
 
 @endsection
 

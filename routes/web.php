@@ -135,6 +135,7 @@ Route::group(['middleware' => ['auth', 'role:developer|GM']], function () {
     Route::get('/table-palm', [TableTotalPalmController::class, 'tableTotalPalm'])->name('table-palm');
     Route::get('/graph-total-palm', [GraphTotalPalmController::class, 'graphTotalPalm'])->name('graph-total-palm');
     Route::get('/report-all', [ReportAllController::class, 'reportAll'])->name('report-all');
+    Route::get('/test', [DataTableController::class, 'test'])->name('test');
 });
 
 //-------- QMR ------//
@@ -170,5 +171,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
 Route::group(['middleware' => ['auth', 'role:developer|admin|admin-QAC|user-QAC']], function () {
     Route::get('/certificate', [CertificateController::class, 'Certificate'])->name('certificate');
     Route::get('/certificate/kn', [CertificateController::class, 'CertificateKN'])->name('certificate.kn');
+    Route::get('/oil/calculator', [CertificateController::class, 'oilMoistureCalculator'])->name('oil.calculator');
+    Route::get('/ffb/calculator', [CertificateController::class, 'FfbCalculator'])->name('ffb.calculator');
 
 });
