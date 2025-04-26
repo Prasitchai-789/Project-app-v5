@@ -255,4 +255,34 @@ class LeaveRequestList extends Component
             session()->flash('error', 'Computer not found.');
         }
     }
+
+    public function generatePDF($id)
+    {
+        $this->leaveId = $id;
+        $leaveRequest = LeaveRequest::where('DocLeaveID', $id)->first();
+        if ($leaveRequest) {
+            $empID = $leaveRequest->EmpID;
+            $typeDayOffID = $leaveRequest->TypeDayOffID;
+        } else {
+            session()->flash('error', 'Car Request not found.');
+        }
+
+        $employee = Employee::where('EmpID', $empID)->first();
+        $typeDayOff = WebappTypeDayOff::where('TypeDayOffID', $typeDayOffID)->first();
+        $leaveData = [
+            'EmpName' => $employee->empTitle->EmpTitleName.$employee->EmpName,
+            'Position' => $employee->Position,
+            'DeptName' => $employee->webDept->DeptName,
+            'DocText' => $this->DocText,
+            'TypeDayOffID' => $typeDayOff->TypeDayOffName,
+            'mgr' => 'ผู้จัดการฝ่ายทรัพยากรบุคคล',
+            'TotalLeave' => $this->TotalLeave,
+            'DateStart' => $this->DateStart,
+            'DateEnd' => $this->DateEnd
+        ];
+        $this->dispatch(
+            'modifyPdfLeave',
+            leaveData: $leaveData
+        );
+    }
 }

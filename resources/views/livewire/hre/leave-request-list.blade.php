@@ -155,12 +155,16 @@
                         <td class="px-6 py-3 text-sm text-center whitespace-nowrap">
                             <a href="javascript:void(0)" wire:click='confirmEdit({{ $request->DocLeaveID }})'>
                                 <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
-                                    style="font-size: 16px; vertical-align: middle;"></i>
+                                    style="font-size: 18px; vertical-align: middle;"></i>
+                            </a>
+                            <a href="javascript:void(0)" wire:click='generatePDF({{ $request->DocLeaveID }})'>
+                                <i class="me-4 fa-solid fa-file-pdf text-primary hover:text-blue-700 hover:scale-110"
+                                    style="font-size: 18px; vertical-align: middle;"></i>
                             </a>
                             @can('delete user')
                             <a href="javascript:void(0)" wire:click='confirmDelete({{ $request->DocLeaveID }})'>
                                 <i class="fa-regular fa-trash-can text-danger hover:text-red-700 hover:scale-110"
-                                    style="font-size: 16px; vertical-align: middle;"></i>
+                                    style="font-size: 18px; vertical-align: middle;"></i>
                             </a>
                             @endcan
                         </td>
