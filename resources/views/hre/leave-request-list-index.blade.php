@@ -85,7 +85,7 @@
         drawText(leaveData.DocText, 170, 555);
         drawText(formatThaiDate(leaveData.DateStart), 105, 535);
         drawText(formatThaiDate(leaveData.DateEnd), 260, 535);
-        drawText(leaveData.TotalLeave, 465, 535);
+       
         drawText(leaveData.EmpName, 270, 405);
 
         const pdfBytes = await pdfDoc.save();

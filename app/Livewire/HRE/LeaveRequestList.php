@@ -259,10 +259,13 @@ class LeaveRequestList extends Component
     public function generatePDF($id)
     {
         $this->leaveId = $id;
-        $leaveRequest = LeaveRequest::where('DocLeaveID', $id)->first();
-        if ($leaveRequest) {
-            $empID = $leaveRequest->EmpID;
-            $typeDayOffID = $leaveRequest->TypeDayOffID;
+        $leave = LeaveRequest::where('DocLeaveID', $id)->first();
+        if ($leave) {
+            $empID = $leave->EmpID;
+            $typeDayOffID = $leave->TypeDayOffID;
+            $TotalLeave = $leave->TotalLeave;
+            $DateStart = $leave->DateStart;
+            $DateEnd = $leave->DateEnd;
         } else {
             session()->flash('error', 'Car Request not found.');
         }
@@ -273,13 +276,14 @@ class LeaveRequestList extends Component
             'EmpName' => $employee->empTitle->EmpTitleName.$employee->EmpName,
             'Position' => $employee->Position,
             'DeptName' => $employee->webDept->DeptName,
-            'DocText' => $this->DocText,
             'TypeDayOffID' => $typeDayOff->TypeDayOffName,
             'mgr' => 'ผู้จัดการฝ่ายทรัพยากรบุคคล',
-            'TotalLeave' => $this->TotalLeave,
-            'DateStart' => $this->DateStart,
-            'DateEnd' => $this->DateEnd
+            'DocText' => $leave->DocText,
+            'DateStart' => $DateStart,
+            'DateEnd' => $DateEnd,
+            'TotalLeave' => $TotalLeave,
         ];
+
         $this->dispatch(
             'modifyPdfLeave',
             leaveData: $leaveData
