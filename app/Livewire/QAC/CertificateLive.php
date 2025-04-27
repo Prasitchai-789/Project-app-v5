@@ -384,7 +384,7 @@ class CertificateLive extends Component
         } elseif ($signatureId == 1434) {
             $signature = '/images/signature/than.png';
         } else {
-            $signature =  '';
+            $signature = '/images/signature/sukanya.png';
         }
 
 

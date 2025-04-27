@@ -9,7 +9,6 @@
 @section('content')
 
 <livewire:qac.certificate-live />
-<button onclick="flattenForm()">Flatten PDF Form</button>
 
 <div id="loading" class="font-prompt"
     style="display: none ; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0, 0, 0, 0.7); color: white; padding: 15px 20px; border-radius: 15px; font-size: 16px; font-weight: bold;">
@@ -31,15 +30,15 @@
 
 <script>
     window.addEventListener('modifyPdfCOA', function(event) {
-        modifyPdf(event.detail.COAData);
+        modifyPdfCOP(event.detail.COAData);
     });
 
 
     const { degrees, PDFDocument, rgb, StandardFonts } = PDFLib;
 
-    async function modifyPdf(COAData) {
+    async function modifyPdfCOP(COAData) {
         const loadingElement = document.getElementById("loading");
-        loadingElement.style.display = "block"; // แสดง Loading
+        loadingElement.style.display = "block";
 
             function formatThaiDate(dateString) {
             const date = new Date(dateString);
@@ -78,13 +77,8 @@
         const thaiFontBytes = await fetch('https://script-app.github.io/font/THSarabunNew.ttf').then(res => res.arrayBuffer());
         const thaiFont = await pdfDoc.embedFont(thaiFontBytes);
 
-
-
         const firstPage = pdfDoc.getPages()[0];
         const { width, height } = firstPage.getSize();
-
-
-
 
         function drawText(text, x, y, size = 14) {
             if (text) {
@@ -118,7 +112,6 @@
         });
         drawText(COAData.Date, 175, 209);
         drawText(COAData.Date, 425, 209);
-        firstPage.getCheckBox('Check Box3').check();
 
         const pdfBytes = await pdfDoc.save();
         download(pdfBytes, fileName, "application/pdf");
