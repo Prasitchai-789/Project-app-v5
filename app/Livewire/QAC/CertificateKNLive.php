@@ -180,6 +180,9 @@ class CertificateKNLive extends Component
             $validatedData['coa_user'] = $this->EmpID;
             $validatedData['status'] = $this->status;
 
+            $dateSO = SalesPlan::find($this->SOPID);
+            $validatedData['date_coa'] = $dateSO->SOPDate;
+
 
             Certificate::create($validatedData);
 
@@ -219,6 +222,7 @@ class CertificateKNLive extends Component
         $this->updateId = $id;
         $this->certificate = Certificate::find($id);
         $this->SOPID = $this->certificate->SOPID;
+        $this->date_coa = $this->certificate->date_coa;
         $this->coa_number = $this->certificate->coa_number;
         $this->coa_lot = $this->certificate->coa_lot;
         $this->coa_tank = $this->certificate->coa_tank;
@@ -244,6 +248,7 @@ class CertificateKNLive extends Component
                     'result_kn_moisture' => 'required',
                 ]
             );
+            $validatedData['date_coa'] = $this->date_coa;
             $validatedData['spec_shell'] = $this->spec_shell;
             $validatedData['spec_kn_moisture'] = $this->spec_kn_moisture;
             $validatedData['SOPID'] = $this->SOPID;
@@ -319,7 +324,7 @@ class CertificateKNLive extends Component
     public function rejectCOA()
     {
         $certificate = Certificate::find($this->approveId);
-        
+
         if ($certificate) {
             $certificate->update([
                 'status' => 'C',
@@ -413,13 +418,15 @@ class CertificateKNLive extends Component
             $signature = '/images/signature/sukanya.png';
         } elseif ($signatureId == 1434) {
             $signature = '/images/signature/than.png';
+        } elseif ($signatureId == 1476) {
+            $signature = '/images/signature/veerayut.png';
         } else {
             $signature =  '';
         }
 
 
         $COAData = [
-            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
             'customer' => $certificate->soPlan->emCust->CustName ?? '',
             'product' => $certificate->soPlan->GoodName ?? '',
             'car_number' => $certificate->soPlan->NumberCar ?? '',

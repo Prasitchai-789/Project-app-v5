@@ -191,15 +191,18 @@ class CertificateLive extends Component
             $validatedData['SOPID'] = $this->SOPID;
             $validatedData['coa_user'] = $this->EmpID;
             $validatedData['status'] = $this->status;
-
-
-            Certificate::create($validatedData);
+            $dateSO = SalesPlan::find($this->SOPID);
+            $validatedData['date_coa'] = $dateSO->SOPDate;
 
             SalesPlan::where('SOPID', $this->SOPID)->update(
                 [
                     'Status_coa' => 'W',
                 ]
             );
+
+            Certificate::create($validatedData);
+
+
 
             $this->dispatch(
                 'alert',
@@ -231,6 +234,7 @@ class CertificateLive extends Component
         $this->updateId = $id;
         $this->certificate = Certificate::find($id);
         $this->SOPID = $this->certificate->SOPID;
+        $this->date_coa = $this->certificate->date_coa;
         $this->coa_number = $this->certificate->coa_number;
         $this->coa_lot = $this->certificate->coa_lot;
         $this->coa_tank = $this->certificate->coa_tank;
@@ -262,6 +266,7 @@ class CertificateLive extends Component
                     'result_dobi' => 'required',
                 ]
             );
+            $validatedData['date_coa'] = $this->date_coa;
             $validatedData['spec_FFA'] = $this->spec_FFA;
             $validatedData['spec_moisture'] = $this->spec_moisture;
             $validatedData['spec_IV'] = $this->spec_IV;
@@ -383,13 +388,15 @@ class CertificateLive extends Component
             $signature = '/images/signature/sukanya.png';
         } elseif ($signatureId == 1434) {
             $signature = '/images/signature/than.png';
+        } elseif ($signatureId == 1476) {
+            $signature = '/images/signature/veerayut.png';
         } else {
             $signature = '/images/signature/sukanya.png';
         }
 
 
         $COAData = [
-            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
             'customer' => $certificate->soPlan->emCust->CustName ?? '',
             'product' => $certificate->soPlan->GoodName ?? '',
             'car_number' => $certificate->soPlan->NumberCar ?? '',
