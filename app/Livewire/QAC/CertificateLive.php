@@ -161,6 +161,11 @@ class CertificateLive extends Component
     public function addCoaCPO($id)
     {
         $this->showModal = true;
+        $this->edit = false;
+        $this->salesPlan = SalesPlan::where('SOPID', $id)->first();
+        $this->good_name = $this->salesPlan->GoodName;
+        $this->cust_name = $this->salesPlan->emCust->CustName;
+        $this->car_number = $this->salesPlan->NumberCar;
         $this->SOPID = $id;
         $this->spec_FFA = '< 5.00 %';
         $this->spec_moisture = '< 0.50 %';

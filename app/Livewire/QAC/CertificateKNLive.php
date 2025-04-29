@@ -155,6 +155,11 @@ class CertificateKNLive extends Component
     public function addCoaKN($id)
     {
         $this->showModal = true;
+        $this->edit = false;
+        $this->salesPlan = SalesPlan::where('SOPID', $id)->first();
+        $this->good_name = $this->salesPlan->GoodName;
+        $this->cust_name = $this->salesPlan->emCust->CustName;
+        $this->car_number = $this->salesPlan->NumberCar;
         $this->SOPID = $id;
         $this->spec_shell = '< 10.00 %';
         $this->spec_kn_moisture = '< 8.00 %';
