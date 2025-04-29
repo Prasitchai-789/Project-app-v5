@@ -472,7 +472,7 @@ class SalesPlanLive extends Component
         }
 
         $COAData = [
-            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
             'customer' => $certificate->soPlan->emCust->CustName ?? '',
             'product' => $certificate->soPlan->GoodName ?? '',
             'car_number' => $certificate->soPlan->NumberCar ?? '',
@@ -517,7 +517,7 @@ class SalesPlanLive extends Component
         }
 
         $COAData = [
-            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
             'customer' => $certificate->soPlan->Recipient ?? '',
             'product' => $certificate->soPlan->GoodName ?? '',
             'car_number' => $certificate->soPlan->NumberCar ?? '',
@@ -566,7 +566,7 @@ class SalesPlanLive extends Component
         }
 
         $COAData = [
-            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
             'customer' => $certificate->soPlan->emCust->CustName ?? '',
             'product' => $certificate->soPlan->GoodName ?? '',
             'car_number' => $certificate->soPlan->NumberCar ?? '',
@@ -609,7 +609,7 @@ class SalesPlanLive extends Component
         }
 
         $COAData = [
-            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
             'customer' => $certificate->soPlan->Recipient ?? '',
             'product' => $certificate->soPlan->GoodName ?? '',
             'car_number' => $certificate->soPlan->NumberCar ?? '',
@@ -656,7 +656,7 @@ class SalesPlanLive extends Component
 
 
         $COAData = [
-            'Date' => Carbon::parse($certificate->created_at)->locale('th')->translatedFormat('j F Y'),
+            'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
             'customer' => $certificate->soPlan->emCust->CustName ?? '',
             'product' => $certificate->soPlan->GoodName ?? '',
             'car_number' => $certificate->soPlan->NumberCar ?? '',
