@@ -160,6 +160,7 @@ class CertificateLive extends Component
 
     public function addCoaCPO($id)
     {
+        $this->mount();
         $this->showModal = true;
         $this->edit = false;
         $this->salesPlan = SalesPlan::where('SOPID', $id)->first();
