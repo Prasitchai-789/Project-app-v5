@@ -141,9 +141,9 @@ class CertificateKNLive extends Component
             ->paginate(10);
 
 
-        $certificateKNs = Certificate::whereDate('created_at', $this->selectedDate)
+        $certificateKNs = Certificate::whereDate('date_coa', $this->selectedDate)
             ->whereIn('SOPID', SalesPlan::where('GoodID', '2152')->pluck('SOPID'))
-            ->orderBy('created_at', 'desc')
+            ->orderBy('date_coa', 'desc')
             ->paginate(10);
 
         return view('livewire.qac.certificate-kn-live', [

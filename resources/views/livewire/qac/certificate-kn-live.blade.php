@@ -136,7 +136,7 @@
                             <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
                                 <td class="p-2 text-center border">
                                     {{
-                                    \Carbon\Carbon::parse($certificateKN->created_at)->locale('th')->translatedFormat('d/m/Y')
+                                    \Carbon\Carbon::parse($certificateKN->date_coa)->locale('th')->translatedFormat('d/m/Y')
                                     }}
                                 </td>
                                 <td class="p-2 pl-4 text-center border">
