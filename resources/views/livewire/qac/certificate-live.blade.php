@@ -239,7 +239,7 @@
                     @if ($edit == true)
                     <div>
                         <h1 class="mb-2 text-lg font-bold md:grid-cols-1 font-anuphan">แผนการโหลดสินค้า</h1>
-                        <h3 class="pl-4 mb-1 font-semibold text-blue-900">ประเภทสินค้า : {{ $good_name  ??
+                        <h3 class="pl-4 mb-1 font-semibold text-blue-900">ประเภทสินค้า : {{ $good_name ??
                             ''}}</h3>
 
                         <h3 class="pl-4 mb-1 font-semibold text-blue-900">ลูกค้า : {{ $cust_name
@@ -250,7 +250,7 @@
                     @elseif($edit == false)
                     <div>
                         <h1 class="mb-2 text-lg font-bold md:grid-cols-1 font-anuphan">แผนการโหลดสินค้า</h1>
-                        <h3 class="pl-4 mb-1 font-semibold text-blue-900">ประเภทสินค้า : {{ $good_name  ??
+                        <h3 class="pl-4 mb-1 font-semibold text-blue-900">ประเภทสินค้า : {{ $good_name ??
                             ''}}</h3>
 
                         <h3 class="pl-4 mb-1 font-semibold text-blue-900">ลูกค้า : {{ $cust_name

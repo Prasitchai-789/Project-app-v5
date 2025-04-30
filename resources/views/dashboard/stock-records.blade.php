@@ -5,7 +5,6 @@
 
 @section('content')
 
-<livewire:dashboard.stock-record-form />
 <livewire:dashboard.stock-record-list />
 
 @endsection

@@ -78,8 +78,6 @@ var options = {
         },
     },
     yaxis: {
-        min: 5,
-        max: 7,
         labels: {
             formatter: function (val) {
                 return val !== null

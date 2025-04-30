@@ -422,14 +422,5 @@ class CertificateLive extends Component
         );
     }
 
-    public function addCoaKN($id)
-    {
-        $this->showModal = true;
-        $this->SOPID = $id;
-        $this->spec_FFA = '< 5.00 %';
-        $this->spec_moisture = '< 0.50 %';
-        $this->spec_IV = '50 - 55 %';
-        $this->spec_dobi = '> 2.00';
-        $this->coa_user = $this->EmpName;
-    }
+  
 }
