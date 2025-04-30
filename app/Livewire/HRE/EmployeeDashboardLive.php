@@ -4,6 +4,7 @@ namespace App\Livewire\HRE;
 
 use Livewire\Component;
 use App\Models\HRE\Employee;
+use Illuminate\Support\Facades\DB;
 
 class EmployeeDashboardLive extends Component
 {
@@ -107,6 +108,36 @@ class EmployeeDashboardLive extends Component
             $dataDept[] = $deptSummary->where('DeptID', $deptID)->first()->total ?? 0;
         }
 
+        $ageSummary = Employee::selectRaw("
+        FLOOR(DATEDIFF(DAY, BirthDay, GETDATE()) / 365.25) AS age,
+        COUNT(*) as total")
+            ->where('Status', '1')
+            ->where('Company', 'ISP')
+            ->groupBy(DB::raw("FLOOR(DATEDIFF(DAY, BirthDay, GETDATE()) / 365.25)"))
+            ->get();
+
+
+        $ageRanges = [
+            'ต่ำกว่า 20' => [0, 19],
+            '20-29' => [20, 29],
+            '30-39' => [30, 39],
+            '40-49' => [40, 49],
+            '50-59' => [50, 59],
+            '60 ขึ้นไป' => [60, 150],
+        ];
+
+        $ageChartCategories = array_keys($ageRanges);
+        $ageChartData = array_fill_keys($ageChartCategories, 0);
+
+        foreach ($ageSummary as $row) {
+            foreach ($ageRanges as $label => $range) {
+                if ($row->age >= $range[0] && $row->age <= $range[1]) {
+                    $ageChartData[$label] += $row->total;
+                    break;
+                }
+            }
+        }
+        
         return view('livewire.hre.employee-dashboard-live', [
             'averagePrices' => $eduSummary,
             'categories' => $categories,
@@ -117,6 +148,8 @@ class EmployeeDashboardLive extends Component
             'ispSummary' => $ispSummary,
             'manSummary' => $manSummary,
             'womanSummary' => $womanSummary,
+            'ageChartCategories' => $ageChartCategories,
+            'ageChartData' => array_values($ageChartData),
         ]);
     }
 }

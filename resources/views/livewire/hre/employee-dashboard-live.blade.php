@@ -75,6 +75,15 @@
         </div>
     </div>
 
+     <!-- กราฟอายุ -->
+     <div class="p-4 mb-6 shadow-md card rounded-2xl">
+        <div class="p-4">
+            <h5 class="text-lg font-semibold font-prompt text-default-700">
+                ช่วงอายุพนักงาน
+            </h5>
+            <div id="graph-age" class="apex-charts" dir="ltr"></div>
+        </div>
+    </div>
 </div>
 <script>
     const categories = @json($categories);
@@ -82,4 +91,6 @@
     const dataUser = @json($dataUser);
     const categoriesDept = @json($categoriesDept);
     const dataDept = @json($dataDept);
+    const ageChartCategories = @json($ageChartCategories);
+    const ageChartData = @json($ageChartData);
 </script>
