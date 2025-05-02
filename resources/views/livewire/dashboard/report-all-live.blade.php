@@ -103,12 +103,14 @@
 
                 <div class="flex items-center justify-between mb-4">
                     <div class="mx-6 text-center">
-                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan">{{ $startTime ? \Carbon\Carbon::parse($startTime)->format('H:i') : '-' }} น.</span></p>
+                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan">{{
+                                $startTime ? \Carbon\Carbon::parse($startTime)->format('H:i') : '-' }} น.</span></p>
                         <p class="text-sm text-default-500 font-anuphan">เริ่มงาน</p>
                     </div>
                     <div class="w-[1px] h-8 bg-default-400"></div>
                     <div class="mx-6 text-center">
-                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan"> {{ $formattedTime }}</span></p>
+                        <p class="text-xl font-medium font-bold text-default-900"><span class="text-sm font-anuphan"> {{
+                                $formattedTime }}</span></p>
                         <p class="text-sm text-default-500 font-anuphan">ชั่วโมงการทำงาน</p>
                     </div>
                 </div>
@@ -138,19 +140,22 @@
                     <h5 class="truncate card-title font-prompt">ปริมาณการผลิต</h5>
                 </div>
                 <div class="mb-2">
-                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($sumFFBProcess, 0, '.', ',') }}
+                    <h2 class="text-3xl font-medium text-center text-default-800">{{ number_format($sumFFBProcess, 0,
+                        '.', ',') }}
                         <span class="text-sm">kg.</span>
                     </h2>
                 </div>
 
                 <div class="flex items-center justify-between mb-4">
                     <div class="mx-6 text-center">
-                        <p class="text-xl font-medium font-bold text-blue-700"><span class="text-sm font-anuphan">{{ number_format($avgPickup/1000, 2, '.', ',') }}</span></p>
+                        <p class="text-xl font-medium font-bold text-blue-700"><span class="text-sm font-anuphan">{{
+                                number_format($avgPickup/1000, 2, '.', ',') }}</span></p>
                         <p class="text-sm text-default-500 font-anuphan">ตัน / กะบะ</p>
                     </div>
                     <div class="w-[1px] h-8 bg-default-400"></div>
                     <div class="mx-6 text-center">
-                        <p class="text-xl font-medium font-bold text-red-600"><span class="text-sm font-anuphan"> {{ number_format($yeild7Day, 2, '.', ',') }}</span></p>
+                        <p class="text-xl font-medium font-bold text-red-600"><span class="text-sm font-anuphan"> {{
+                                number_format($yeild7Day, 2, '.', ',') }}</span></p>
                         <p class="text-sm text-default-500 font-anuphan">% Yeild</p>
                     </div>
                 </div>
@@ -170,9 +175,11 @@
         <div class="flex items-start w-full p-2 card">
             <div class="flex w-full ">
                 <div class="flex-1">
-                    <h4 class="p-2 text-lg font-bold text-blue-500 card-title font-anuphan">ข้อมูลการผลิต {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('j F Y')}}</h4>
+                    <h4 class="p-2 text-lg font-bold text-blue-500 card-title font-anuphan">ข้อมูลการผลิต {{
+                        \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('j F Y')}}</h4>
                     <!-- กราฟ -->
-                    <div id="bar_chart" class="w-full p-0 mt-4 mb-0 apex-charts" dir="ltr" style="width: 450px;"></div>
+                    <div id="bar_chart" class="w-full p-0 mt-4 mb-0 apex-charts" dir="ltr" style="width: 300px;">
+                    </div>
                 </div>
 
                 <!-- ตาราง -->
@@ -184,16 +191,20 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="p-0 text-lg font-bold text-right text-gray-600 font-anuphan"> {{ number_format($cpo, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
-                            </tr>
+                            <td class="p-0 text-lg font-bold text-right text-gray-600 font-anuphan"> {{
+                                number_format($cpo, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
+                        </tr>
                         <tr>
-                            <td class="p-0 text-lg font-bold text-right text-gray-600 font-anuphan"> {{ number_format($pkn, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
-                            </tr>
+                            <td class="p-0 text-lg font-bold text-right text-gray-600 font-anuphan"> {{
+                                number_format($pkn, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
+                        </tr>
                         <tr>
-                           <td class="p-0 text-lg font-bold text-right text-gray-600 font-anuphan"> {{ number_format($shell, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
-                            </tr>
+                            <td class="p-0 text-lg font-bold text-right text-gray-600 font-anuphan"> {{
+                                number_format($shell, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
+                        </tr>
                         <tr>
-                           <td class="p-0 text-lg font-bold text-right text-gray-600 font-anuphan"> {{ number_format($efb, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
+                            <td class="p-0 text-lg font-bold text-right text-gray-600 font-anuphan"> {{
+                                number_format($efb, 0, '.', ',') }} <span class="text-sm"> kg.</span></td>
                         </tr>
 
                     </tbody>
@@ -203,21 +214,25 @@
             </div>
         </div>
 
+
         <div class="">
-            <livewire:dashboard.production-report-time-live/>
+            <livewire:dashboard.production-report-time-live />
         </div>
 
         <div class="">
-            <livewire:dashboard.production-report-live/>
+            <livewire:dashboard.production-report-live />
         </div>
 
         <div class="">
-            <livewire:dashboard.production-report-month-live/>
+            <livewire:dashboard.production-report-month-live />
         </div>
+
 
     </div>
 
     <!--end card-->
+
+
 
 </div>
 
