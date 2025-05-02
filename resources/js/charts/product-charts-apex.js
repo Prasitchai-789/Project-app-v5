@@ -2,7 +2,7 @@ import ApexCharts from "apexcharts";
 
 var options = {
     chart: {
-        height: 350,
+        height: 270,
         type: 'bar',
         toolbar: {
             show: false,
@@ -11,6 +11,7 @@ var options = {
     plotOptions: {
         bar: {
             horizontal: true,
+            barHeight: '80%', // ✅ ปรับความหนาแท่งกราฟ (ค่า 0% ถึง 100%)
             dataLabels: {
                 position: 'top', // top, center, bottom
             },
@@ -29,7 +30,7 @@ var options = {
             fontWeight: '500',
             colors: ["#304758"],
         }
-    
+
     },
     series: [{
         data: dataSeries,
@@ -53,7 +54,7 @@ var options = {
     yaxis: {
         labels: {
             style: {
-                fontSize: '20px',  // ✅ ปรับขนาดตัวอักษรของชื่อแท่งกราฟ
+                fontSize: '16px',  // ✅ ปรับขนาดตัวอักษรของชื่อแท่งกราฟ
                 fontFamily: "Anuphan, sans-serif", // ✅ ใช้ฟอนต์ที่ต้องการ
                 fontWeight: '600',
                 colors: ["#304758"], // ✅ ปรับสีของตัวอักษร

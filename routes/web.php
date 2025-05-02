@@ -138,6 +138,7 @@ Route::group(['middleware' => ['auth', 'role:developer|GM']], function () {
     Route::get('/report-all', [ReportAllController::class, 'reportAll'])->name('report-all');
     Route::get('/test', [DataTableController::class, 'test'])->name('test');
     Route::get('/stock/record', [RecordController::class, 'stockRecordForm'])->name('stock.record');
+    Route::get('/dashboard', [RecordController::class, 'dashboard'])->name('dashboard');
 });
 
 //-------- QMR ------//

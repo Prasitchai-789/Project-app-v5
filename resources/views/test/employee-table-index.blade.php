@@ -8,8 +8,7 @@
 
 @section('content')
 
-<livewire:qac.ffa-calculator-live/>
-<livewire:qac.oil-moisture-calculator-live/>
+<livewire:dashboard.production-report-live/>
 
 @endsection
 

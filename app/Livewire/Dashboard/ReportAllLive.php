@@ -4,11 +4,13 @@ namespace App\Livewire\Dashboard;
 
 use Carbon\Carbon;
 use Livewire\Component;
+use App\Models\MAR\SalesPlan;
 use App\Models\PRO\Production;
 use App\Models\WIN\WebappPOInv;
 use App\Models\PRO\CountTrainDT;
 use App\Models\PRO\CountTrainHD;
 use Illuminate\Support\Facades\DB;
+use App\Models\Dashboard\StockRecord;
 
 class ReportAllLive extends Component
 {
@@ -36,6 +38,9 @@ class ReportAllLive extends Component
     public $startTimeInHours;
     public $startTimeInMinutes;
     public $formattedTime;
+    public $lastMonthEndDate;
+    public $yeild7Day = 0;
+    public $avgPickup = 0;
     // public $categories = []; // ข้อมูลวัน
     // public $dataSeries = []; // ข้อมูล products
 
@@ -43,17 +48,84 @@ class ReportAllLive extends Component
     public function render()
     {
         $this->selectedDate = date('Y-m-d');
-        $this->subDate = Carbon::parse($this->selectedDate)->subDay()->format('Y-m-d');
+        $selectedDate = Carbon::parse($this->selectedDate)->subDay()->format('Y-m-d');
+        $startDate = Carbon::parse($selectedDate)->subDays(6); // ย้อนหลัง 6 วัน
+        $startDateFor = Carbon::parse($selectedDate)->subDays(7); // ย้อนหลัง 6 วัน
+        $endDate = Carbon::parse($selectedDate); // วันที่เลือก
+        $subDate = Carbon::parse($this->selectedDate)->subDay()->format('Y-m-d');
+
+        $goodMap = [
+            2147 => 'cpo_total',
+            2152 => 'pkn',
+            2151 => 'shell',
+            2149 => 'efb',
+        ];
+
+
+        foreach ($goodMap as $goodID => $stockField) {
+            $netWei = SalesPlan::whereDate('SOPDate', $selectedDate)
+                ->where('GoodID', $goodID)
+                ->sum('NetWei');
+
+            $stockToday = StockRecord::whereDate('record_date', $selectedDate)
+                ->value($stockField);
+
+            $stockYesterday = StockRecord::whereDate('record_date', $subDate)
+                ->value($stockField);
+
+            $production = $netWei + ($stockToday ?? 0) - ($stockYesterday ?? 0);
+
+            $productionSummaries[] = [
+                'GoodID' => $goodID,
+                'NetWei' => $netWei,
+                'StockToday' => $stockToday ?? 0,
+                'StockYesterday' => $stockYesterday ?? 0,
+                'Production' => $production,
+            ];
+        }
+
+        $productionSummary7Days = [];
+
+        foreach ($goodMap as $goodID => $stockField) {
+            $netWei = SalesPlan::whereBetween('SOPDate', [$startDate, $endDate])
+                ->where('GoodID', $goodID)
+                ->sum('NetWei');
+
+            $stockToday = StockRecord::whereDate('record_date', $selectedDate)
+                ->value($stockField);
+
+            $stockYesterday = StockRecord::whereDate('record_date', $startDateFor)
+                ->value($stockField);
+
+            $production = $netWei + ($stockToday ?? 0) - ($stockYesterday ?? 0);
+
+            $FFBGoodQty = Production::whereBetween('Date', [$startDate, $endDate])
+                ->sum('FFBGoodQty') * 1000 ;
+
+            $yeild =  (($netWei + ($stockToday ?? 0) - ($stockYesterday ?? 0)) /$FFBGoodQty);
+
+            $productionSummary7Days[] = [
+                'GoodID' => $goodID,
+                'NetWei' => $netWei,
+                'StockToday' => $stockToday ?? 0,
+                'StockYesterday' => $stockYesterday ?? 0,
+                'Production' => $production,
+                'FFBGoodQty' => $FFBGoodQty,
+                'Yeild' => $yeild,
+            ];
+        }
+
+
         $dailySums = WebappPOInv::selectRaw("CONVERT(DATE, DocuDate) as DocuDate, SUM(GoodNet) as total")
             ->groupBy(DB::raw("CONVERT(DATE, DocuDate)"))
             ->get();
         // ค่าผลรวมที่มากที่สุด
         $maxGoodNet = $dailySums->max('total');
 
-
-        // หาวันที่ที่มีค่าผลรวมมากที่สุด
-        // $maxDate = $dailySums->where('total', $maxGoodNet)->pluck('DocuDate');
-        // dd($maxDate);
+        $this->lastMonthEndDate = Carbon::parse($this->selectedDate)
+        ->subMonth()
+        ->endOfMonth()
+        ->format('Y-m-d');
 
         $webappPOInvQuery = WebappPOInv::whereDate('DocuDate', $this->selectedDate)->get();
 
@@ -126,19 +198,19 @@ class ReportAllLive extends Component
         $shiftCSum = Production::whereBetween('Date', [$dateStart, $dateEnd])->sum('Shift3') ?? 0;
 
         $sumPickup7 = $shiftASum + $shiftBSum + $shiftCSum;
-        $avgPickup = ($sumFFBGood7 / $sumPickup7)*1000;
+        $this->avgPickup = ($sumFFBGood7 / $sumPickup7)*1000;
 
-        $this->sumFFBProcess = $this->sumPickup * ($avgPickup);
+        $this->sumFFBProcess = $this->sumPickup * ($this->avgPickup);
         $this->ramFFB = $this->totalPalmOfDate - $this->sumFFBProcess;
 
         $this->maxProduction = Production::max('FFBGoodQty');
 
         // คำนวณ CPO, PKN, Shell, EFB
 
-        $this->cpo = $this->sumFFBProcess * 0.18;
-        $this->pkn = $this->sumFFBProcess * 0.05;
-        $this->shell = $this->sumFFBProcess * 0.05;
-        $this->efb = $this->sumFFBProcess * 0.20;
+        $this->cpo = $this->sumFFBProcess * $productionSummary7Days[0]['Yeild'] ;
+        $this->pkn = $this->sumFFBProcess * $productionSummary7Days[1]['Yeild'];
+        $this->shell = $this->sumFFBProcess * $productionSummary7Days[2]['Yeild'];
+        $this->efb = $this->sumFFBProcess * $productionSummary7Days[3]['Yeild'];
         $categories = ["CPO", "PKN", "Shell", "EFB"];
         $dataSeries = [$this->cpo, $this->pkn, $this->shell, $this->efb];
 
@@ -146,6 +218,7 @@ class ReportAllLive extends Component
          $this->progressGoodNet = ($this->totalPalmOfDate / $maxGoodNet) * 100;
          $this->progressCTAmnt = ($this->sumPickup / $maxCTAmnt) * 100;
          $this->progressFFBProcess = ($this->sumFFBProcess / ($this->maxProduction * 1000)) * 100;
+         $this->yeild7Day = $productionSummary7Days[0]['Yeild'] * 100;
 
         return view('livewire.dashboard.report-all-live', [
             'totalPalmOfDate' => $this->totalPalmOfDate,

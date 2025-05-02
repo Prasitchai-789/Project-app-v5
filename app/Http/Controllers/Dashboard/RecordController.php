@@ -11,4 +11,8 @@ class RecordController extends Controller
     {
         return view('dashboard.stock-records');
     }
+    public function dashboard()
+    {
+        return view('dashboard.dashboard');
+    }
 }
