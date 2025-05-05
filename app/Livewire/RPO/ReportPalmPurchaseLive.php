@@ -67,6 +67,11 @@ class ReportPalmPurchaseLive extends Component
     public $progressFFB = 0;
     public $vendorCarID;
     public $sumVendor;
+    public $totalPalmOfYear;
+    public $totalAmnt2OfYear;
+    public $totalItemOfYear;
+    public $totalPalmOfAmnt2Year;
+    public $AvgPriceYear;
 
     public bool $isLoading = false;
 
@@ -137,9 +142,33 @@ class ReportPalmPurchaseLive extends Component
 
         // ดึงค่าต่างๆ มาก่อน เพื่อไม่ต้อง query ซ้ำ
         $this->totalPalmOfDate = $webappPOInvQuery->sum('GoodNet');
-        $this->totalAmnt2OfDate = $webappPOInvQuery->sum('Amnt2')/1000000;
+        $this->totalAmnt2OfDate = $webappPOInvQuery->sum('Amnt2') / 1000000;
         $this->totalItemOfDate = $webappPOInvQuery->count();
         $this->totalPalmOfAmnt2 = (clone $webappPOInvQuery)->where('Amnt2', '!=', 0)->sum('GoodNet');
+
+        $year = Carbon::parse($this->selectedDate)->year;
+
+        // สร้างช่วงวันที่ทั้งปี
+        $startOfYear = Carbon::create($year, 1, 1)->startOfDay();
+        $endOfYear = Carbon::create($year, 12, 31)->endOfDay();
+
+        // Query ข้อมูลทั้งปี
+        $webappPOInvYearQuery = WebappPOInv::whereBetween('DocuDate', [$startOfYear, $endOfYear]);
+
+        // ผลรวมทั้งปี
+        $this->totalPalmOfYear = $webappPOInvYearQuery->sum('GoodNet');
+        $this->totalAmnt2OfYear = $webappPOInvYearQuery->sum('Amnt2') / 1000000;
+        $this->totalItemOfYear = $webappPOInvYearQuery->count();
+        $this->totalPalmOfAmnt2Year = (clone $webappPOInvYearQuery)->where('Amnt2', '!=', 0)->sum('GoodNet');
+
+        // ใช้ค่าที่โหลดมาแล้ว เพื่อป้องกัน Query ซ้ำ
+        if ($this->totalAmnt2OfYear > 0) {
+            $this->AvgPriceYear = ($this->totalPalmOfYear > 0)
+                ? (($this->totalAmnt2OfYear * 1000000) / $this->totalPalmOfAmnt2Year)
+                : 0;
+        } else {
+            $this->AvgPriceYear = 0; // ป้องกันหารด้วยศูนย์
+        }
 
 
         // ดึงข้อมูลเฉพาะที่ต้องใช้เงื่อนไขใหม่

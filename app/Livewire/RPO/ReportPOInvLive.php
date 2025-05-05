@@ -87,6 +87,12 @@ class ReportPOInvLive extends Component
     public  $DateStart;
     public  $DateEnd;
     public  $dailyStats;
+    public $totalPalmOfYear;
+    public $totalAmnt2OfYear;
+    public $totalItemOfYear;
+    public $totalPalmOfAmnt2Year;
+    public $AvgPriceYear;
+
 
     public function initLoading()
     {
@@ -138,28 +144,32 @@ class ReportPOInvLive extends Component
     {
         Carbon::setLocale('th');
         $latestDate = POInvHD::max('DocuDate'); //
-        // $this->selectedDate = "2025-04-16";
-        // $POInvQuery = POInvHD::whereDate('DocuDate', $this->selectedDate);
+
+        $year = Carbon::parse($this->selectedDate)->year;
+
+        // สร้างช่วงวันที่ทั้งปี
+        $startOfYear = Carbon::create($year, 1, 1)->startOfDay();
+        $endOfYear = Carbon::create($year, 12, 31)->endOfDay();
+
+        // Query ข้อมูลทั้งปี
+        $webappPOInvYearQuery = WebappPOInv::whereBetween('DocuDate', [$startOfYear, $endOfYear]);
+
+        // ผลรวมทั้งปี
+        $this->totalPalmOfYear = $webappPOInvYearQuery->sum('GoodNet');
+        $this->totalAmnt2OfYear = $webappPOInvYearQuery->sum('Amnt2') / 1000000;
+        $this->totalItemOfYear = $webappPOInvYearQuery->count();
+        $this->totalPalmOfAmnt2Year = (clone $webappPOInvYearQuery)->where('Amnt2', '!=', 0)->sum('GoodNet');
+
+        // ใช้ค่าที่โหลดมาแล้ว เพื่อป้องกัน Query ซ้ำ
+        if ($this->totalAmnt2OfYear > 0) {
+            $this->AvgPriceYear = ($this->totalPalmOfYear > 0)
+                ? (($this->totalAmnt2OfYear * 1000000) / $this->totalPalmOfAmnt2Year)
+                : 0;
+        } else {
+            $this->AvgPriceYear = 0; // ป้องกันหารด้วยศูนย์
+        }
+
         $this->selectedDate = $this->selectedDate ?? Carbon::today()->toDateString();
-        // ดึงข้อมูล POInvHD ที่เกี่ยวข้องเพียงครั้งเดียว
-        // $poData = POInvHD::whereDate('DocuDate', $this->selectedDate)
-        //     ->with(['poDT' => function ($query) {
-        //         $query->where('GoodID', 2156); // กรองข้อมูลจาก poDT ที่มี GoodID = 2156
-        //     }, 'vendor'])
-        //     ->get();
-
-        // if ($poData->isEmpty()) {
-        //     // หากไม่มีข้อมูลที่ตรงกับเงื่อนไข
-        //     dd('No data found');
-        // }
-        // // รวมข้อมูล poDT ทั้งหมดจาก POInvHD
-        // $poDetails = $poData->flatMap(fn($item) => $item->poDT);
-
-        // if ($poDetails->isEmpty()) {
-        //     // หากไม่มีข้อมูล poDT ที่ตรงกับเงื่อนไข
-        //     dd('No poDT data found');
-        // }
-        //----------------------------
         $this->dailyStats = [];
 
         for ($i = 0; $i <= 6; $i++) {
@@ -195,6 +205,12 @@ class ReportPOInvLive extends Component
                 ];
         }
 
+        $sumVendors = WebappPOInv::selectRaw('VendorCode, SUM(GoodNet) as totalGoodNet, AVG(Price2) as avgPrice')
+        ->whereBetween('DocuDate', [$startOfYear, $endOfYear])
+        ->groupBy('VendorCode')
+        ->orderByDesc('totalGoodNet') // เรียงจาก GoodNet มากไปน้อย
+        ->limit(10)
+        ->get();
         //----------------------
 
         // คำนวณค่าที่ต้องการ
@@ -314,12 +330,7 @@ class ReportPOInvLive extends Component
         $setPriceScalers = SetPriceScaler::orderBy('id', 'desc')->paginate(5);
         $vendorCarIDs = WebappPOInv::distinct()->pluck('VendorCarID');
 
-        $sumVendors = WebappPOInv::selectRaw('VendorCode, SUM(GoodNet) as totalGoodNet, AVG(Price2) as avgPrice')
-            ->whereDate('DocuDate', $this->selectedDate)
-            ->groupBy('VendorCode')
-            ->orderByDesc('totalGoodNet') // เรียงจาก GoodNet มากไปน้อย
-            ->limit(10)
-            ->get();
+
 
         $dailyGoodNet = WebappPOInv::selectRaw('
             YEAR(DocuDate) as year,

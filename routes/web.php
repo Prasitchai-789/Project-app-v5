@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GL\GLController;
 use App\Http\Controllers\QAC\CertificateController;
 use App\Livewire\Test\DataTable;
 use Illuminate\Support\Facades\Route;
@@ -139,6 +140,7 @@ Route::group(['middleware' => ['auth', 'role:developer|GM']], function () {
     Route::get('/test', [DataTableController::class, 'test'])->name('test');
     Route::get('/stock/record', [RecordController::class, 'stockRecordForm'])->name('stock.record');
     Route::get('/dashboard/all', [RecordController::class, 'dashboard'])->name('dashboard.all');
+    Route::get('/gl/report', [GLController::class,'reportGL'])->name('gl.report');
 });
 
 //-------- QMR ------//

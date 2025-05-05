@@ -77,6 +77,7 @@ class PalmPurchaseLive extends Component
     public $firstTypeCarID;
     public $vendorCarList = [];
 
+    
 
     public bool $isLoading = false;
 
@@ -212,6 +213,7 @@ class PalmPurchaseLive extends Component
         $this->sumRamOfDate = WebappPOInv::whereDate('DocuDate', $this->selectedDate)
         ->where('VendorCode', 'like', '97%')
         ->sum('GoodNet');
+
 
         // นับจำนวนตามประเภทของรถ
         $carCounts = $webappPOInvQuery->groupBy('TypeCarID')->map->count();

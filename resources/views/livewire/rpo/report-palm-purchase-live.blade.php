@@ -1,6 +1,6 @@
 <div>
     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายจัดซื้อปาล์ม', 'title' => 'รายงานการรับซื้อผลปาล์ม'])
-    
+
     <div class="grid gap-5 mb-2 xl:grid-cols-4 md:grid-cols-2">
         <div class="card">
             <div class="card-body">
@@ -130,6 +130,7 @@
             <!--end card body-->
         </div>
     </div>
+
     <div class="overflow-auto card">
         <div class="mt-6 mb-3">
             <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
@@ -216,9 +217,11 @@
                                         @foreach ($sumVendors as $vendor)
                                         <tr class="text-xl font-anuphan">
                                             <td class="px-6 py-2 text-sm font-medium whitespace-nowrap text-default-800">
-                                                {{ $vendor->empVendor->VendorName }}</td>
+                                                {{ $vendor->empVendor->VendorName }}
+                                            </td>
                                             <td class="px-6 py-2 text-sm font-bold whitespace-nowrap text-default-800">
-                                                {{ number_format($vendor->totalGoodNet, 2) }} </td>
+                                                {{ number_format($vendor->totalGoodNet, 2) }}
+                                            </td>
                                             @if ($AvgPrice < $vendor->avgPrice)
                                             <td class="px-6 py-2 text-sm font-bold text-red-500 whitespace-nowrap">
                                                 {{ number_format($vendor->avgPrice, 2) }}
@@ -239,4 +242,6 @@
             </div>
         </div>
     </div>
+
+    
 </div>
