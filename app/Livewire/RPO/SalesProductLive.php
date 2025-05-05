@@ -6,11 +6,14 @@ use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\WIN\EMCust;
 use App\Models\WIN\EMGood;
+use Livewire\WithPagination;
 use App\Models\MAR\SalesPlan;
 use App\Http\Controllers\Notify\Telegram;
 
 class SalesProductLive extends Component
 {
+
+    use WithPagination;
     protected $paginationTheme = 'tailwind';
     protected $listeners = [
         'deleteConfirmed' => 'deleteItem',
@@ -235,7 +238,7 @@ class SalesProductLive extends Component
         $salesPlans = SalesPlan::whereDate('SOPDate', $this->selectedDate)
             ->where('Status', '!=', 'C')
             ->orderBy('SOPID', 'desc')
-            ->paginate(20);
+            ->paginate(50);
         return view('livewire.rpo.sales-product-live', [
             'salesPlans' => $salesPlans,
         ]);
@@ -282,7 +285,7 @@ class SalesProductLive extends Component
         $this->Remarks = $this->salesPlan->Remarks;
     }
 
-   
+
     public function saveWeight()
     {
 
