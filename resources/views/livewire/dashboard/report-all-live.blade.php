@@ -155,8 +155,8 @@
                     <div class="w-[1px] h-8 bg-default-400"></div>
                     <div class="mx-6 text-center">
                         <p class="text-xl font-medium font-bold text-red-600"><span class="text-sm font-anuphan"> {{
-                                number_format($yeild7Day, 2, '.', ',') }}</span></p>
-                        <p class="text-sm text-default-500 font-anuphan">% Yeild</p>
+                                number_format($yield7Day, 2, '.', ',') }}</span></p>
+                        <p class="text-sm text-default-500 font-anuphan">% Yield</p>
                     </div>
                 </div>
 

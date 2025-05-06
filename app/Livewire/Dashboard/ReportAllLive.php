@@ -39,10 +39,8 @@ class ReportAllLive extends Component
     public $startTimeInMinutes;
     public $formattedTime;
     public $lastMonthEndDate;
-    public $yeild7Day = 0;
+    public $yield7Day = 0;
     public $avgPickup = 0;
-    // public $categories = []; // ข้อมูลวัน
-    // public $dataSeries = []; // ข้อมูล products
 
 
     public function render()
@@ -102,7 +100,7 @@ class ReportAllLive extends Component
             $FFBGoodQty = Production::whereBetween('Date', [$startDate, $endDate])
                 ->sum('FFBGoodQty') * 1000 ;
 
-            $yeild =  (($netWei + ($stockToday ?? 0) - ($stockYesterday ?? 0)) /$FFBGoodQty);
+            $yield =  (($netWei + ($stockToday ?? 0) - ($stockYesterday ?? 0)) /$FFBGoodQty);
 
             $productionSummary7Days[] = [
                 'GoodID' => $goodID,
@@ -111,7 +109,7 @@ class ReportAllLive extends Component
                 'StockYesterday' => $stockYesterday ?? 0,
                 'Production' => $production,
                 'FFBGoodQty' => $FFBGoodQty,
-                'Yeild' => $yeild,
+                'Yield' => $yield,
             ];
         }
 
@@ -142,7 +140,7 @@ class ReportAllLive extends Component
         $this->startTime = Carbon::parse($this->startTime); // แปลง startTime ให้เป็น Carbon instance
         $this->endTime = $endTime ? Carbon::parse($endTime->created_at) : null; // แปลง startTime ให้เป็น Carbon instance
 
-        $this->FFBRemain = (int) Production::whereDate('Date', $this->subDate)->value('FFBRemain') * 1000 ?? 0;
+        $this->FFBRemain =  Production::whereDate('Date', $subDate)->value('FFBRemain') * 1000 ?? 0;
         // นับจำนวน Item ที่ไม่มีค่า Amnt2
         $this->ItemOfDate = $webappPOInvQuery->whereNull('Amnt2')->count();
 
@@ -207,10 +205,10 @@ class ReportAllLive extends Component
 
         // คำนวณ CPO, PKN, Shell, EFB
 
-        $this->cpo = $this->sumFFBProcess * $productionSummary7Days[0]['Yeild'] ;
-        $this->pkn = $this->sumFFBProcess * $productionSummary7Days[1]['Yeild'];
-        $this->shell = $this->sumFFBProcess * $productionSummary7Days[2]['Yeild'];
-        $this->efb = $this->sumFFBProcess * $productionSummary7Days[3]['Yeild'];
+        $this->cpo = $this->sumFFBProcess * $productionSummary7Days[0]['Yield'] ;
+        $this->pkn = $this->sumFFBProcess * $productionSummary7Days[1]['Yield'];
+        $this->shell = $this->sumFFBProcess * $productionSummary7Days[2]['Yield'];
+        $this->efb = $this->sumFFBProcess * $productionSummary7Days[3]['Yield'];
         $categories = ["CPO", "PKN", "Shell", "EFB"];
         $dataSeries = [$this->cpo, $this->pkn, $this->shell, $this->efb];
 
@@ -218,7 +216,7 @@ class ReportAllLive extends Component
          $this->progressGoodNet = ($this->totalPalmOfDate / $maxGoodNet) * 100;
          $this->progressCTAmnt = ($this->sumPickup / $maxCTAmnt) * 100;
          $this->progressFFBProcess = ($this->sumFFBProcess / ($this->maxProduction * 1000)) * 100;
-         $this->yeild7Day = $productionSummary7Days[0]['Yeild'] * 100;
+         $this->yield7Day = $productionSummary7Days[0]['Yield'] * 100;
 
         return view('livewire.dashboard.report-all-live', [
             'totalPalmOfDate' => $this->totalPalmOfDate,

@@ -80,7 +80,7 @@ class ProductionReportTimeLive extends Component
                 $FFBGoodQty = Production::whereBetween('Date', [$startDate7, $endDate])
                     ->sum('FFBGoodQty') * 1000;
 
-                $yeild = ($FFBGoodQty > 0)
+                $yield = ($FFBGoodQty > 0)
                     ? ($production / $FFBGoodQty) * 100
                     : 0;
 
@@ -91,7 +91,7 @@ class ProductionReportTimeLive extends Component
                     'StockYesterday' => $stockYesterday,
                     'Production' => $production,
                     'FFBGoodQty' => $FFBGoodQty,
-                    'Yeild' => $yeild,
+                    'Yield' => $yield,
                 ];
             } catch (\Throwable $e) {
                 logger()->error("Error in 7-day summary for GoodID {$goodID}: " . $e->getMessage());
@@ -131,7 +131,7 @@ class ProductionReportTimeLive extends Component
 
                 $sumFFBProcess = $sumPickup * ($avgPickup);
                 $production = ($sumFFBProcess > 0)
-                    ? ( $sumFFBProcess * $productionSummary7Days[$goodID]['Yeild']) / 100
+                    ? ( $sumFFBProcess * $productionSummary7Days[$goodID]['Yield']) / 100
                     : 0;
 
                 $stockToday = $stockYesterday + $production - $netWei;

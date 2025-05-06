@@ -9,13 +9,13 @@
                     <th class="font-bold text-right text-gray-700 text-md font-anuphan">การผลิต</th>
                     <th class="font-bold text-right text-gray-700 text-md font-anuphan">ยอดขาย</th>
                     <th class="font-bold text-right text-gray-700 text-md font-anuphan">ยอดคงเหลือ</th>
-                    <th class="font-bold text-center text-gray-700 text-md font-anuphan">% Yeild</th>
+                    <th class="font-bold text-center text-gray-700 text-md font-anuphan">% Yield</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($productionSummaries as $item)
                 @php
-                $yeildItem = collect($productionSummary7Days)->firstWhere('GoodID', $item['GoodID']);
+                $yieldItem = collect($productionSummary7Days)->firstWhere('GoodID', $item['GoodID']);
                 @endphp
                 <tr>
                     <td class="p-3 font-bold text-right text-gray-800 text-md font-anuphan">
@@ -39,9 +39,9 @@
                         ? '-' : number_format($item['NetWei'], 0) }}</td>
                     <td class="p-3 font-bold text-right text-gray-600 text-md font-anuphan"> {{ $item['StockToday']
                         == 0 ? '-' : number_format($item['StockToday'], 0) }}</td>
-                    <td class="p-3 font-bold text-right text-gray-600 text-md font-anuphan"> {{ $item['Yeild']
-                        == 0 ? '-' : number_format($item['Yeild'], 2) }}
-                        @if ($yeildItem['Yeild'] < $item['Yeild'])
+                    <td class="p-3 font-bold text-right text-gray-600 text-md font-anuphan"> {{ $item['Yield']
+                        == 0 ? '-' : number_format($item['Yield'], 2) }}
+                        @if ($yieldItem['Yield'] < $item['Yield'])
                         <i class="fa-solid fa-caret-up text-success ms-2"></i>
                         @else
                         <i class="fa-solid fa-caret-down text-danger ms-2"></i>
@@ -121,8 +121,8 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 mt-2">
                     <div class="flex justify-between p-2 rounded bg-gray-50">
-                        <span class="text-gray-600">% Yeild</span>
-                        <span class="font-bold "> {{ $item['Yeild'] == 0 ? '-' : number_format($item['Yeild'], 2) }} %</span>
+                        <span class="text-gray-600">% Yield</span>
+                        <span class="font-bold "> {{ $item['Yield'] == 0 ? '-' : number_format($item['Yield'], 2) }} %</span>
                     </div>
                 </div>
             </div>

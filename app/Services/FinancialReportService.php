@@ -1,0 +1,426 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\WIN\GLDT;
+use Illuminate\Support\Facades\Log;
+
+class FinancialReportService
+{
+    public function generateReport($year, $month)
+    {
+        // รายรับ
+        $revenueData = $this->getAccountData(
+            [
+                4010 => 'น้ำมัน',
+                4012 => 'เมล็ดใน',
+                4023 => 'กะลาปาล์ม (เพียว)',
+                4025 => 'ทะลายปาล์ม',
+                4026 => 'ใยปาล์ม',
+                4027 => 'ขี้เค้ก',
+            ],
+            $year,
+            $month
+        );
+
+        // รายจ่าย - ซื้อทะลายปาล์ม
+        $purchaseData = $this->getAccountData(
+            [4054 => 'ผลปาล์มทะลาย'],
+            $year,
+            $month
+        );
+
+        // เงินเดือน
+        $salaryData = $this->getAccountData(
+            [
+                4067 => 'เงินเดือน - ฝ่ายผลิต',
+                4116 => 'เงินเดือน - ฝ่ายสำนักงาน',
+                4068 => 'ค่าล่วงเวลา-ฝ่ายผลิต',
+                4118 => 'ค่าล่วงเวลา-ฝ่ายสำนักงาน',
+                4069 => 'ค่าแรงเหมา',
+                4070 => 'ค่าตำแหน่ง',
+            ],
+            $year,
+            $month
+        );
+
+        // สวัสดิการ
+        $benefitsData = $this->getAccountData(
+            [
+                4119 => 'ค่ารักษาพยาบาล',
+                4120 => 'ค่าสวัสดิการพนักงาน',
+                4121 => 'ค่าฝึกอบรมสัมมนาและสรรหา',
+                4122 => 'เงินสมทบกองทุนเงินทดแทน',
+                4123 => 'เงินสมทบกองทุนประกันสังคม',
+                4124 => 'ค่าเบี้ยเลี้ยงพนักงาน',
+                4125 => 'ค่าเช่า-บ้านพัก',
+                4126 => 'ค่าเบี้ยขยันพนักงาน',
+                4127 => 'ค่าเบี้ยเลี้ยง',
+                4128 => 'ค่าใช่จ่ายประมาณการผลประโยชน์พนักงาน'
+                // ... เพิ่ม AccID อื่นๆ
+            ],
+            $year,
+            $month,
+            true // ใช้ whereIn แทน where
+        );
+
+        // โรงงาน
+        $factorySpareData = $this->getAccountData(
+            [
+                4071 => 'ซื้อวัสดุสิ้นเปลือง',
+                4072 => 'ซื้ออะไหล่',
+                4081 => 'ค่าวัสดุอุปกรณ์โรงงาน',
+                4082 => 'ค่าใช้จ่ายเบ็ดเตล็ดโรงงาน',
+                4083 => 'ค่าใช้จ่ายในการผลิตอื่น ๆ',
+            ],
+            $year,
+            $month,
+            true // ใช้ whereIn แทน where
+        );
+
+        $factoryMAData = $this->getAccountData(
+            [
+                4088 => 'ค่าอะไหล่ซ่อมแซมเครื่องจักร',
+                4089 => 'ค่าซ่อมแซมบำรุงรักษา - เครื่องจักร',
+                4090 => 'ค่าอะไหล่ซ่อมแซมเครื่องมือเครื่องใช้',
+                4092 => 'ค่าซ่อมแซมบำรุงรักษาโรงงาน',
+                4171 => 'ค่าใช้จ่ายในการตกแต่ง-บำรุงโรงงาน',
+            ],
+            $year,
+            $month,
+            true // ใช้ whereIn แทน where
+        );
+
+        $factoryElectricityData = $this->getAccountData(
+            [
+                4093 => 'ค่าไฟฟ้า - โรงงาน',
+            ],
+            $year,
+            $month,
+        );
+
+        $factoryFuelData = $this->getAccountData(
+            [
+                4095 => 'ค่าน้ำมันเชื้อเพลิง',
+            ],
+            $year,
+            $month,
+        );
+
+        $factoryLPGData = $this->getAccountData(
+            [
+                4096 => 'ค่าแก๊สหุงต้ม-โรงงาน',
+            ],
+            $year,
+            $month,
+        );
+
+        $officeData = $this->getAccountData(
+            [
+                4162 => 'ค่าใช้จ่ายสำนักงาน',
+                4161 => 'ค่าใช้จ่ายเบ็ดเตล็ด',
+                4144 => 'ค่าเครื่องเขียนแบบพิมพ์',
+                4152 => 'ค่าเช่า-เครื่องถ่ายเอกสาร',
+                4158 => 'ค่าบริการบำรุงรักษาระบบ',
+                4073 => 'ซื้อ อุปกรณ์สำนักงาน',
+                4129 => 'ค่าใช้จ่ายสำนักงาน',
+                4163 => 'ค่าใช้จ่ายอื่น ๆ',
+            ],
+            $year,
+            $month,
+            true
+        );
+
+        $officeMAData = $this->getAccountData(
+            [
+                4164 => 'ค่าอะไหล่ซ่อมแซมบำรุงรักษาสำนักงาน',
+                4165 => 'ค่าซ่อมแซมบำรุงรักษาสำนักงาน',
+                4166 => 'ค่าซ่อมแซมบำรุงรักษาบ้านพักผู้บริหาร',
+                4167 => 'ค่าซ่อมแซมบำรุงรักษาอุปกรณ์สำนักงาน',
+                4168 => 'ค่าซ่อมแซมบำรุงรักษาเฟอร์นิเจอร์และเครื่องตกแต่ง',
+                4169 => 'ค่าซ่อมแซมและบำรุงรักษาเครื่องใช้สำนักงาน',
+                4099 => 'ค่าปรับปรุงภูมิทัศน์',
+            ],
+            $year,
+            $month,
+            true
+        );
+
+        $officeElectricityData = $this->getAccountData(
+            [
+                4130 => 'ค่าไฟฟ้า - สำนักงาน',
+            ],
+            $year,
+            $month,
+        );
+
+        $officePhoneData = $this->getAccountData(
+            [
+                4131 => 'ค่าโทรศัพท์',
+            ],
+            $year,
+            $month,
+        );
+
+        $officeEntertainmentData = $this->getAccountData(
+            [
+                4134 => 'ค่ารับรอง',
+                4097 => 'ค่ารับรองลูกค้าปาล์ม',
+                4098 => 'ค่าใช้จ่ายส่งเสริมเกษตรกรผู้ปลูกปาล์ม',
+            ],
+            $year,
+            $month,
+            true
+        );
+
+
+        $TravelData = $this->getAccountData(
+            [
+                4135 => 'ค่าอาหารและเครื่องดื่ม',
+                4136 => 'ค่าที่พัก',
+                4137 => 'ค่าน้ำมันและแก๊สรถยนต์',
+                4138 => 'ค่าทางด่วน',
+                4139 => 'ค่าใช้จ่ายในการเดินทาง',
+                4140 => 'ค่าใช้จ่ายในการเดินทาง - โดยเครื่องบิน',
+            ],
+            $year,
+            $month,
+        );
+
+        $CSRData = $this->getAccountData(
+            [
+                4160 => 'ค่าบริจาคการกุศล',
+            ],
+            $year,
+            $month,
+        );
+
+        $insuranceData = $this->getAccountData(
+            [
+                4077 => 'ค่าเบี้ยประกันภัยสินค้า',
+                4183 => 'ค่าเบี้ยประกันภัย - อาคารโรงงาน',
+                4185 => 'ค่าเบี้ยประกันภัย - บอยเลอร์',
+            ],
+            $year,
+            $month,
+        );
+
+        $carData = $this->getAccountData(
+            [
+                4170 => 'ค่าซ่อมแซมบำรุงรักษารถยนต์',
+                4189 => 'ค่าภาษียานพาหนะ',
+                4184 => 'ค่าเบี้ยประกันภัย - ยานพาหนะ',
+            ],
+            $year,
+            $month,
+        );
+
+        $interestData = $this->getAccountData(
+            [
+                4197 => 'ดอกเบี้ยจ่าย',
+            ],
+            $year,
+            $month,
+        );
+
+        $chargeData = $this->getAccountData(
+            [
+                4148 => 'ค่าบริการ',
+                4151 => 'ค่าเช่า',
+                4142 => 'ค่าไปรษณีย์',
+                4143 => 'ค่าอากรสแตมป์',
+                4147 => 'ค่าของขวัญของรางวัล',
+                4149 => 'ค่าจ้างทำของ',
+                4154 => 'ค่าบริการตรวจรับรองมาตรฐาน',
+                4155 => 'ค่าบริการจัดทำบัญชี',
+                4156 => 'ค่าตรวจสอบบัญชี',
+                4157 => 'ค่าที่ปรึกษาทางวิชาชีพ',
+                4159 => 'ค่าบริการรักษาความปลอดภัย',
+                4186 => 'ค่าภาษีและค่าธรรมเนียม',
+                4187 => 'ค่าภาษีโรงเรือน',
+                4188 => 'ค่าภาษีป้าย',
+                4190 => 'ค่าธรรมเนียมอุตสาหกรรม',
+                4192 => 'ค่าธรรมเนียมธนาคาร',
+                4193 => 'ค่าธรรมเนียมวิชาชีพ',
+                4194 => 'ค่าธรรมเนียมอื่น ๆ',
+                4195 => 'ค่าภาษีบำรุงท้องที่',
+                3084 => 'ค่าธรรมเนียมธนาคาร',
+            ],
+            $year,
+            $month,
+            true
+        );
+
+        return [
+            'revenue' => $revenueData,
+            'purchase' => $purchaseData,
+            'salary' => $salaryData,
+            'benefits' => $benefitsData,
+            'factorySpare' => $factorySpareData,
+            'factoryMA' => $factoryMAData,
+            'factoryElectricity' => $factoryElectricityData,
+            'factoryFuel' => $factoryFuelData,
+            'factoryLPG' => $factoryLPGData,
+            'office' => $officeData,
+            'officeMA' => $officeMAData,
+            'officeElectricity' => $officeElectricityData,
+            'officePhone' => $officePhoneData,
+            'officeEntertainment' => $officeEntertainmentData,
+            'Travel' => $TravelData,
+            'CSR' => $CSRData,
+            'insurance' => $insuranceData,
+            'car' => $carData,
+            'interest' => $interestData,
+            'charge' => $chargeData,
+
+            'sumFactoryDr' =>
+            $factorySpareData['total_dr']
+            + $factoryMAData['total_dr']
+            + $factoryElectricityData['total_dr']
+            + $factoryFuelData['total_dr']
+            + $factoryLPGData['total_dr']
+            ,
+
+            'sumFactoryCr' =>
+            $factorySpareData['total_cr']
+            + $factoryMAData['total_cr']
+            + $factoryElectricityData['total_cr']
+            + $factoryFuelData['total_cr']
+            + $factoryLPGData['total_cr']
+            ,
+
+            'sumOfficeDr' =>
+            $officeData['total_dr']
+            + $officeMAData['total_dr']
+            + $officeElectricityData['total_dr']
+            + $officePhoneData['total_dr']
+            + $officeEntertainmentData['total_dr']
+            ,
+
+            'sumOfficeCr' =>
+            $officeData['total_cr']
+            + $officeMAData['total_cr']
+            + $officeElectricityData['total_cr']
+            + $officePhoneData['total_cr']
+            + $officeEntertainmentData['total_cr']
+            ,
+
+            'sumInterestDr' =>
+            $interestData['total_dr']
+            + $chargeData['total_dr']
+            ,
+
+            'sumInterestCr' =>
+            $interestData['total_cr']
+            + $chargeData['total_cr']
+            ,
+
+            'totalDr' =>
+            $salaryData['total_dr']
+            + $benefitsData['total_dr']
+            + $factorySpareData['total_dr']
+            + $factoryMAData['total_dr']
+            + $factoryElectricityData['total_dr']
+            + $factoryFuelData['total_dr']
+            + $factoryLPGData['total_dr']
+            + $officeData['total_dr']
+            + $officeMAData['total_dr']
+            + $officeElectricityData['total_dr']
+            + $officePhoneData['total_dr']
+            + $officeEntertainmentData['total_dr']
+            + $TravelData['total_dr']
+            + $CSRData['total_dr']
+            + $insuranceData['total_dr']
+            + $carData['total_dr']
+            + $interestData['total_dr']
+            + $chargeData['total_dr']
+            ,
+            'totalCr' =>
+            $salaryData['total_cr']
+            + $benefitsData['total_cr']
+            + $factorySpareData['total_cr']
+            + $factoryMAData['total_cr']
+            + $factoryElectricityData['total_cr']
+            + $factoryFuelData['total_cr']
+            + $factoryLPGData['total_cr']
+            + $officeData['total_cr']
+            + $officeMAData['total_cr']
+            + $officeElectricityData['total_cr']
+            + $officePhoneData['total_cr']
+            + $officeEntertainmentData['total_cr']
+            + $TravelData['total_cr']
+            + $CSRData['total_cr']
+            + $insuranceData['total_cr']
+            + $carData['total_cr']
+            + $interestData['total_cr']
+            + $chargeData['total_cr']
+            ,
+        ];
+    }
+
+    private function getAccountData($accIDMap, $year, $month, $useWhereIn = false)
+    {
+        $results = [];
+        $totalDr = 0;
+        $totalCr = 0;
+
+        if ($useWhereIn) {
+            $accIDs = array_keys($accIDMap);
+            $query = $this->buildQuery($accIDs, $year, $month, true);
+            $summaryAmnt = $query->get();
+
+            foreach ($summaryAmnt as $item) {
+                $accID = $item->AccID;
+                $results[$accID] = [
+                    'summaryAmnt' => collect([$item]),
+                    'accountName' => $accIDMap[$accID] ?? $item->AccName,
+                ];
+                $totalDr += $item->total_dr;
+                $totalCr += $item->total_cr;
+            }
+        } else {
+            foreach ($accIDMap as $AccID => $accField) {
+                try {
+                    $query = $this->buildQuery($AccID, $year, $month);
+                    $summaryAmnt = $query->get();
+
+                    $results[$AccID] = [
+                        'summaryAmnt' => $summaryAmnt,
+                        'accountName' => $accField,
+                    ];
+
+                    $totalDr += $summaryAmnt->sum('total_dr');
+                    $totalCr += $summaryAmnt->sum('total_cr');
+                } catch (\Throwable $e) {
+                    Log::error("Error in summary for AccID {$AccID}: " . $e->getMessage());
+                }
+            }
+        }
+
+        return [
+            'data' => $results,
+            'total_dr' => $totalDr,
+            'total_cr' => $totalCr,
+            'net_total' => $totalDr - $totalCr,
+        ];
+    }
+
+    private function buildQuery($accID, $year, $month, $isWhereIn = false)
+    {
+        $query = GLDT::join('GLHD', 'GLDT.GLID', '=', 'GLHD.GLID')
+            ->join('EMAcc', 'GLDT.AccID', '=', 'EMAcc.AccID')
+            ->whereYear('GLHD.DocuDate', $year)
+            ->whereMonth('GLHD.DocuDate', $month)
+            ->selectRaw('GLDT.AccID, EMAcc.AccName, SUM(GLDT.DrAmnt) AS total_dr, SUM(GLDT.CrAmnt) AS total_cr')
+            ->groupBy('GLDT.AccID', 'EMAcc.AccName')
+            ->orderByDesc('total_dr');
+
+        if ($isWhereIn) {
+            $query->whereIn('GLDT.AccID', $accID);
+        } else {
+            $query->where('GLDT.AccID', $accID);
+        }
+
+        return $query;
+    }
+}
