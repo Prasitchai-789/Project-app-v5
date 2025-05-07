@@ -148,11 +148,11 @@ Route::group(['middleware' => ['auth', 'role:developer|GM']], function () {
     Route::get('/graph-palm', [GraphController::class, 'graphPalmPuchase'])->name('graph-palm');
     Route::get('/table-palm', [TableTotalPalmController::class, 'tableTotalPalm'])->name('table-palm');
     Route::get('/graph-total-palm', [GraphTotalPalmController::class, 'graphTotalPalm'])->name('graph-total-palm');
-    // Route::get('/report-all', [ReportAllController::class, 'reportAll'])->name('report-all');
+    Route::get('/report-all', [ReportAllController::class, 'reportAll'])->name('report-all');
     // Route::get('/test', [DataTableController::class, 'test'])->name('test');
     // Route::get('/stock/record', [RecordController::class, 'stockRecordForm'])->name('stock.record');
     Route::get('/dashboard/all', [RecordController::class, 'dashboard'])->name('dashboard.all');
-    Route::get('/gl/report', [GLController::class,'reportGL'])->name('gl.report');
+    // Route::get('/gl/report', [GLController::class,'reportGL'])->name('gl.report');
 });
 
 //-------- QMR ------//
