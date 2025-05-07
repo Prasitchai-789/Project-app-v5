@@ -7,7 +7,7 @@ use App\Models\WIN\WebappPOInv;
 use App\Models\WIN\POInvHD;
 use Illuminate\Support\Facades\Log;
 
-class PalmPurchaseR1Service
+class PalmPurchaseReportService
 {
     protected $selectedDate;
     protected $startDate;

@@ -1,6 +1,37 @@
 <div>
+    <div class="px-4 mx-auto">
+        <!-- Header Section -->
+        <div class="flex items-center justify-between p-6 mb-6 bg-white shadow-lg rounded-xl">
+            <div>
+                <h2 class="text-2xl font-bold text-blue-600 font-anuphan">รายงานบัญชีการเงิน</h2>
+                <p class="mt-1 text-sm text-gray-500 font-anuphan">ข้อมูล: {{
+                    \Carbon\Carbon::parse($startDate)->locale('th')->format('j F ') }} -
+                    {{ \Carbon\Carbon::parse($endDate)->locale('th')->format('j F Y ') }} </p>
+            </div>
+            <div class="flex items-center space-x-3">
+                <label for="startDate"
+                    class="items-center inline-block text-sm font-medium text-default-800 me-2 font-anuphan">เลือกวันที่</label>
+                <div class="md:col-span-3">
+                    <input
+                        class="font-semibold text-blue-900 rounded-lg form-input focus:ring-blue-500 focus:border-blue-500"
+                        type="date" id="startDate" wire:model="startDate" wire:change="setDate">
+                </div>
+                <label for="endDate"
+                    class="items-center inline-block text-sm font-medium text-default-800 me-2 font-anuphan">ถึง</label>
+                <div class="md:col-span-3">
+                    <input
+                        class="font-semibold text-blue-900 rounded-lg form-input focus:ring-blue-500 focus:border-blue-500"
+                        type="date" id="endDate" wire:model="endDate" wire:change="setDate">
+                </div>
+                <button
+                    class="flex items-center px-4 py-2 text-white transition bg-blue-500 rounded-lg hover:bg-blue-600" wire:click='setDate'>
+                    <i class="mr-2 fa-solid fa-magnifying-glass"></i> ค้นหา
+                </button>
+            </div>
+        </div>
+    </div>
 
-    <div class="grid grid-cols-1 gap-4 p-4 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-4 px-4 pt-0 pb-2 md:grid-cols-2 lg:grid-cols-3">
         <!-- Executive Summary -->
         <x-card.card-border-l title="รายได้รวมเดือนนี้" value="฿  {{ number_format($totalRevenue/1000000, 3) }}"
             icon="fa-solid fa-sack-dollar" unit=" MB." color="blue" detail="" />
@@ -8,7 +39,6 @@
             icon="fa-solid fa-coins" unit=" MB." color="red" detail="" borderColor="border-red-500" />
         <x-card.card-border-l title="กำไรสุทธิ" value="฿  {{ number_format($netProfit/1000000, 3) }}"
             icon="fa-solid fa-chart-line" unit=" MB." color="green" detail="" borderColor="border-green-500" />
-
 
         <!-- Production Summary -->
         <x-card.card-body-sc title="รับซื้อผลปาล์ม" value="฿ {{number_format($PriceFFB,3)}}"
@@ -211,78 +241,7 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-4 p-4 md:grid-cols-2 lg:grid-cols-3">
 
-
-        <!-- CPO -->
-        <x-card.card-border-l-no title="น้ำมันปาล์มที่ผลิตได้" value="{{ number_format($cpoOutput/1000, 0) }}"
-            yield="{{number_format($cpoYield, 2)}} %" icon="fa-solid fa-oil-can" unit=" Ton." color="green" detail=""
-            borderColor="border-green-500" />
-        <x-card.card-border-l-no title="ปริมาณการขายน้ำมันปาล์ม" value="{{ number_format($cpoWeiSale/1000, 0) }}"
-            yield="" icon="fa-solid fa-truck-droplet" unit=" Ton." color="green" detail=""
-            borderColor="border-green-500" />
-        <x-card.card-border-l-no title="ยอดขายน้ำมันปาล์ม" value="฿ {{ number_format($cpoPriceSale/1000000, 3) }}"
-            yield="" icon="fa-solid fa-money-bill-trend-up" unit=" MB." color="green" detail=""
-            borderColor="border-green-500" />
-
-        <!-- PKN -->
-        <x-card.card-border-l-no title="เมล็ดในปาล์มที่ผลิตได้" value="{{ number_format($pknOutput/1000, 0) }}"
-            yield="{{number_format($pknYield, 2)}} %" icon="fa-solid fa-oil-can" unit=" Ton." color="blue" detail=""
-            borderColor="border-blue-500" />
-        <x-card.card-border-l-no title="ปริมาณการขายเมล็ดในปาล์ม" value="{{ number_format($pknWeiSale/1000, 0) }}"
-            yield="" icon="fa-solid fa-truck-droplet" unit=" Ton." color="blue" detail=""
-            borderColor="border-blue-500" />
-        <x-card.card-border-l-no title="ยอดขายเมล็ดในปาล์ม" value="฿ {{ number_format($pknPriceSale/1000000, 3) }}"
-            yield="" icon="fa-solid fa-money-bill-trend-up" unit=" MB." color="blue" detail=""
-            borderColor="border-blue-500" />
-
-        <!-- Shell -->
-        <x-card.card-border-l-no title="เมล็ดในปาล์มที่ผลิตได้" value="{{ number_format($shellOutput/1000, 0) }}"
-            yield="{{number_format($shellYield, 2)}} %" icon="fa-solid fa-oil-can" unit=" Ton." color="indigo" detail=""
-            borderColor="border-indigo-500" />
-        <x-card.card-border-l-no title="ปริมาณการขายเมล็ดในปาล์ม" value="{{ number_format($shellWeiSale/1000, 0) }}"
-            yield="" icon="fa-solid fa-truck-droplet" unit=" Ton." color="indigo" detail=""
-            borderColor="border-indigo-500" />
-        <x-card.card-border-l-no title="ยอดขายเมล็ดในปาล์ม" value="฿ {{ number_format($shellPriceSale/1000000, 3) }}"
-            yield="" icon="fa-solid fa-money-bill-trend-up" unit=" MB." color="indigo" detail=""
-            borderColor="border-indigo-500" />
-
-        <!-- EFB -->
-        <x-card.card-border-l-no title="เมล็ดในปาล์มที่ผลิตได้" value="{{ number_format($efbOutput/1000, 0) }}"
-            yield="{{number_format($efbYield, 2)}} %" icon="fa-solid fa-oil-can" unit=" Ton." color="yellow" detail=""
-            borderColor="border-yellow-500" />
-        <x-card.card-border-l-no title="ปริมาณการขายเมล็ดในปาล์ม" value="{{ number_format($efbWeiSale/1000, 0) }}"
-            yield="" icon="fa-solid fa-truck-droplet" unit=" Ton." color="yellow" detail=""
-            borderColor="border-yellow-500" />
-        <x-card.card-border-l-no title="ยอดขายเมล็ดในปาล์ม" value="฿ {{ number_format($efbPriceSale/1000000, 3) }}"
-            yield="" icon="fa-solid fa-money-bill-trend-up" unit=" MB." color="yellow" detail=""
-            borderColor="border-yellow-500" />
-        <!-- Sales -->
-        <x-dashboard.card title="ยอดขายน้ำมันปาล์ม" value="฿ {{ number_format($cpoSales, 2) }}"
-            icon="fa-solid fa-money-bill-trend-up" />
-        <x-dashboard.card title="ราคาขายเฉลี่ย" value="฿ {{ number_format($avgPricePerTon, 2) }}/ตัน"
-            icon="fa-solid fa-scale-balanced" />
-
-        <!-- Capacity -->
-        <x-dashboard.card title="กำลังการผลิตที่ใช้" value="{{ number_format($capacityUtilization, 2) }}%"
-            icon="fa-solid fa-industry" />
-
-        <!-- Cash Flow -->
-        <x-dashboard.card title="กระแสเงินสดสุทธิ" value="฿ {{ number_format($cashFlow, 2) }}"
-            icon="fa-solid fa-cash-register" />
-
-        <!-- Manpower -->
-        <x-dashboard.card title="จำนวนพนักงาน" value="{{ $manpowerCount }} คน" icon="fa-solid fa-users" />
-        <x-card.card-border-l title="จำนวนพนักงาน" value="{{ $manpowerCount }} " icon="fa-solid fa-users" unit="คน"
-            color="blue" detail="สูตร" />
-
-        <x-card.card-body-sc title="ปริมาณปาล์มเข้าผลิต" value="{{ number_format($production) }} "
-            icon="fa-solid fa-industry" unit=" Kg." textColor="green" titleLeft="" valueLeft="" titleRight=""
-            valueRight="" />
-
-        <x-card.card-body-sc title="ต้นทุน CPO" value="฿ {{ number_format($costCPO,2) }} " icon="fa-solid fa-industry"
-            unit="บาท" textColor="red" titleLeft="" valueLeft="" titleRight="" valueRight="" />
-    </div>
     <div class="card" style="width: 300px; padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 1rem;">
         <h4>ยอดขายรวมเดือนนี้</h4>
         <div id="sparklineChart"></div>

@@ -3,18 +3,29 @@
         <!-- Header Section -->
         <div class="flex items-center justify-between p-6 mb-6 bg-white shadow-lg rounded-xl">
             <div>
-                <h2 class="text-2xl font-bold text-blue-600 font-anuphan">รายงานการผลิตน้ำมันปาล์ม</h2>
-                <p class="mt-1 text-sm text-gray-500 font-anuphan">ข้อมูล: {{ \Carbon\Carbon::parse($startDate)->locale('th')->format('j F  ') }} -
+                <h2 class="text-2xl font-bold text-blue-600 font-anuphan">รายงานบัญชีการเงิน</h2>
+                <p class="mt-1 text-sm text-gray-500 font-anuphan">ข้อมูล: {{
+                    \Carbon\Carbon::parse($startDate)->locale('th')->format('j F ') }} -
                     {{ \Carbon\Carbon::parse($endDate)->locale('th')->format('j F Y ') }} </p>
             </div>
             <div class="flex items-center space-x-3">
+                <label for="startDate"
+                    class="items-center inline-block text-sm font-medium text-default-800 me-2 font-anuphan">เลือกวันที่</label>
+                <div class="md:col-span-3">
+                    <input
+                        class="font-semibold text-blue-900 rounded-lg form-input focus:ring-blue-500 focus:border-blue-500"
+                        type="date" id="startDate" wire:model="startDate">
+                </div>
+                <label for="endDate"
+                    class="items-center inline-block text-sm font-medium text-default-800 me-2 font-anuphan">ถึง</label>
+                <div class="md:col-span-3">
+                    <input
+                        class="font-semibold text-blue-900 rounded-lg form-input focus:ring-blue-500 focus:border-blue-500"
+                        type="date" id="endDate" wire:model="endDate">
+                </div>
                 <button
-                    class="flex items-center px-4 py-2 text-white transition bg-green-500 rounded-lg hover:bg-green-600">
-                    <i class="mr-2 fas fa-download"></i> ดาวน์โหลดรายงาน
-                </button>
-                <button
-                    class="flex items-center px-4 py-2 text-white transition bg-blue-500 rounded-lg hover:bg-blue-600">
-                    <i class="mr-2 fas fa-print"></i> พิมพ์รายงาน
+                    class="flex items-center px-4 py-2 text-white transition bg-blue-500 rounded-lg hover:bg-blue-600" wire:click='setDate'>
+                    <i class="mr-2 fa-solid fa-magnifying-glass"></i> ค้นหา
                 </button>
             </div>
         </div>

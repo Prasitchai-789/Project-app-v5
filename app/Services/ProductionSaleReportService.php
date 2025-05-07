@@ -8,7 +8,7 @@ use App\Models\Dashboard\StockRecord;
 use App\Models\PRO\Production;
 use Illuminate\Support\Facades\Log;
 
-class ProductionR1Service
+class ProductionSaleReportService
 {
     protected $selectedDate;
     protected $startDate;

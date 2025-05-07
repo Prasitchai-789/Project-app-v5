@@ -14,6 +14,4 @@
 @section('script')
 
 
-
-
 @endsection

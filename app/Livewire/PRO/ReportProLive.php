@@ -2,10 +2,11 @@
 
 namespace App\Livewire\PRO;
 
-use App\Models\PRO\FFBCountProduction;
 use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\PRO\Production;
+use App\Models\PRO\FFBCountProduction;
+use App\Services\ProductionReportService;
 
 class ReportProLive extends Component
 {
@@ -45,7 +46,6 @@ class ReportProLive extends Component
 
         if ($this->FFBGoodQty > 0) {
             $sumPikUpRemain = ($stuckIn + $steam) * $this->avgPikUp();
-
         } else {
             $sumPikUpRemain = $ffbForward;
         }
@@ -125,6 +125,22 @@ class ReportProLive extends Component
     }
     public function render()
     {
+        // Daily report
+        $service = new ProductionReportService('2025-05-01');
+        $dailyReport = $service->getDailyReport();
+
+        // Monthly report
+        $service = new ProductionReportService('2025-05-01', 'month');
+        $monthlyReport = $service->getRangeReport();
+
+        // Custom date range
+        $service = new ProductionReportService(null, 'range', '2025-04-01', '2025-04-30');
+        $rangeReport = $service->getRangeReport();
+
+        // Change date range after instantiation
+        $service->setDateRange('2025-04-01', 'month');
+        $newReport = $service->getRangeReport();
+
         $production = Production::whereDate('Date', Carbon::parse($this->Date)->format('Y-m-d'))->first();
         $cs = FFBCountProduction::whereDate('Date', Carbon::parse($this->Date)->format('Y-m-d'))->first();
 

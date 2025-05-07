@@ -4,15 +4,19 @@ namespace App\Services;
 
 use App\Models\WIN\GLDT;
 use Illuminate\Support\Facades\Log;
+use Carbon\Carbon;
 
 class FinancialReportService
 {
-    public function generateReport($year, $month)
+    public function generateReport($year, $month = null, $startDate = null, $endDate = null)
     {
+        // Determine if we're doing monthly or date range report
+        $isDateRange = ($startDate && $endDate);
+
         // รายรับ
         $revenueData = $this->getAccountData(
             [
-                4010 => 'น้ำมัน',
+                4010 => 'น้ำมันปาล์ม',
                 4012 => 'เมล็ดใน',
                 4023 => 'กะลาปาล์ม (เพียว)',
                 4025 => 'ทะลายปาล์ม',
@@ -20,14 +24,20 @@ class FinancialReportService
                 4027 => 'ขี้เค้ก',
             ],
             $year,
-            $month
+            $month,
+            false,
+            $startDate,
+            $endDate
         );
 
         // รายจ่าย - ซื้อทะลายปาล์ม
         $purchaseData = $this->getAccountData(
             [4054 => 'ผลปาล์มทะลาย'],
             $year,
-            $month
+            $month,
+            false,
+            $startDate,
+            $endDate
         );
 
         // เงินเดือน
@@ -41,7 +51,10 @@ class FinancialReportService
                 4070 => 'ค่าตำแหน่ง',
             ],
             $year,
-            $month
+            $month,
+            true,
+            $startDate,
+            $endDate
         );
 
         // สวัสดิการ
@@ -57,11 +70,12 @@ class FinancialReportService
                 4126 => 'ค่าเบี้ยขยันพนักงาน',
                 4127 => 'ค่าเบี้ยเลี้ยง',
                 4128 => 'ค่าใช่จ่ายประมาณการผลประโยชน์พนักงาน'
-                // ... เพิ่ม AccID อื่นๆ
             ],
             $year,
             $month,
-            true // ใช้ whereIn แทน where
+            true,
+            $startDate,
+            $endDate
         );
 
         // โรงงาน
@@ -75,7 +89,9 @@ class FinancialReportService
             ],
             $year,
             $month,
-            true // ใช้ whereIn แทน where
+            true,
+            $startDate,
+            $endDate
         );
 
         $factoryMAData = $this->getAccountData(
@@ -88,7 +104,9 @@ class FinancialReportService
             ],
             $year,
             $month,
-            true // ใช้ whereIn แทน where
+            true,
+            $startDate,
+            $endDate
         );
 
         $factoryElectricityData = $this->getAccountData(
@@ -97,6 +115,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            false,
+            $startDate,
+            $endDate
         );
 
         $factoryFuelData = $this->getAccountData(
@@ -105,6 +126,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            false,
+            $startDate,
+            $endDate
         );
 
         $factoryLPGData = $this->getAccountData(
@@ -113,6 +137,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            false,
+            $startDate,
+            $endDate
         );
 
         $officeData = $this->getAccountData(
@@ -128,7 +155,9 @@ class FinancialReportService
             ],
             $year,
             $month,
-            true
+            true,
+            $startDate,
+            $endDate
         );
 
         $officeMAData = $this->getAccountData(
@@ -143,7 +172,9 @@ class FinancialReportService
             ],
             $year,
             $month,
-            true
+            true,
+            $startDate,
+            $endDate
         );
 
         $officeElectricityData = $this->getAccountData(
@@ -152,6 +183,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            false,
+            $startDate,
+            $endDate
         );
 
         $officePhoneData = $this->getAccountData(
@@ -160,6 +194,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            false,
+            $startDate,
+            $endDate
         );
 
         $officeEntertainmentData = $this->getAccountData(
@@ -170,9 +207,10 @@ class FinancialReportService
             ],
             $year,
             $month,
-            true
+            true,
+            $startDate,
+            $endDate
         );
-
 
         $TravelData = $this->getAccountData(
             [
@@ -185,6 +223,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            true,
+            $startDate,
+            $endDate
         );
 
         $CSRData = $this->getAccountData(
@@ -193,6 +234,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            false,
+            $startDate,
+            $endDate
         );
 
         $insuranceData = $this->getAccountData(
@@ -203,6 +247,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            true,
+            $startDate,
+            $endDate
         );
 
         $carData = $this->getAccountData(
@@ -213,6 +260,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            true,
+            $startDate,
+            $endDate
         );
 
         $interestData = $this->getAccountData(
@@ -221,6 +271,9 @@ class FinancialReportService
             ],
             $year,
             $month,
+            false,
+            $startDate,
+            $endDate
         );
 
         $chargeData = $this->getAccountData(
@@ -248,10 +301,19 @@ class FinancialReportService
             ],
             $year,
             $month,
-            true
+            true,
+            $startDate,
+            $endDate
         );
 
+        // Prepare report period information
+        $reportPeriod = $isDateRange
+            ? Carbon::parse($startDate)->format('Y-m-d') . ' to ' . Carbon::parse($endDate)->format('Y-m-d')
+            : Carbon::create($year, $month)->format('F Y');
+
         return [
+            'report_period' => $reportPeriod,
+            'is_date_range' => $isDateRange,
             'revenue' => $revenueData,
             'purchase' => $purchaseData,
             'salary' => $salaryData,
@@ -358,7 +420,7 @@ class FinancialReportService
         ];
     }
 
-    private function getAccountData($accIDMap, $year, $month, $useWhereIn = false)
+    private function getAccountData($accIDMap, $year, $month, $useWhereIn = false, $startDate = null, $endDate = null)
     {
         $results = [];
         $totalDr = 0;
@@ -366,7 +428,7 @@ class FinancialReportService
 
         if ($useWhereIn) {
             $accIDs = array_keys($accIDMap);
-            $query = $this->buildQuery($accIDs, $year, $month, true);
+            $query = $this->buildQuery($accIDs, $year, $month, true, $startDate, $endDate);
             $summaryAmnt = $query->get();
 
             foreach ($summaryAmnt as $item) {
@@ -381,7 +443,7 @@ class FinancialReportService
         } else {
             foreach ($accIDMap as $AccID => $accField) {
                 try {
-                    $query = $this->buildQuery($AccID, $year, $month);
+                    $query = $this->buildQuery($AccID, $year, $month, false, $startDate, $endDate);
                     $summaryAmnt = $query->get();
 
                     $results[$AccID] = [
@@ -405,17 +467,27 @@ class FinancialReportService
         ];
     }
 
-    private function buildQuery($accID, $year, $month, $isWhereIn = false)
+    private function buildQuery($accID, $year, $month, $isWhereIn = false, $startDate = null, $endDate = null)
     {
         $query = GLDT::join('GLHD', 'GLDT.GLID', '=', 'GLHD.GLID')
             ->join('EMAcc', 'GLDT.AccID', '=', 'EMAcc.AccID')
-            ->whereYear('GLHD.DocuDate', $year)
-            ->whereMonth('GLHD.DocuDate', $month)
             ->selectRaw('GLDT.AccID, EMAcc.AccName, SUM(GLDT.DrAmnt) AS total_dr, SUM(GLDT.CrAmnt) AS total_cr')
             ->groupBy('GLDT.AccID', 'EMAcc.AccName')
             ->orderByDesc('total_dr');
 
-            
+        if ($startDate && $endDate) {
+            // Date range query
+            $query->whereBetween('GLHD.DocuDate', [
+                Carbon::parse($startDate)->startOfDay(),
+                Carbon::parse($endDate)->endOfDay()
+            ]);
+        } else {
+            // Monthly query
+            $query->whereYear('GLHD.DocuDate', $year);
+            if ($month) {
+                $query->whereMonth('GLHD.DocuDate', $month);
+            }
+        }
 
         if ($isWhereIn) {
             $query->whereIn('GLDT.AccID', $accID);

@@ -5,13 +5,10 @@ namespace App\Livewire\Dashboard;
 use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\HRE\Employee;
-use App\Models\PRO\Production;
-use App\Services\FinancialService;
-use App\Services\ProductionService;
-use App\Services\PalmPurchaseService;
-use App\Services\ProductionR1Service;
-use App\Services\PalmPurchaseR1Service;
 use App\Services\FinancialReportService;
+use App\Services\FinancialReportServiceR01;
+use App\Services\PalmPurchaseReportService;
+use App\Services\ProductionSaleReportService;
 
 class DashboardLive extends Component
 {
@@ -47,27 +44,35 @@ class DashboardLive extends Component
     public $startDate;
     public $endDate;
 
+
+
     public function mount()
     {
 
-        $year = 2025;
-        $month = 4;
         $year = now()->year;
-        $this->startDate = Carbon::create($year, 1, 1)->startOfDay();
-        $this->endDate = now()->subDay();
+        $this->startDate = Carbon::create($year, 1, 1)->startOfDay()->format('Y-m-d');
+        $this->endDate = now()->subDay()->format('Y-m-d');
 
-        $startDate = $this->startDate;
-        $endDate = $this->endDate;
 
-        $reportService = new FinancialService();
+    }
+    public function setDate()
+    {
+        $this->validate([
+            'startDate' => 'required|date',
+            'endDate' => 'required|date|after_or_equal:startDate',
+        ]);
+    }
+    public function render()
+    {
+        $reportService = new FinancialReportService();
         $this->reportData = $reportService->generateReport(null, null, $this->startDate, $this->endDate);
 
+        $service = new PalmPurchaseReportService();
+        $dailyData = $service->getDailyBreakdown($this->startDate, $this->endDate);
 
 
-        $purchaseService = new PalmPurchaseService();
-        $service = new PalmPurchaseR1Service(null, 'range', $this->startDate, $this->endDate);
-        $monthlySummary = $service->getDateRangeSummary($this->startDate,$this->endDate);
-        // dd($report);
+        $service = new PalmPurchaseReportService(null, 'range', $this->startDate, $this->endDate);
+        $monthlySummary = $service->getDateRangeSummary($this->startDate, $this->endDate);
 
 
         $goodMap = [
@@ -90,10 +95,8 @@ class DashboardLive extends Component
         //     );
         // }
 
-        $service = new ProductionR1Service(null, 'range', $this->startDate, $this->endDate);
+        $service = new ProductionSaleReportService(null, 'range', $this->startDate, $this->endDate);
         $productionSummaryMonth = $service->getProductionSummary($goodMap);
-
-        // dd($productionSummaryMonth);
 
 
         $this->totalPalmIn = $monthlySummary['total_palm_with_amnt2'];
@@ -154,9 +157,6 @@ class DashboardLive extends Component
         $this->cashFlowData = [
             ['name' => 'กระแสเงินสด', 'data' => [30000, 40000, 19000, 60000], 'categories' => ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.']]
         ];
-    }
-    public function render()
-    {
         return view('livewire.dashboard.dashboard-live', [
             'reportData' => $this->reportData,
         ]);
