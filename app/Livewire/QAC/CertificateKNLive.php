@@ -53,6 +53,11 @@ class CertificateKNLive extends Component
     public $car_number;
     public $search = '';
 
+    public bool $isLoading = false;
+    public function initLoading()
+    {
+        $this->isLoading = true;
+    }
     public function openModal()
     {
         $this->edit = false;
@@ -358,6 +363,7 @@ class CertificateKNLive extends Component
 
     public function generatePdf($id)
     {
+        $this->isLoading = true; // เริ่มโหลด
         $employeeUser = Auth::user();
         if ($employeeUser) {
             $employeeId = $employeeUser->emp_id;
@@ -381,8 +387,8 @@ class CertificateKNLive extends Component
         } else {
             $signature =  '';
         }
-
-
+        sleep(1); 
+        $this->isLoading = false;
         $COAData = [
             'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
             'customer' => $certificate->soPlan->emCust->CustName ?? '',
@@ -404,6 +410,7 @@ class CertificateKNLive extends Component
 
     public function generatePdfCar($id)
     {
+        $this->isLoading = true; // เริ่มโหลด
         $employeeUser = Auth::user();
         if ($employeeUser) {
             $employeeId = $employeeUser->emp_id;
@@ -429,8 +436,8 @@ class CertificateKNLive extends Component
         } else {
             $signature =  '';
         }
-
-
+        sleep(1);
+        $this->isLoading = false;
         $COAData = [
             'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
             'customer' => $certificate->soPlan->emCust->CustName ?? '',

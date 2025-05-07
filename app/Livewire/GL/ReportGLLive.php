@@ -14,7 +14,7 @@ class ReportGLLive extends Component
     public function render()
     {
         $year = 2025;
-        $month = 4;
+        $month = 5;
         $reportService = new FinancialReportService();
         $reportData = $reportService->generateReport($year, $month);
         //-----------------รายรับ-----------------//

@@ -56,6 +56,11 @@ class CertificateLive extends Component
     public $cust_name;
     public $car_number;
     public $search = '';
+    public bool $isLoading = false;
+    public function initLoading()
+    {
+        $this->isLoading = true;
+    }
 
     public function openModal()
     {
@@ -374,6 +379,7 @@ class CertificateLive extends Component
 
     public function generatePdf($id)
     {
+        $this->isLoading = true; // เริ่มโหลด
         $employeeUser = Auth::user();
         if ($employeeUser) {
             $employeeId = $employeeUser->emp_id;
@@ -416,11 +422,15 @@ class CertificateLive extends Component
             'coa_user' => $signature,
             'coa_mgr' => $certificate->coa_mgr,
         ];
+
+        sleep(1); 
+
         $this->dispatch(
             'modifyPdfCOA',
             COAData: $COAData
         );
+
     }
 
-  
+
 }

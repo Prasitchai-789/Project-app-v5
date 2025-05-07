@@ -415,6 +415,8 @@ class FinancialReportService
             ->groupBy('GLDT.AccID', 'EMAcc.AccName')
             ->orderByDesc('total_dr');
 
+            
+
         if ($isWhereIn) {
             $query->whereIn('GLDT.AccID', $accID);
         } else {
