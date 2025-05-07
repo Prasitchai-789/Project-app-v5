@@ -2,11 +2,15 @@
 
 namespace App\Livewire\Dashboard;
 
+use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\HRE\Employee;
 use App\Models\PRO\Production;
+use App\Services\FinancialService;
 use App\Services\ProductionService;
 use App\Services\PalmPurchaseService;
+use App\Services\ProductionR1Service;
+use App\Services\PalmPurchaseR1Service;
 use App\Services\FinancialReportService;
 
 class DashboardLive extends Component
@@ -40,31 +44,30 @@ class DashboardLive extends Component
 
     public $monthlySalesData, $monthlyCostData, $oerComparisonData, $cashFlowData;
 
+    public $startDate;
+    public $endDate;
+
     public function mount()
     {
 
         $year = 2025;
         $month = 4;
+        $year = now()->year;
+        $this->startDate = Carbon::create($year, 1, 1)->startOfDay();
+        $this->endDate = now()->subDay();
 
-        $startDate = \Carbon\Carbon::create($year, $month, 1)->startOfMonth();
-        $endDate = \Carbon\Carbon::create($year, $month, 1)->endOfMonth();
+        $startDate = $this->startDate;
+        $endDate = $this->endDate;
 
-        $reportService = new FinancialReportService();
-        $this->reportData = $reportService->generateReport($year, $month);
-    //    dd($this->reportData['revenue']['data']);
+        $reportService = new FinancialService();
+        $this->reportData = $reportService->generateReport(null, null, $this->startDate, $this->endDate);
 
 
 
         $purchaseService = new PalmPurchaseService();
-
-        // ข้อมูลรายปี
-        $yearlySummary = $purchaseService->getYearlySummary($year);
-
-        // ข้อมูลรายเดือน
-        $monthlySummary = $purchaseService->getMonthlySummary($year, $month);
-
-        // ข้อมูลล่าสุด
-        $latestDate = $purchaseService->getLatestDocumentDate();
+        $service = new PalmPurchaseR1Service(null, 'range', $this->startDate, $this->endDate);
+        $monthlySummary = $service->getDateRangeSummary($this->startDate,$this->endDate);
+        // dd($report);
 
 
         $goodMap = [
@@ -74,21 +77,22 @@ class DashboardLive extends Component
             2149 => 'efb',
         ];
 
-        $productionServiceDay = new ProductionService();
-        $dailyData = [];
+        // $productionServiceDay = new ProductionService();
 
-        foreach ($goodMap as $goodID => $stockField) {
-            $dailyData[$goodID] = $productionServiceDay->getDailyProductionData(
-                $goodID,
-                $stockField,
-                $startDate,
-                $endDate
-            );
-        }
+        // $dailyData = [];
 
-        $productionService = new ProductionService($startDate, 'month');
+        // foreach ($goodMap as $goodID => $stockField) {
+        //     $dailyData[$goodID] = $productionServiceDay->getDailyProductionData(
+        //         $goodID,
+        //         $stockField,
+        //         $startDate,
+        //         $endDate
+        //     );
+        // }
 
-        $productionSummaryMonth = $productionService->getProductionSummary($goodMap);
+        $service = new ProductionR1Service(null, 'range', $this->startDate, $this->endDate);
+        $productionSummaryMonth = $service->getProductionSummary($goodMap);
+
         // dd($productionSummaryMonth);
 
 
@@ -103,7 +107,7 @@ class DashboardLive extends Component
         $this->cpoWeiSale = $productionSummaryMonth['data'][2147]['NetWei'];
         $this->cpoPriceSale = $this->reportData['revenue']['data'][4010]['summaryAmnt'][0]['total_cr'] ?? 0;
 
-        $this->costCPO = ( $this->avgPricePerTonFFB / $this->cpoYield ) * 100 ;
+        $this->costCPO = ($this->avgPricePerTonFFB / $this->cpoYield) * 100;
 
         $this->pknOutput = $productionSummaryMonth['data'][2152]['Production'];
         $this->pknYield = $productionSummaryMonth['data'][2152]['Yield'];

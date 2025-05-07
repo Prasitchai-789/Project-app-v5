@@ -4,7 +4,8 @@
         <div class="flex items-center justify-between p-6 mb-6 bg-white shadow-lg rounded-xl">
             <div>
                 <h2 class="text-2xl font-bold text-blue-600 font-anuphan">รายงานการผลิตน้ำมันปาล์ม</h2>
-                <p class="mt-1 text-sm text-gray-500">ประจำเดือน </p>
+                <p class="mt-1 text-sm text-gray-500 font-anuphan">ข้อมูล: {{ \Carbon\Carbon::parse($startDate)->locale('th')->format('j F  ') }} -
+                    {{ \Carbon\Carbon::parse($endDate)->locale('th')->format('j F Y ') }} </p>
             </div>
             <div class="flex items-center space-x-3">
                 <button
