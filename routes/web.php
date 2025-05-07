@@ -107,7 +107,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-RPO']], fu
 //-------- MAR ------//
 Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user-RPO|user-MAR']], function () {
     Route::get('/sales-plan', [SalesPlanController::class, 'salesPlan'])->name('sales-plan');
-    Route::get('/sales-invoice', [SaleInvoiceController::class, 'saleInvoice'])->name('sales-invoice');
+
 });
 
 //-------- ACC ------//
@@ -141,6 +141,7 @@ Route::group(['middleware' => ['auth', 'role:developer']], function () {
     Route::get('/stock/record', [RecordController::class, 'stockRecordForm'])->name('stock.record');
     Route::get('/dashboard/all', [RecordController::class, 'dashboard'])->name('dashboard.all');
     Route::get('/gl/report', [GLController::class,'reportGL'])->name('gl.report');
+    Route::get('/sales-invoice', [SaleInvoiceController::class, 'saleInvoice'])->name('sales-invoice');
 });
 
 //-------- GM ------//
