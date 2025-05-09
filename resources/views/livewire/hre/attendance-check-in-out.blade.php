@@ -23,22 +23,40 @@
     <h1>{{$show}}</h1>
     <script>
         window.addEventListener('get-location', () => {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    (position) => {
-                        @this.set('latitude', position.coords.latitude);
-                        @this.set('longitude', position.coords.longitude);
-                    },
-                    (error) => {
-                        console.error("Error getting location: ", error);
-                        alert('ไม่สามารถระบุตำแหน่งได้');
-                    }
-                );
-            } else {
-                alert('เบราว์เซอร์ของคุณไม่รองรับการระบุตำแหน่ง');
+            if (!navigator.geolocation) {
+                alert('เบราว์เซอร์ไม่รองรับการระบุตำแหน่ง');
+                return;
             }
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    @this.set('latitude', position.coords.latitude);
+                    @this.set('longitude', position.coords.longitude);
+                },
+                (error) => {
+                    let errorMessage = '';
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = 'คุณปิดการเข้าถึงตำแหน่ง กรุณาอนุญาตใน Settings';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = 'ข้อมูลตำแหน่งไม่พร้อมใช้งาน';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = 'การขอตำแหน่งใช้เวลานานเกินไป';
+                            break;
+                        default:
+                            errorMessage = 'เกิดข้อผิดพลาดไม่ทราบสาเหตุ';
+                    }
+                    alert(errorMessage);
+                },
+                {
+                    enableHighAccuracy: true,  // ใช้ GPS แม่นยำสูง
+                    timeout: 10000,          // หมดเวลาใน 10 วินาที
+                    maximumAge: 0            // ไม่ใช้ค่าแคช
+                }
+            );
         });
     </script>
 
-<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
 </div>
