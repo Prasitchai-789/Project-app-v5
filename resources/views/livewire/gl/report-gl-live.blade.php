@@ -53,7 +53,7 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="px-4 py-2 border-b">ซื้อทะลายปาล์ม</td>
+                        <td class="px-4 py-2 border-b">ซื้อผลปาล์มทะลาย</td>
                         <td class="px-4 py-2 text-right border-b">
                             {{ number_format($reportData['purchase']['total_dr'], 2) }}
                         </td>
@@ -189,7 +189,7 @@
             <h3 class="mb-4 text-lg font-bold">รายจ่าย</h3>
 
             <!-- ซื้อทะลายปาล์ม -->
-            <h4 class="mt-4 font-semibold">ซื้อทะลายปาล์ม</h4>
+            <h4 class="mt-4 font-semibold">ซื้อผลปาล์มทะลาย</h4>
             @include('gl._account_table', [
             'data' => $reportData['purchase']['data'],
             'totalDr' => $reportData['purchase']['total_dr'],

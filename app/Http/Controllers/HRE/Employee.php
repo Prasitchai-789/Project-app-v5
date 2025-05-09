@@ -60,4 +60,9 @@ class Employee extends Controller
         return view('hre.employee-dashboard-index');
     }
 
+    public function attendance()
+    {
+        return view('hre.employee-dashboard-index');
+    }
+
 }

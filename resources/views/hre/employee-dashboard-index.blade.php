@@ -7,6 +7,7 @@
 @section('content')
 
 <livewire:hre.employee-dashboard-live/>
+<livewire:hre.attendance-check-in-out/>
 
 @endsection
 
