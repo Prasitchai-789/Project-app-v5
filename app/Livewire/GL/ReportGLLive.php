@@ -15,13 +15,17 @@ class ReportGLLive extends Component
     {
         $year = now()->year;
         $this->startDate = Carbon::create($year, 1, 1)->startOfDay()->format('Y-m-d');
-        $this->endDate = now()->subDay()->format('Y-m-d');
+        $this->endDate = now()->subMonthNoOverflow()->endOfMonth()->format('Y-m-d');
+        // $this->startDate = '2025-04-01';
+        // $this->endDate = '2025-04-30';
     }
 
     public function setDate()
     {
-        $this->startDate;
-        $this->endDate;
+        $this->validate([
+            'startDate' => 'required|date',
+            'endDate' => 'required|date|after_or_equal:startDate',
+        ]);
     }
     public function render()
     {

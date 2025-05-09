@@ -24,7 +24,8 @@
                         type="date" id="endDate" wire:model="endDate" wire:change="setDate">
                 </div>
                 <button
-                    class="flex items-center px-4 py-2 text-white transition bg-blue-500 rounded-lg hover:bg-blue-600" wire:click='setDate'>
+                    class="flex items-center px-4 py-2 text-white transition bg-blue-500 rounded-lg hover:bg-blue-600"
+                    wire:click='setDate'>
                     <i class="mr-2 fa-solid fa-magnifying-glass"></i> ค้นหา
                 </button>
             </div>
@@ -32,20 +33,51 @@
     </div>
 
     <div class="grid grid-cols-1 gap-4 px-4 pt-0 pb-2 md:grid-cols-2 lg:grid-cols-3">
+        <div class="p-4 bg-white border-l-4 border-blue-500 rounded-lg shadow-md">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-medium text-gray-700 font-anuphan">รายได้รวมเดือนนี้</h3>
+                <div class="px-2 py-1 text-xs font-semibold text-blue-800 bg-blue-100 rounded-full"></div>
+            </div>
+            <div id="sparklineChart"></div>
+            <div class="flex items-center">
+                <i class="mt-1 text-3xl text-blue-600 fa-solid fa-sack-dollar"></i>
+                <div class="pl-6">
+                    <p class="mt-2 text-3xl font-bold text-blue-600">฿ {{ number_format($totalRevenue/1000000, 3)
+                        }}<span class="text-xl"> MB.</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 bg-white border-l-4 border-red-500 rounded-lg shadow-md">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-medium text-gray-700 font-anuphan">ค่าใช้จ่าย</h3>
+                <div class="px-2 py-1 text-xs font-semibold text-red-800 bg-red-100 rounded-full"></div>
+            </div>
+            <div id="expensesLineChart"></div>
+            <div class="flex items-center">
+                <i class="mt-1 text-3xl text-red-600 fa-solid fa-coins"></i>
+                <div class="pl-6">
+                    <p class="mt-2 text-3xl font-bold text-red-600">฿ {{ number_format($totalCost/1000000, 3) }}<span
+                            class="text-xl"> MB.</span></p>
+                </div>
+            </div>
+        </div>
         <!-- Executive Summary -->
+        {{--
         <x-card.card-border-l title="รายได้รวมเดือนนี้" value="฿  {{ number_format($totalRevenue/1000000, 3) }}"
-            icon="fa-solid fa-sack-dollar" unit=" MB." color="blue" detail="" />
+            icon="fa-solid fa-sack-dollar" unit=" MB." color="blue" detail="" /> --}}
+        {{--
         <x-card.card-border-l title="ค่าใช้จ่าย" value="฿  {{ number_format($totalCost/1000000, 3) }}"
-            icon="fa-solid fa-coins" unit=" MB." color="red" detail="" borderColor="border-red-500" />
+            icon="fa-solid fa-coins" unit=" MB." color="red" detail="" borderColor="border-red-500" /> --}}
         <x-card.card-border-l title="กำไรสุทธิ" value="฿  {{ number_format($netProfit/1000000, 3) }}"
-            icon="fa-solid fa-chart-line" unit=" MB." color="green" detail="" borderColor="border-green-500" />
+            icon="fa-solid fa-chart-line" unit=" MB." color="{{ $netProfit > 0 ? 'green' : 'red' }}" detail=""
+            borderColor="border-green-500" />
 
         <!-- Production Summary -->
         <x-card.card-body-sc title="รับซื้อผลปาล์ม" value="฿ {{number_format($PriceFFB,3)}}"
             icon="fa-solid fa-truck-droplet" unit=" MB." textColor="orange" titleLeft="ผลปาล์ม"
             valueLeft="{{number_format($totalPalmIn/1000,2)}} Ton." titleRight="ราคาเฉลี่ย"
             valueRight="฿ {{ number_format($avgPricePerTonFFB,2) }} " />
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-1">
+        {{-- <div class="grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-1">
             <!-- Capacity -->
             <x-dashboard.card title="ปริมาณปาล์มเข้าผลิต" value="{{ number_format($production, 0) }}"
                 icon="fa-solid fa-industry" />
@@ -53,9 +85,9 @@
             <!-- Cash Flow -->
             <x-dashboard.card title="ต้นทุน" value="฿ {{ number_format($costCPO, 2) }}"
                 icon="fa-solid fa-cash-register" />
-        </div>
+        </div> --}}
     </div>
-    <div class="mx-4 overflow-hidden bg-white shadow-lg rounded-xl">
+    {{-- <div class="mx-4 overflow-hidden bg-white shadow-lg rounded-xl">
         <div class="px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 font-anuphan">
             <h2 class="text-xl font-bold text-white">รายงานการผลิตและยอดขาย</h2>
             <p class="text-sm text-blue-100">ข้อมูลประจำเดือน {{ \Carbon\Carbon::now()->format('F Y') }}</p>
@@ -239,20 +271,8 @@
         <div class="px-6 py-3 text-xs text-right text-gray-500 bg-gray-50">
             อัปเดตล่าสุด: {{ \Carbon\Carbon::now()->format('j F Y H:i') }}
         </div>
-    </div>
+    </div> --}}
 
-
-    <div class="card" style="width: 300px; padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 1rem;">
-        <h4>ยอดขายรวมเดือนนี้</h4>
-        <div id="sparklineChart"></div>
-        <p><strong>{{ number_format(400, 2) }} บาท</strong></p>
-    </div>
-
-    <div class="card" style="width: 300px; padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 1rem;">
-        <h4>ยอดขายรวมเดือนนี้</h4>
-        <div id="sparkBarChart"></div>
-        <p><strong>{{ number_format(600, 2) }} บาท</strong></p>
-    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -265,13 +285,13 @@
                 }
             },
             series: [{
-                data: [100, 150, 120, 180, 170, 200]
+                data: @json($revenueDataChart)
             }],
             stroke: {
                 curve: 'smooth',
                 width: 3
             },
-            colors: ['#00b894'],
+            colors: ['#556ee6'],
             tooltip: {
                 enabled: false
             }
@@ -281,6 +301,35 @@
         chart.render();
     });
     </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+    var options = {
+        chart: {
+            type: 'area',
+            height: 80,
+            sparkline: {
+                enabled: true
+            }
+        },
+        series: [{
+            data: @json($ExpensesDataChart)
+        }],
+        stroke: {
+            curve: 'smooth',
+            width: 3
+        },
+        colors: ['#f46a6a'],
+        tooltip: {
+            enabled: false
+        }
+    };
+
+    var chart = new ApexCharts(document.querySelector("#expensesLineChart"), options);
+    chart.render();
+});
+    </script>
+
     <script>
         document.addEventListener('DOMContentLoaded', function () {
         var options = {
@@ -299,7 +348,7 @@
         },
     },
             series: [{
-                data: [100, 150, 120, 180, 170, 200]
+                data: @json($ExpensesDataChart)
             }],
             stroke: {
                 curve: 'smooth',
@@ -315,15 +364,4 @@
         chart.render();
     });
     </script>
-
-    <!-- Charts -->
-    <div class="p-4">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <x-dashboard.chart title="ยอดขายรายเดือน" :series="$monthlySalesData" type="bar" />
-            <x-dashboard.chart title="ต้นทุนรวมรายเดือน" :series="$monthlyCostData" type="area" />
-            <x-dashboard.chart title="OER เปรียบเทียบ" :series="$oerComparisonData" type="line" />
-            <x-dashboard.chart title="กระแสเงินสดรายเดือน" :series="$cashFlowData" type="line" />
-        </div>
-    </div>
-
 </div>

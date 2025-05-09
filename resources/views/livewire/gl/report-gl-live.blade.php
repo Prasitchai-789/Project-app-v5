@@ -24,22 +24,164 @@
                         type="date" id="endDate" wire:model="endDate">
                 </div>
                 <button
-                    class="flex items-center px-4 py-2 text-white transition bg-blue-500 rounded-lg hover:bg-blue-600" wire:click='setDate'>
-                    <i class="mr-2 fa-solid fa-magnifying-glass"></i> ค้นหา
+                    class="flex items-center px-4 py-2 text-white transition bg-blue-500 rounded-lg hover:bg-blue-600 font-anuphan"
+                    wire:click='setDate'>
+                    <i class="mr-2 fa-solid fa-magnifying-glass "></i> ค้นหา
                 </button>
             </div>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 font-anuphan">
         <!-- รายรับ -->
-        <div class="p-6 bg-white rounded-lg shadow">
+        <div class="p-6 bg-white rounded-lg shadow font-anuphan">
             <h3 class="mb-4 text-lg font-bold">รายรับ</h3>
             @include('gl._account_table', [
             'data' => $reportData['revenue']['data'],
             'totalDr' => $reportData['revenue']['total_dr'],
             'totalCr' => $reportData['revenue']['total_cr']
             ])
+
+            <h3 class="mt-6 mb-4 text-lg font-bold font-anuphan">รายจ่าย</h3>
+            <table class="min-w-full font-anuphan">
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="px-4 py-2 text-left">บัญชี</th>
+                        <th class="px-4 py-2 text-right">เดบิต</th>
+                        <th class="px-4 py-2 text-right">เครดิต</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ซื้อทะลายปาล์ม</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['purchase']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['purchase']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">เงินเดือน - ค่าล่วงเวลา</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['salary']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['salary']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ค่าใช้จ่ายส่วน โรงงาน</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['sumFactoryDr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['sumFactoryCr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ค่าใช้จ่ายส่วน สำนักงาน</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['sumOfficeDr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['sumOfficeCr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">สวัสดิการ</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['benefits']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['benefits']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ค่าบริจากการกุศล</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['CSR']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['CSR']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ค่าใช้จ่ายในการเดินทาง</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['Travel']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['Travel']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ค่าประกันภัย</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['insurance']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['insurance']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ค่าซ่อมแซมบำรุงรักษาและค่าภาษี - รถยนต์</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['car']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['car']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ค่าบริการ ดอกเบี้ย</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['sumInterestDr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['sumInterestCr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ค่าขนส่งสินค้า</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['transport']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['transport']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">งานระหว่างก่อสร้าง</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['project']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['project']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border-b">ค่านายหน้า</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['other']['total_dr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['other']['total_cr'], 2) }}
+                        </td>
+                    </tr>
+                    <!-- แสดงผลรวมทั้งหมด -->
+                    <tr class="font-bold bg-gray-50">
+                        <td class="px-4 py-2">รวมทั้งหมด</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['totalExpensesDr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($reportData['totalExpensesCr'], 2) }}
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
         </div>
 
         <!-- รายจ่าย -->
@@ -311,9 +453,65 @@
                 </tbody>
             </table>
 
+            <h4 class="mt-4 font-semibold">ค่าใช้จ่าย อื่นๆ</h4>
+            <table class="min-w-full">
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="px-4 py-2 text-left">บัญชี</th>
+                        <th class="px-4 py-2 text-right">เดบิต</th>
+                        <th class="px-4 py-2 text-right">เครดิต</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($reportData['transport']['data'] as $accID => $item)
+                    <tr>
+                        <td class="px-4 py-2 border-b">{{ $item['accountName'] }} ({{ $accID }})</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($item['summaryAmnt']->sum('total_dr'), 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($item['summaryAmnt']->sum('total_cr'), 2) }}
+                        </td>
+                    </tr>
+                    @endforeach
+                    @foreach($reportData['project']['data'] as $accID => $item)
+                    <tr>
+                        <td class="px-4 py-2 border-b">{{ $item['accountName'] }} ({{ $accID }})</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($item['summaryAmnt']->sum('total_dr'), 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($item['summaryAmnt']->sum('total_cr'), 2) }}
+                        </td>
+                    </tr>
+                    @endforeach
+                    @foreach($reportData['other']['data'] as $accID => $item)
+                    <tr>
+                        <td class="px-4 py-2 border-b">{{ $item['accountName'] }} ({{ $accID }})</td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($item['summaryAmnt']->sum('total_dr'), 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right border-b">
+                            {{ number_format($item['summaryAmnt']->sum('total_cr'), 2) }}
+                        </td>
+                    </tr>
+                    @endforeach
+                    <!-- แสดงผลรวมทั้งหมด -->
+                    <tr class="font-bold bg-gray-50">
+                        <td class="px-4 py-2">รวมทั้งหมด</td>
+                        <td class="px-4 py-2 text-right">
+                            {{ number_format($reportData['sumOtherDr'], 2) }}
+                        </td>
+                        <td class="px-4 py-2 text-right">
+                            {{ number_format($reportData['sumOtherCr'], 2) }}
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
 
             <!-- รวมเงินเดือน + สวัสดิการ -->
-            <div class="p-3 mt-4 bg-gray-100 rounded">
+            <div class="p-3 mt-4 bg-gray-100 rounded font-anuphan">
                 <p class="font-bold">รวมค่าใช้จ่าย:</p>
                 <p class="font-bold">เดบิต: {{ number_format($reportData['totalDr'], 2) }}</p>
                 <p class="font-bold">เครดิต: {{ number_format($reportData['totalCr'], 2) }}</p>

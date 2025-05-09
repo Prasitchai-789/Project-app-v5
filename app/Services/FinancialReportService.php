@@ -25,7 +25,7 @@ class FinancialReportService
             ],
             $year,
             $month,
-            false,
+            true,
             $startDate,
             $endDate
         );
@@ -35,7 +35,7 @@ class FinancialReportService
             [4054 => 'ผลปาล์มทะลาย'],
             $year,
             $month,
-            false,
+            true,
             $startDate,
             $endDate
         );
@@ -85,6 +85,8 @@ class FinancialReportService
                 4072 => 'ซื้ออะไหล่',
                 4081 => 'ค่าวัสดุอุปกรณ์โรงงาน',
                 4082 => 'ค่าใช้จ่ายเบ็ดเตล็ดโรงงาน',
+                3192 => 'เครื่องจักร',
+                3193 => 'เครื่องมือเครื่องใช้โรงงาน',
                 4083 => 'ค่าใช้จ่ายในการผลิตอื่น ๆ',
             ],
             $year,
@@ -141,6 +143,16 @@ class FinancialReportService
             $startDate,
             $endDate
         );
+        $projectData = $this->getAccountData(
+            [
+                3211 => 'งานระหว่างก่อสร้าง',
+            ],
+            $year,
+            $month,
+            false,
+            $startDate,
+            $endDate
+        );
 
         $officeData = $this->getAccountData(
             [
@@ -150,8 +162,10 @@ class FinancialReportService
                 4152 => 'ค่าเช่า-เครื่องถ่ายเอกสาร',
                 4158 => 'ค่าบริการบำรุงรักษาระบบ',
                 4073 => 'ซื้อ อุปกรณ์สำนักงาน',
+                3197 => 'โปรแกรมคอมพิวเตอร์',
                 4129 => 'ค่าใช้จ่ายสำนักงาน',
-                4163 => 'ค่าใช้จ่ายอื่น ๆ',
+                4111 => 'ค่าโฆษณา',
+
             ],
             $year,
             $month,
@@ -169,6 +183,8 @@ class FinancialReportService
                 4168 => 'ค่าซ่อมแซมบำรุงรักษาเฟอร์นิเจอร์และเครื่องตกแต่ง',
                 4169 => 'ค่าซ่อมแซมและบำรุงรักษาเครื่องใช้สำนักงาน',
                 4099 => 'ค่าปรับปรุงภูมิทัศน์',
+                3194 => 'อุปกรณ์สำนักงาน',
+                3195 => 'เฟอร์นิเจอร์และเครื่องตกแต่ง',
             ],
             $year,
             $month,
@@ -191,6 +207,16 @@ class FinancialReportService
         $officePhoneData = $this->getAccountData(
             [
                 4131 => 'ค่าโทรศัพท์',
+            ],
+            $year,
+            $month,
+            false,
+            $startDate,
+            $endDate
+        );
+        $transportData = $this->getAccountData(
+            [
+                4087 => 'ค่าขนส่งสินค้า',
             ],
             $year,
             $month,
@@ -306,6 +332,18 @@ class FinancialReportService
             $endDate
         );
 
+        $otherData = $this->getAccountData(
+            [
+
+                4109 => 'ค่านายหน้า',
+            ],
+            $year,
+            $month,
+            true,
+            $startDate,
+            $endDate
+        );
+
         // Prepare report period information
         $reportPeriod = $isDateRange
             ? Carbon::parse($startDate)->format('Y-m-d') . ' to ' . Carbon::parse($endDate)->format('Y-m-d')
@@ -323,10 +361,12 @@ class FinancialReportService
             'factoryElectricity' => $factoryElectricityData,
             'factoryFuel' => $factoryFuelData,
             'factoryLPG' => $factoryLPGData,
+            'project' => $projectData,
             'office' => $officeData,
             'officeMA' => $officeMAData,
             'officeElectricity' => $officeElectricityData,
             'officePhone' => $officePhoneData,
+            'transport' => $transportData,
             'officeEntertainment' => $officeEntertainmentData,
             'Travel' => $TravelData,
             'CSR' => $CSRData,
@@ -334,6 +374,7 @@ class FinancialReportService
             'car' => $carData,
             'interest' => $interestData,
             'charge' => $chargeData,
+            'other' => $otherData,
 
             'sumFactoryDr' =>
             $factorySpareData['total_dr']
@@ -377,6 +418,17 @@ class FinancialReportService
             + $chargeData['total_cr']
             ,
 
+            'sumOtherDr' =>
+            $transportData['total_dr']
+            + $otherData['total_dr']
+            + $projectData['total_dr']
+            ,
+
+            'sumOtherCr' =>
+            $transportData['total_cr']
+            + $otherData['total_cr']
+            + $projectData['total_cr']
+            ,
             'totalDr' =>
             $salaryData['total_dr']
             + $benefitsData['total_dr']
@@ -385,17 +437,20 @@ class FinancialReportService
             + $factoryElectricityData['total_dr']
             + $factoryFuelData['total_dr']
             + $factoryLPGData['total_dr']
+            + $projectData['total_dr']
             + $officeData['total_dr']
             + $officeMAData['total_dr']
             + $officeElectricityData['total_dr']
             + $officePhoneData['total_dr']
             + $officeEntertainmentData['total_dr']
+            + $transportData['total_dr']
             + $TravelData['total_dr']
             + $CSRData['total_dr']
             + $insuranceData['total_dr']
             + $carData['total_dr']
             + $interestData['total_dr']
             + $chargeData['total_dr']
+            + $otherData['total_dr']
             ,
             'totalCr' =>
             $salaryData['total_cr']
@@ -405,17 +460,69 @@ class FinancialReportService
             + $factoryElectricityData['total_cr']
             + $factoryFuelData['total_cr']
             + $factoryLPGData['total_cr']
+            + $projectData['total_cr']
             + $officeData['total_cr']
             + $officeMAData['total_cr']
             + $officeElectricityData['total_cr']
             + $officePhoneData['total_cr']
             + $officeEntertainmentData['total_cr']
+            + $transportData['total_cr']
             + $TravelData['total_cr']
             + $CSRData['total_cr']
             + $insuranceData['total_cr']
             + $carData['total_cr']
             + $interestData['total_cr']
             + $chargeData['total_cr']
+            + $otherData['total_cr']
+            ,
+
+            'totalExpensesDr' =>
+            $salaryData['total_dr']
+            + $benefitsData['total_dr']
+            + $factorySpareData['total_dr']
+            + $factoryMAData['total_dr']
+            + $factoryElectricityData['total_dr']
+            + $factoryFuelData['total_dr']
+            + $factoryLPGData['total_dr']
+            + $projectData['total_dr']
+            + $officeData['total_dr']
+            + $officeMAData['total_dr']
+            + $officeElectricityData['total_dr']
+            + $officePhoneData['total_dr']
+            + $officeEntertainmentData['total_dr']
+            + $transportData['total_dr']
+            + $TravelData['total_dr']
+            + $CSRData['total_dr']
+            + $insuranceData['total_dr']
+            + $carData['total_dr']
+            + $interestData['total_dr']
+            + $chargeData['total_dr']
+            + $otherData['total_dr']
+            + $purchaseData['total_dr']
+            ,
+            'totalExpensesCr' =>
+            $salaryData['total_cr']
+            + $benefitsData['total_cr']
+            + $factorySpareData['total_cr']
+            + $factoryMAData['total_cr']
+            + $factoryElectricityData['total_cr']
+            + $factoryFuelData['total_cr']
+            + $factoryLPGData['total_cr']
+            + $projectData['total_cr']
+            + $officeData['total_cr']
+            + $officeMAData['total_cr']
+            + $officeElectricityData['total_cr']
+            + $officePhoneData['total_cr']
+            + $officeEntertainmentData['total_cr']
+            + $transportData['total_cr']
+            + $TravelData['total_cr']
+            + $CSRData['total_cr']
+            + $insuranceData['total_cr']
+            + $carData['total_cr']
+            + $interestData['total_cr']
+            + $chargeData['total_cr']
+            + $otherData['total_cr']
+            + $purchaseData['total_cr']
             ,
         ];
     }

@@ -170,7 +170,6 @@ class CertificateKNLive extends Component
         $this->spec_shell = '< 10.00 %';
         $this->spec_kn_moisture = '< 8.00 %';
         $this->coa_user = $this->EmpName;
-
     }
 
     public function saveCoaKN()
@@ -321,6 +320,20 @@ class CertificateKNLive extends Component
                     'Status_coa' => 'A',
                 ]
             );
+            $message = "แจ้ง COA" .
+                "\n" . "🙎‍♂️ :"  . $certificate->coa_number .
+                "\n" . "📦 :"  . $certificate->soPlan->GoodName .
+                "\n" . "🚍 : "  . $certificate->soPlan->NumberCar .
+                "\n" . "🌐 : " . "http://isanpalm.dyndns.info:8000/";
+
+            event(new PusherCOA([
+                // 'title' => "COA Approved",
+                'text' => "COA Approved",
+            ]));
+
+            $Telegram = new Telegram();
+            $Telegram->sendToTelegramCOA($message);
+
             event(new PusherCOA([
                 // 'title' => "COA Approved",
                 'text' => "COA Approved",
@@ -341,19 +354,7 @@ class CertificateKNLive extends Component
                 'status' => 'C',
                 'coa_mgr' => Auth::user()->name,
             ]);
-            $message = "แจ้ง COA" .
-                "\n" . "🙎‍♂️ :"  . $certificate->coa_number .
-                "\n" . "📦 :"  . $certificate->soPlan->GoodName .
-                "\n" . "🚍 : "  . $certificate->soPlan->NumberCar .
-                "\n" . "🌐 : " . "http://isanpalm.dyndns.info:8000/";
 
-            event(new PusherCOA([
-                // 'title' => "COA Approved",
-                'text' => "COA Approved",
-            ]));
-
-            $Telegram = new Telegram();
-            $Telegram->sendToTelegramCOA($message);
 
             session()->flash('message', 'Car Request Rejected Successfully.');
         } else {
@@ -387,7 +388,7 @@ class CertificateKNLive extends Component
         } else {
             $signature =  '';
         }
-        sleep(1); 
+        sleep(1);
         $this->isLoading = false;
         $COAData = [
             'Date' => Carbon::parse($certificate->date_coa)->locale('th')->translatedFormat('j F Y'),
