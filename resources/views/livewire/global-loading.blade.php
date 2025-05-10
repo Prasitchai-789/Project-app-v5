@@ -17,19 +17,19 @@
 <script>
     const loadingElement = document.getElementById("global-loading");
 
-    // แสดง loading ตอน DOM โหลด
-    window.addEventListener("DOMContentLoaded", () => {
-        if (loadingElement) {
-            loadingElement.style.display = "block";
-        }
-    });
+    // // แสดง loading ตอน DOM โหลด
+    // window.addEventListener("DOMContentLoaded", () => {
+    //     if (loadingElement) {
+    //         loadingElement.style.display = "block";
+    //     }
+    // });
 
     // ซ่อน loading เมื่อโหลดทุกอย่างเสร็จ
     window.addEventListener("load", () => {
         if (loadingElement) {
             setTimeout(() => {
                 loadingElement.style.display = "none";
-            }, 500); // ปรับดีเลย์ตามต้องการ
+            }, 0); // ปรับดีเลย์ตามต้องการ
         }
     });
 
