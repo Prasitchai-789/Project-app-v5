@@ -21,4 +21,7 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+     optimizeDeps: {
+        exclude: ['@alpinejs'], // เพิ่มบรรทัดนี้เพื่อป้องกันการโหลดซ้ำ
+    },
 });
