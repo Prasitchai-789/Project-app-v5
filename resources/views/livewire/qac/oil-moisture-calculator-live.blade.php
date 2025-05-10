@@ -19,7 +19,7 @@
                         <div class="px-2 py-1 text-xs font-semibold text-blue-800 bg-blue-100 rounded-full">ความชื้น
                         </div>
                     </div>
-                    <p class="mt-2 text-3xl font-bold text-blue-600">{{ number_format($moisture, 2) }}<span
+                    <p class="mt-2 text-3xl font-bold text-blue-600">{{ number_format($moistureResult, 2) }}<span
                             class="text-xl">%</span></p>
                     <p class="p-2 mt-2 text-xs text-gray-500 bg-gray-100 rounded">สูตร: (จานเพาะเชื้อ + ตัวอย่าง -
                         หลังอบ)/ตัวอย่าง × 100</p>
@@ -67,7 +67,7 @@
         </div>
         @endif
     </div>
-    <div class="page-header">
+    <div class="mt-2 page-header">
         <div class="page-header">
             <div class="p-6 bg-white rounded-lg shadow-lg">
                 <div class="flex items-center justify-between mb-2">
