@@ -1,5 +1,5 @@
 <div>
-    @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายควบคุมคุณภาพ', 'title' => 'Certificate Of Analysis'])
+    @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายควบคุมคุณภาพ', 'title' => 'คำนวณ Moisture Oil'])
 
     <div>
          <!-- ผลลัพธ์ -->
@@ -96,7 +96,7 @@
                 <div class='overflow-auto rounded-lg'>
                     <div class="rounded-lg font-anuphan">
                         @if($calculateOils->isEmpty())
-                        <div class="mt-4 text-center text-green-500 font-anuphan text-md">ไม่พบข้อมูลการโหลดสินค้า
+                        <div class="mt-4 text-center text-green-500 font-anuphan text-md">ไม่พบข้อมูล
                         </div>
                         @else
                         <table class="w-full border border-collapse">
