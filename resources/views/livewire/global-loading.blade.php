@@ -25,13 +25,13 @@
     // });
 
     // ซ่อน loading เมื่อโหลดทุกอย่างเสร็จ
-    window.addEventListener("load", () => {
-        if (loadingElement) {
-            setTimeout(() => {
-                loadingElement.style.display = "none";
-            }, 0); // ปรับดีเลย์ตามต้องการ
-        }
-    });
+    // window.addEventListener("load", () => {
+    //     if (loadingElement) {
+    //         setTimeout(() => {
+    //             loadingElement.style.display = "none";
+    //         }, 0); // ปรับดีเลย์ตามต้องการ
+    //     }
+    // });
 
     // แสดง loading เมื่อคลิกลิงก์ที่เปลี่ยนหน้าเท่านั้น
     document.addEventListener("click", function (e) {
