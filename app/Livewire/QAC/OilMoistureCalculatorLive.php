@@ -106,6 +106,7 @@ class OilMoistureCalculatorLive extends Component
             'weightAfterDrying' => 'required|numeric|min:0',
             'sample_name' => 'nullable',
         ]);
+        $this->sample_name ;
 
         // Calculate %Moisture
         if ($this->sampleWeight > 0) {
@@ -283,12 +284,10 @@ class OilMoistureCalculatorLive extends Component
 
     public function resetInputFields()
     {
-        $this->sample_name = '';
         $this->petriDishWeight = '';
         $this->sampleWeight = '';
         $this->weightAfterDrying = '';
         $this->moisture = '';
-        $this->cup_name = '';
         $this->cupOilWeight = '';
         $this->cupWeight = '';
         $this->driedSampleWeight = '';
