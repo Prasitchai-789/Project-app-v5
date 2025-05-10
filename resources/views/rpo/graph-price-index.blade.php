@@ -6,6 +6,7 @@
 @section('content')
 
 <livewire:rpo.graph-price-live/>
+<livewire:global-loading>
 
 @endsection
 

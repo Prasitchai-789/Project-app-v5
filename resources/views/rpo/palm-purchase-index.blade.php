@@ -11,6 +11,7 @@
 @section('content')
 
 <livewire:rpo.palm-purchase-live />
+<livewire:global-loading>
 
 @endsection
 
@@ -53,5 +54,6 @@
         GoodIBInput.addEventListener("input", handleInput);
     });
 </script>
+
 
 @endsection

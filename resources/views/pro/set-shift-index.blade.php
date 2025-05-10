@@ -6,6 +6,7 @@
 @section('content')
 
 <livewire:pro.set-shift-live/>
+<livewire:global-loading>
 
 @endsection
 

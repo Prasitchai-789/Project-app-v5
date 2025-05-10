@@ -7,6 +7,7 @@
 @section('content')
 
 <livewire:car.car-report-live/>
+<livewire:global-loading>
 
 @endsection
 

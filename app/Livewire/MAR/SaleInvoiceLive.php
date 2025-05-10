@@ -194,17 +194,17 @@ class SaleInvoiceLive extends Component
     // 🟢 รวมข้อมูลของ reducedSummary เข้าไปใน monthlySummary
     foreach ($this->monthlySummary as &$data) {
         $month = $data['month'];
-    
+
         // ค่าที่ต้องการนำมาหักลบ
         $reducedWeight = $indexedReduced[$month]['total_weight'] ?? 0;
         $reducedQuantity = $indexedReduced[$month]['quantity'] ?? 0;
         $reducedAmount = $indexedReduced[$month]['total_amount'] ?? 0;
-    
+
         // คำนวณค่าหลังหักลบ
         $data['reduced_weight'] = $reducedWeight;
         $data['reduced_quantity'] = $reducedQuantity;
         $data['reduced_amount'] = $reducedAmount;
-        
+
         // คำนวณ avg_price ใหม่ โดยใช้ total_amount - reduced_amount และ total_weight - reduced_weight
         $adjustedWeight = $data['total_weight'];
         $data['adjusted_avg_price'] = ($data['total_amount'] - $reducedAmount) / $adjustedWeight;

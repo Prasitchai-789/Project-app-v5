@@ -6884,3 +6884,9 @@ select {
         @apply h-[42px] pt-4 pb-2;
     }
 }
+
+/* เพิ่มในไฟล์ CSS ของคุณ */
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+

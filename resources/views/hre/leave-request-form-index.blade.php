@@ -10,6 +10,7 @@
 @section('content')
 
 <livewire:hre.leave-request-form />
+<livewire:global-loading>
 
 @endsection
 

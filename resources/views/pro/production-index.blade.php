@@ -6,6 +6,7 @@
 @section('content')
 
 <livewire:pro.production-live/>
+<livewire:global-loading>
 
 @endsection
 

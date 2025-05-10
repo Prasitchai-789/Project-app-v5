@@ -7,6 +7,7 @@
 @section('content')
 
 <livewire:hre.stock-card-live/>
+<livewire:global-loading>
 
 @endsection
 

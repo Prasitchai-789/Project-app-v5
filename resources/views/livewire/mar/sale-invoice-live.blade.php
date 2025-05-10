@@ -77,7 +77,7 @@
                             <td class="px-4 py-2 text-sm whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5">
                                 {{ number_format($data['total_amount'], 2) }}
                             </td>
-                            
+
                             {{-- เพิ่มข้อมูลของ reducedSummary --}}
                             <td class="px-4 py-2 text-sm text-center whitespace-nowrap text-red-600 sm:px-6 sm:py-2.5 text-end">
                                 {{ $reducedData ? number_format($reducedData['quantity'], 2) : '-' }}
@@ -91,7 +91,7 @@
                             </td>
                         </tr>
                     @endforeach
-                
+
                     <tr class="text-base font-bold text-end">
                         <td class="px-4 py-2 whitespace-nowrap text-default-800 text-end sm:px-6 sm:py-2.5 font-anuphan">
                             ยอดรวม
@@ -116,24 +116,9 @@
                         </td>
                     </tr>
                 </tbody>
-                
-                
+
+
             </table>
-        </div>
-    </div>
-    <!-- Loading Spinner -->
-    <div wire:init="loadData" class="flex items-center justify-center">
-        <div wire:loading wire:target="loadData" wire:key="loading-spinner" id="loading"
-            class="fixed flex flex-col items-center justify-center px-5 py-3 text-lg font-bold text-white transform -translate-x-1/2 -translate-y-1/2 rounded-lg font-prompt top-1/2 left-1/2 bg-black/70 w-[90%] max-w-[300px] text-center">
-            <span class="mb-2">กำลังโหลด...</span>
-            <button type="button"
-                class="inline-flex flex-col items-center justify-center gap-3 px-5 py-2 text-base font-semibold tracking-wide text-center align-middle duration-500 rounded-full cursor-default sm:flex-row border-primary/10 text-primary hover:text-white">
-                <div class="animate-spin w-5 h-5 border-[3px] border-current border-t-transparent rounded-full"
-                    role="status" aria-label="loading">
-                    <span class="sr-only">Loading...</span>
-                </div>
-                <span>Loading...</span>
-            </button>
         </div>
     </div>
 </div>

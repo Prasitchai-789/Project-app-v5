@@ -7,6 +7,7 @@
 @section('content')
 
 <livewire:pur.product-list-live/>
+<livewire:global-loading>
 
 @endsection
 

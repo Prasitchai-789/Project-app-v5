@@ -23,13 +23,13 @@
 @section('content')
 
 <livewire:rpo.palm-plan-live />
+<livewire:global-loading>
 
 @endsection
 
 
 @section('script')
 
-{{-- @vite(['resources/js/pages/dashboard.js']) --}}
 
 
 @endsection

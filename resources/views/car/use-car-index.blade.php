@@ -10,6 +10,7 @@
 @section('content')
 
 <livewire:car.use-car-live/>
+<livewire:global-loading>
 
 @endsection
 
@@ -21,13 +22,13 @@
 
     var pusher = new Pusher('5e2e0382066d67e433a6', {
       cluster: 'ap1'
-      
+
     });
 
     var channel = pusher.subscribe('notification');
-channel.bind('form-submit', function(data) {  
+channel.bind('form-submit', function(data) {
     console.log('data', data);
-    
+
     Swal.fire({
         position: 'center',
         icon: 'success',

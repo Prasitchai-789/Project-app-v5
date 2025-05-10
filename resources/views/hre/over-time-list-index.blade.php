@@ -7,6 +7,7 @@
 @section('content')
 
 <livewire:hre.over-time-list-live/>
+<livewire:global-loading>
 
 @endsection
 

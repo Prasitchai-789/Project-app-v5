@@ -10,6 +10,7 @@
 @section('content')
 
 <livewire:hre.overtime-request-live />
+<livewire:global-loading>
 
 
 <div id="loading" class="font-prompt"

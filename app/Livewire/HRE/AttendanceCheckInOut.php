@@ -12,7 +12,14 @@ class AttendanceCheckInOut extends Component
     public $address;
     public $status = '';
     public $show = '';
+    public $barcode = '';
     public $isInAllowedArea = false;
+    protected $listeners = ['barcodeScanned'];
+
+public function barcodeScanned($barcode)
+{
+    $this->barcode = $barcode;
+}
 
     public function getLocation()
     {

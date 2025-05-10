@@ -7,6 +7,7 @@
 @section('content')
 
 <livewire:hre.employee-live/>
+<livewire:global-loading>
 
 @endsection
 

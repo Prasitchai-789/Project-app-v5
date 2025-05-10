@@ -31,8 +31,6 @@
 
     </div>
 
-
-
     @include('layouts.root/footer-scripts')
 
 
@@ -46,6 +44,7 @@
             return elements[index + 1] || elements[0]; // โฟกัสไปที่ถัดไป หรือกลับไปที่แรกสุด
         }
     </script>
+
     @livewireScripts
 
 </body>

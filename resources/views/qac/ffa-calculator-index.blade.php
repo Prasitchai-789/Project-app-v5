@@ -8,6 +8,7 @@
 @section('content')
 
 <livewire:qac.ffa-calculator-live/>
+<livewire:global-loading>
 
 @endsection
 

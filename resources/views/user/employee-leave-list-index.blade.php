@@ -7,6 +7,7 @@
 @section('content')
 
 <livewire:user.employee-leave-list/>
+<livewire:global-loading>
 
 @endsection
 
