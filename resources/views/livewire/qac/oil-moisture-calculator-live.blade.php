@@ -2,12 +2,13 @@
     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายควบคุมคุณภาพ', 'title' => 'คำนวณ Moisture Oil'])
 
     <div>
-         <!-- ผลลัพธ์ -->
+        <!-- ผลลัพธ์ -->
         @if(!is_null($moistureResult) || !is_null($oilDryResult) || !is_null($oilWetResult))
         <div class="p-6 mt-6 rounded-lg shadow-sm bg-gray-50">
-            <h2 class="pb-2 mb-6 text-2xl font-semibold text-gray-800 border-b">ผลลัพธ์การคำนวณ <span class="text-blue"> {{ $sample_name }}
-                @if(!is_null($cup_name) )
-                Cup No. {{$cup_name}}</span>
+            <h2 class="pb-2 mb-6 text-2xl font-semibold text-gray-800 border-b">ผลลัพธ์การคำนวณ <span class="text-blue">
+                    {{ $sample_name }}
+                    @if(!is_null($cup_name) )
+                    Cup No. {{$cup_name}}</span>
                 @endif
             </h2>
 
@@ -37,7 +38,7 @@
                     <p class="p-2 mt-2 text-xs text-gray-500 bg-gray-100 rounded">สูตร: (ถ้วยน้ำมัน - ถ้วย)/ตัวอย่างแห้ง
                         × 100</p>
                 </div>
-                 <!-- %Oil Wet -->
+                <!-- %Oil Wet -->
                 <div class="p-4 bg-white border-l-4 border-purple-500 rounded-lg shadow-md">
                     <div class="flex items-center justify-between">
                         <h3 class="text-lg font-medium text-gray-700">%Oil Wet</h3>
@@ -93,7 +94,7 @@
                 </div>
 
                 <!-- Table -->
-                <div class='overflow-auto rounded-lg'>
+                <div class='hidden overflow-auto rounded-lg lg:block'>
                     <div class="rounded-lg font-anuphan">
                         @if($calculateOils->isEmpty())
                         <div class="mt-4 text-center text-green-500 font-anuphan text-md">ไม่พบข้อมูล
@@ -117,7 +118,7 @@
                                 <tr class="text-gray-800 hover:bg-gray-100 hover:text-primary">
                                     <td class="p-2 text-center border">
                                         {{
-                                        \Carbon\Carbon::parse($calculateOil->created_at)->locale('th')->translatedFormat('d/m/Y')
+                                        \Carbon\Carbon::parse($calculateOil->created_at)->locale('th')->translatedFormat('d/m/y  h:i')
                                         }}
                                     </td>
                                     <td class="p-2 text-center border">
@@ -144,12 +145,12 @@
 
                                     <td class="p-2 text-center border">
                                         <button type="button"
-                                            class="px-4 py-2 text-sm font-bold text-white transition rounded-lg bg-primary hover:bg-blue-500 hover:shadow-lg hover:scale-105"
+                                            class="px-4 py-2 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500 hover:shadow-lg hover:scale-105"
                                             wire:click='addOil({{ $calculateOil->id  }})'>
                                             คำนวณ %Oil
                                         </button>
-                                         <button type="button"
-                                            class="px-4 py-2 ml-2 text-sm font-bold text-white transition bg-yellow-500 rounded-lg hover:bg-yellow-700 hover:shadow-lg hover:scale-105"
+                                        <button type="button"
+                                            class="px-4 py-2 ml-2 text-sm text-gray-500 transition bg-yellow-400 rounded-lg hover:bg-yellow-600 hover:shadow-lg hover:scale-105"
                                             wire:click='confirmEdit({{ $calculateOil->id  }})'>
                                             แก้ไข %Moisture
                                         </button>
@@ -158,13 +159,135 @@
                                 @endforeach
                             </tbody>
                         </table>
-                        <div class="flex mt-4">
-                            {{ $calculateOils->links('vendor.livewire.custom-pagination') ?? '' }}
-                        </div>
-                        @endif
+
+
                     </div>
+
                 </div>
                 <!-- End Table -->
+                <!-- Mobile View (Grid Cards) -->
+                <div class="mt-6 space-y-4 sm:hidden">
+
+                    @forelse ($calculateOils as $calculateOil)
+                    <div x-data="{ expanded: false }"
+                        class="overflow-hidden bg-white border border-gray-200 rounded-lg shadow-sm">
+
+                        <!-- Header - Clickable Area -->
+                        <button @click="expanded = !expanded"
+                            class="flex items-center justify-between w-full gap-2 px-4 py-3 text-left transition-colors  font-anuphan focus:outline-none
+                            {{ !is_null($calculateOil->oil_dry) ? 'bg-green-200 hover:bg-green-300 text-white' : 'bg-red-50 hover:bg-red-200 text-green-800' }}">
+
+                            <div class="flex items-center w-full gap-4">
+                                <div class="flex items-center">
+                                    <div class="ml-4">
+                                        <div class="text-xs text-blue-700">
+                                            เวลา
+                                        </div>
+                                        <div class="text-sm font-bold text-gray-500">
+                                             {{
+                                        \Carbon\Carbon::parse($calculateOil->created_at)->locale('th')->translatedFormat('h:i')
+                                        }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="ml-4">
+                                        <div class="text-xs text-blue-700">
+                                            Sample Name
+                                        </div>
+                                        <div class="text-sm font-bold text-gray-500">{{
+                                            $calculateOil->sample_name }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-end">
+                                    <div class="ml-4">
+                                        <div class="text-xs font-medium text-blue-700">
+                                            %Moisture
+                                        </div>
+                                        <div class="text-sm font-bold text-gray-500">{{
+                                            $calculateOil->moisture }}
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                            <!-- Arrow Icon -->
+                            <svg x-bind:class="{ 'transform rotate-180': expanded }"
+                                class="flex-shrink-0 w-5 h-5 text-gray-500 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Expandable Content -->
+                        <div x-show="expanded" x-collapse
+                            class="px-4 pt-2 pb-4 space-y-3 text-sm text-gray-800 border-t border-gray-100 font-anuphan">
+
+                            <div class="flex items-center justify-between">
+                                <div class="ml-4">
+                                    <div class="text-xs text-blue-700">
+                                        Cup No.
+                                    </div>
+                                    <div class="text-sm font-bold text-center text-gray-500">{{
+                                        $calculateOil->cup_name }}
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-xs text-blue-700">
+                                        %Oil Dry
+                                    </div>
+                                    <div class="text-sm font-bold text-center text-gray-500">{{
+                                        $calculateOil->oil_dry }}
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-xs text-blue-700">
+                                        %Oil Wet
+                                    </div>
+                                    <div class="text-sm font-bold text-center text-gray-500">{{
+                                        $calculateOil->oil_wet }}
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-xs text-blue-700">
+                                        %NOS
+                                    </div>
+                                    <div class="text-sm font-bold text-center text-gray-500">{{
+                                        $calculateOil->nos }}
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="px-10 mt-3 space-y-2">
+                                <div class="flex justify-between">
+                                    <button type="button"
+                                        class="px-4 py-2 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500 hover:shadow-lg hover:scale-105"
+                                        wire:click='addOil({{ $calculateOil->id  }})'>
+                                        คำนวณ %Oil
+                                    </button>
+                                    <button type="button"
+                                        class="px-4 py-2 ml-2 text-sm text-gray-500 transition bg-yellow-400 rounded-lg hover:bg-yellow-600 hover:shadow-lg hover:scale-105"
+                                        wire:click='confirmEdit({{ $calculateOil->id  }})'>
+                                        แก้ไข %Moisture
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @empty
+                    <div class="p-4 text-sm text-center text-gray-500 rounded-lg bg-gray-50">
+                        ไม่พบข้อมูลคำขอลางาน
+                    </div>
+                    @endforelse
+                </div>
+                <div class="flex mt-4">
+                    {{ $calculateOils->links('vendor.livewire.custom-pagination') ?? '' }}
+                </div>
+                @endif
             </div>
 
         </div>
@@ -217,7 +340,8 @@
             <form wire:submit.prevent="{{ $edit ? 'updateCalOil' : 'saveCalOil' }}" id="formAddCalOil">
                 <div class="grid grid-cols-1 gap-4 m-4 mb-4 md:grid-cols-1 font-anuphan">
                     <h2 class="text-lg font-semibold text-gray-700">คำนวณ %Oil Dry</h2>
-                    <h2 class="font-semibold text-gray-700 text-md">Sample Name = {{$sample_name}} , %Moisture =  {{$moisture}}</h2>
+                    <h2 class="font-semibold text-gray-700 text-md">Sample Name = {{$sample_name}} , %Moisture =
+                        {{$moisture}}</h2>
                     <div>
                         <label for="cup_name" class="block text-sm font-medium text-gray-700">Cup NO.</label>
                         <input type="text" id="cup_name" wire:model="cup_name"
@@ -254,5 +378,6 @@
         <!-- End Model ADD  -->
 
     </div>
+
 
 </div>
