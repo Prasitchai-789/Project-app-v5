@@ -12,7 +12,7 @@
 @section('content')
 
 <livewire:mar.sales-plan-live />
-<livewire:global-loading>
+{{-- <livewire:global-loading> --}}
 
 @endsection
 

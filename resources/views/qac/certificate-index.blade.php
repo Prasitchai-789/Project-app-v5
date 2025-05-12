@@ -9,7 +9,7 @@
 @section('content')
 
 <livewire:qac.certificate-live />
-<livewire:global-loading>
+{{-- <livewire:global-loading> --}}
 
 
 @endsection
