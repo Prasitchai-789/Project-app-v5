@@ -60,8 +60,8 @@
     const { degrees, PDFDocument, rgb, StandardFonts } = PDFLib;
 
     async function modifyPdfCOA_ISP(COAData) {
-        const loadingElement = document.getElementById("loading");
-        loadingElement.style.display = "block"; // แสดง Loading
+        // const loadingElement = document.getElementById("loading");
+        // loadingElement.style.display = "block"; // แสดง Loading
 
             function formatThaiDate(dateString) {
             const date = new Date(dateString);
@@ -145,7 +145,7 @@
         alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
     }
     finally {
-        loadingElement.style.display = "none"; // ซ่อน Loading
+        // loadingElement.style.display = "none"; // ซ่อน Loading
         }
 }
 </script>
@@ -157,8 +157,8 @@
 
 
     async function modifyPdfCOA_MUN(COAData) {
-        const loadingElement = document.getElementById("loading");
-        loadingElement.style.display = "block"; // แสดง Loading
+        // const loadingElement = document.getElementById("loading");
+        // loadingElement.style.display = "block"; // แสดง Loading
 
             function formatThaiDate(dateString) {
             const date = new Date(dateString);
@@ -242,7 +242,7 @@
         alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
     }
     finally {
-        loadingElement.style.display = "none"; // ซ่อน Loading
+        // loadingElement.style.display = "none"; // ซ่อน Loading
         }
 }
 </script>
@@ -253,8 +253,8 @@
     });
 
     async function modifyPdfCOA_ISPkn(COAData) {
-        const loadingElement = document.getElementById("loading");
-        loadingElement.style.display = "block"; // แสดง Loading
+        // const loadingElement = document.getElementById("loading");
+        // loadingElement.style.display = "block"; // แสดง Loading
 
             function formatThaiDate(dateString) {
             const date = new Date(dateString);
@@ -336,7 +336,7 @@
         alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
     }
     finally {
-        loadingElement.style.display = "none"; // ซ่อน Loading
+        // loadingElement.style.display = "none"; // ซ่อน Loading
         }
 }
 </script>
@@ -347,8 +347,8 @@
     });
 
     async function modifyPdfCOA_MUNkn(COAData) {
-        const loadingElement = document.getElementById("loading");
-        loadingElement.style.display = "block"; // แสดง Loading
+        // const loadingElement = document.getElementById("loading");
+        // loadingElement.style.display = "block"; // แสดง Loading
 
             function formatThaiDate(dateString) {
             const date = new Date(dateString);
@@ -430,7 +430,7 @@
         alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
     }
     finally {
-        loadingElement.style.display = "none"; // ซ่อน Loading
+        // loadingElement.style.display = "none"; // ซ่อน Loading
         }
 }
 </script>
@@ -442,8 +442,8 @@
     });
 
     async function modifyPdfCar_kn(COAData) {
-        const loadingElement = document.getElementById("loading");
-        loadingElement.style.display = "block"; // แสดง Loading
+        // const loadingElement = document.getElementById("loading");
+        // loadingElement.style.display = "block"; // แสดง Loading
 
             function formatThaiDate(dateString) {
             const date = new Date(dateString);
@@ -526,7 +526,7 @@
         alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
     }
     finally {
-        loadingElement.style.display = "none"; // ซ่อน Loading
+        // loadingElement.style.display = "none"; // ซ่อน Loading
         }
 }
 </script>
