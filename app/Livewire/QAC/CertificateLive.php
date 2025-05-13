@@ -52,6 +52,7 @@ class CertificateLive extends Component
     public $EmpID;
     public $formattedNumber;
     public $thaiYear;
+    public $thaiMonth;
     public $good_name;
     public $cust_name;
     public $car_number;
@@ -122,10 +123,11 @@ class CertificateLive extends Component
             $this->formattedNumber = $runNumber;
         }
 
-        $this->thaiYear = now()->year + 543;
+        $this->thaiYear = Carbon::now()->addYears(543)->format('y');
+        $this->thaiMonth = Carbon::now()->addYears(543)->format('m');
 
         $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
-        $this->coa_lot = 'QAC' . $this->thaiYear;
+        $this->coa_lot = 'QAC' . $this->thaiYear.$this->thaiMonth;
     }
 
     public function SelectedDate()
@@ -423,7 +425,7 @@ class CertificateLive extends Component
             'coa_mgr' => $certificate->coa_mgr,
         ];
 
-        sleep(1); 
+        sleep(1);
 
         $this->dispatch(
             'modifyPdfCOA',
