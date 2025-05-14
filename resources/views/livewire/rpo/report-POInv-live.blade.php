@@ -231,6 +231,9 @@
                         {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat(' Y') }}
                     </span>
                 </h5>
+                <span class="text-blue-500 font-anuphan"> ข้อมูลถึงวันที่
+                    {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('d F Y') }}
+                </span>
             </div>
 
         </div>
@@ -239,8 +242,11 @@
                 <div class="mb-4 shadow-md card border-left-blue">
                     <div class="card-body">
                         <div class="mb-4">
-                            <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
-                            <h5 class="truncate card-title font-prompt">ปริมาณการรับซื้อผลปาล์ม</h5>
+                            <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-red-500 bg-red-200 float-end">Wins Of Year</span>
+                            <h5 class="truncate card-title font-prompt">ยอดรวมการรับซื้อผลปาล์มทั้งปี  <span class="text-blue-500">
+                        {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat(' Y') }}
+                    </span></h5>
+
                         </div>
                         <div class="flex items-center justify-end mb-4">
                             <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalPalmOfYear, 0, '.', ',') }}
@@ -253,8 +259,10 @@
                 <div class="mb-4 shadow-md card border-left-green">
                     <div class="card-body">
                         <div class="mb-4">
-                            <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
-                            <h5 class="truncate card-title font-prompt">ยอดเงิน</h5>
+                            <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-red-500 bg-red-200 float-end">Wins Of Year</span>
+                            <h5 class="truncate card-title font-prompt">ยอดเงินรวมทั้งปี  <span class="text-blue-500">
+                        {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat(' Y') }}
+                    </span></h5>
                         </div>
                         <div class="flex items-center justify-end mb-4">
                             <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalAmnt2OfYear, 3, '.', ',') }}
@@ -267,8 +275,8 @@
                 <div class="mb-4 shadow-md card border-left-red">
                     <div class="card-body">
                         <div class="mb-4">
-                            <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-success bg-success/20 float-end">Daily</span>
-                            <h5 class="truncate card-title font-prompt">ราคาเฉลี่ย</h5>
+                            <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-red-500 bg-red-200 float-end">Wins Of Year</span>
+                            <h5 class="truncate card-title font-prompt">ราคาเฉลี่ยทั้งปี</h5>
                         </div>
                         <div class="flex items-center justify-end mb-4">
                             <h2 class="text-3xl font-bold text-default-800">{{ number_format($AvgPriceYear, 2, '.', ',') }}
