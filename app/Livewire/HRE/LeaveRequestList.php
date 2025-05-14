@@ -138,7 +138,7 @@ class LeaveRequestList extends Component
         } else {
             $this->EmpID = null;
         }
-        if (Auth::user()->hasAnyRole(['developer'])) {
+        if (Auth::user()->hasAnyRole(['developer','admin', 'admin-HRE'])) {
             $empIDs = DB::connection('sqlsrv2')->table('Webapp_Emp')
                 ->where('EmpName', 'like', '%' . $this->search . '%')
                 ->pluck('EmpID');
