@@ -51,6 +51,8 @@ class CertificateKNLive extends Component
     public $good_name;
     public $cust_name;
     public $car_number;
+    public $thaiYearNum;
+    public $thaiMonth;
     public $search = '';
 
     public bool $isLoading = false;
@@ -114,10 +116,12 @@ class CertificateKNLive extends Component
             $this->formattedNumber = $runNumber;
         }
 
-        $this->thaiYear = now()->year + 543;
+         $this->thaiYearNum = now()->year + 543;
+        $this->thaiYear = Carbon::now()->addYears(543)->format('y');
+        $this->thaiMonth = Carbon::now()->addYears(543)->format('m');
 
-        $this->coa_number = $this->formattedNumber . '/' . $this->thaiYear;
-        $this->coa_lot = 'QAC' . $this->thaiYear;
+        $this->coa_number = $this->formattedNumber . '/' . $this->thaiYearNum;
+        $this->coa_lot = 'QAC' . $this->thaiYear.$this->thaiMonth;
     }
 
     public function SelectedDate()
