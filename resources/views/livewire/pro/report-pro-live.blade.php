@@ -4,9 +4,32 @@
     <div class="grid grid-cols-1 mt-8 lg:grid-cols-3">
 
         <!-- Card 1 -->
-        <div class="flex justify-center">
+        <div class="px-4">
+             <div class="p-4 mb-4 bg-white border-l-4 border-green-500 rounded-lg shadow-md">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-medium text-gray-700 font-anuphan">ปริมาณการผลิตประจำเดือน {{
+                        \Carbon\Carbon::parse($Date)->locale('th')->translatedFormat('F Y')
+                        }} </h3>
+                    <div class="px-2 py-1 text-xs font-semibold text-green-800 bg-green-100 rounded-full"></div>
+                </div>
+                <div id="productionChart"></div>
+                <div class="flex items-center">
+                    <i class="mt-1 text-3xl text-green-600 fa-solid fa-industry"></i>
+                    <div class="pl-6">
+                        <p class="mt-2 text-3xl font-bold text-green-600">{{$totalFFBGoodQty}}<span class="text-xl"> Ton.</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <x-card.card-body-sc title="ปริมาณการผลิตประจำเดือน {{
+                        \Carbon\Carbon::parse($Date)->locale('th')->translatedFormat('F Y')
+                        }} " value="{{$totalFFBGoodQty}}" icon="fa-solid fa-industry" unit=" Ton." textColor="blue"
+                titleLeft="จำนวนกะบะ" valueLeft="{{$totalShiftAll}} " titleRight="ค่าเฉลี่ย"
+                valueRight="{{ number_format($avgPickupMonth,2)}} " />
+
 
         </div>
+
 
         <!-- Card 2 -->
         <div class="w-full p-1 mx-auto overflow-hidden card">
@@ -80,7 +103,7 @@
                         </tr>
                         <tr class="bg-blue-100 border border-gray-200 border-y">
                             <td class="p-1.5 text-left text-default-800 font-prompt">ผลรวมการผลิต</td>
-                            <td class="p-1.5 text-base font-bold text-right text-default-800">{{$sumShiftPikUp}}</td>
+                            <td class="p-1.5 text-base font-bold text-right text-default-800">{{$sumShiftPickUp}}</td>
                             <td class="p-1.5 text-left font-anuphan">กะบะ</td>
                             <td class="p-1.5 text-base font-bold text-right text-default-800">{{ $FFBGoodQty}}</td>
                             <td class="p-1.5 text-left font-anuphan">ตัน</td>
@@ -88,7 +111,7 @@
                         <tr class="bg-yellow-100 border-gray-200 border-y">
                             <th class="p-1.5 text-center text-default-800 font-prompt">ผลปาล์มคงค้าง</th>
                             <th class="p-1.5 font-bold text-center text-red-600 font-prompt" colspan="4">(ค่าเฉลี่ย
-                                {{ $avgPikUp }}
+                                {{ $avgPickUp }}
                                 ตัน/กะบะ)</th>
                         </tr>
                         <tr class="bg-yellow-100 border-gray-200 border-y">
@@ -96,7 +119,7 @@
                             <td class="p-1.5 text-base font-bold text-right text-default-800">{{ $Steam }}</td>
                             <td class="p-1.5 text-left font-anuphan">กะบะ</td>
                             <td class="p-1.5 text-base font-bold text-right text-default-800" rowspan="2">{{
-                                number_format($sumPikUpRemain, 2)}}</td>
+                                number_format($sumPickUpRemain, 2)}}</td>
                             <td class="p-1.5 text-left font-anuphan" rowspan="2">ตัน</td>
                         </tr>
                         <tr class="bg-yellow-100 border-gray-200 border-y">
@@ -158,3 +181,32 @@
     </div>
 
 </div>
+
+ <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+        var options = {
+            chart: {
+                type: 'area',
+                height: 80,
+                sparkline: {
+                    enabled: true
+                }
+            },
+            series: [{
+                data: @json($chartData),
+            }],
+            stroke: {
+                curve: 'smooth',
+                width: 3
+            },
+            colors: ['#298a15'],
+            tooltip: {
+                enabled: false
+            }
+        };
+
+        var chart = new ApexCharts(document.querySelector("#productionChart"), options);
+        chart.render();
+    });
+    </script>

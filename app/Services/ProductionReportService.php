@@ -69,14 +69,14 @@ class ProductionReportService
         $this->productionData = Production::whereBetween('Date', [$this->startDate, $this->endDate])
             ->orderBy('Date')
             ->get()
-            ->keyBy(function($item) {
+            ->keyBy(function ($item) {
                 return Carbon::parse($item->Date)->format('Y-m-d');
             });
 
         $this->csData = FFBCountProduction::whereBetween('Date', [$this->startDate, $this->endDate])
             ->orderBy('Date')
             ->get()
-            ->keyBy(function($item) {
+            ->keyBy(function ($item) {
                 return Carbon::parse($item->Date)->format('Y-m-d');
             });
     }
@@ -101,9 +101,9 @@ class ProductionReportService
 
     protected function formatDailyReport($production, $cs)
     {
-        $avgPikup = is_numeric($production->AvgPikup) ? (float) $production->AvgPikup : 0;
-        $tonShiftB = $production->FFBGoodQty - ($production->ShiftA * $avgPikup) - ($production->Shift3 * $avgPikup);
-        $RamRemain2 = $production->FFBRemain - $this->calculateSumPikUpRemain($production);
+        $avgPickup = is_numeric($production->AvgPickup) ? (float) $production->AvgPikup : 0;
+        $tonShiftB = $production->FFBGoodQty - ($production->ShiftA * $avgPickup) - ($production->Shift3 * $avgPickup);
+        $RamRemain2 = $production->FFBRemain - $this->calculateSumPickUpRemain($production);
 
         return [
             'date' => $production->Date,
@@ -113,10 +113,10 @@ class ProductionReportService
             'shift_b' => $this->formatShift($production->ShiftB),
             'shift_3' => $this->formatShift($production->Shift3),
             'ffb_good_qty' => $this->formatFFBGoodQty($production->FFBGoodQty),
-            'avg_pikup' => $this->formatNumber($avgPikup, 2),
-            'ton_shift_a' => $this->formatTonShift($production->ShiftA * $avgPikup),
+            'avg_pickup' => $this->formatNumber($avgPickup, 2),
+            'ton_shift_a' => $this->formatTonShift($production->ShiftA * $avgPickup),
             'ton_shift_b' => $this->formatTonShift($tonShiftB),
-            'ton_shift_3' => $this->formatTonShift($production->Shift3 * $avgPikup),
+            'ton_shift_3' => $this->formatTonShift($production->Shift3 * $avgPickup),
             'stuck_in' => $this->formatShift($production->StuckIn),
             'steam' => $this->formatShift($production->Steam),
             'raw_ffb' => $this->formatNumber($production->RawFFB),
@@ -125,10 +125,10 @@ class ProductionReportService
             'ton_cs1' => isset($cs->CS1) ? $this->formatNumber($cs->CS1 * 0.1689) : '-',
             'cs2' => $cs->CS2 ?? '-',
             'ton_cs2' => isset($cs->CS2) ? $this->formatNumber($cs->CS2 * 0.1689) : '-',
-            'pikup_remain' => $production->PikupRemain,
+            'pickup_remain' => $production->PikupRemain,
             'ram_remain' => $production->RamRemain,
-            'sum_pikup_remain' => $this->calculateSumPikUpRemain($production),
-            'sum_shift_pikup' => $this->formatShift($this->sumShiftPikUp($production)),
+            'sum_pickup_remain' => $this->calculateSumPickUpRemain($production),
+            'sum_shift_pickup' => $this->formatShift($this->sumShiftPickUp($production)),
             'ram_remain_2' => $this->formatNumber($RamRemain2),
             'total_ffb' => $this->formatNumber($production->TotalFFB ?? 0),
             'sum_ffb' => $this->formatNumber($this->sumFFB($production)),
@@ -160,7 +160,7 @@ class ProductionReportService
             'period_type' => $this->rangeType,
             'is_custom_range' => $this->isCustomRange,
             'data' => $results,
-            'summary' => $this->calculateRangeSummary($results)
+            'summary' => $this->calculateRangeSummary($results),
         ];
     }
 
@@ -174,6 +174,10 @@ class ProductionReportService
             'total_ton_shift_a' => 0,
             'total_ton_shift_b' => 0,
             'total_ton_shift_3' => 0,
+            'total_shift_a' => 0,
+            'total_shift_b' => 0,
+            'total_shift_3' => 0,
+            'avgPickupMonth' => 0,
             'days_with_data' => 0
         ];
 
@@ -187,6 +191,20 @@ class ProductionReportService
                 $summary['total_ton_shift_a'] += $this->parseNumber($report['ton_shift_a']);
                 $summary['total_ton_shift_b'] += $this->parseNumber($report['ton_shift_b']);
                 $summary['total_ton_shift_3'] += $this->parseNumber($report['ton_shift_3']);
+                $summary['total_shift_a'] += $this->parseNumber($report['shift_a']);
+                $summary['total_shift_b'] += $this->parseNumber($report['shift_b']);
+                $summary['total_shift_3'] += $this->parseNumber($report['shift_3']);
+                $summary['total_shift_all'] =
+                    (is_numeric($summary['total_shift_a'] ?? 0) ? $summary['total_shift_a'] : 0) +
+                    (is_numeric($summary['total_shift_b'] ?? 0) ? $summary['total_shift_b'] : 0) +
+                    (is_numeric($summary['total_shift_3'] ?? 0) ? $summary['total_shift_3'] : 0);
+
+                // คำนวณค่าเฉลี่ย (ป้องกันหารด้วยศูนย์)
+                if ($summary['total_shift_all'] > 0 && is_numeric($summary['total_ffb_good_qty'] ?? 0)) {
+                    $summary['avgPickupMonth'] = $summary['total_ffb_good_qty'] / $summary['total_shift_all'];
+                } else {
+                    $summary['avgPickupMonth'] = 0; // ค่าเริ่มต้นหากมีข้อผิดพลาด
+                }
             }
         }
 
@@ -201,14 +219,14 @@ class ProductionReportService
     }
 
     // Calculation methods (similar to your original methods but adapted for the service)
-    protected function calculateSumPikUpRemain($production)
+    protected function calculateSumPickUpRemain($production)
     {
         $stuckIn = is_numeric($production->StuckIn) ? $production->StuckIn : 0;
         $steam = is_numeric($production->Steam) ? $production->Steam : 0;
         $ffbForward = is_numeric($production->FFBForward) ? $production->FFBForward : 0;
 
         if ($production->FFBGoodQty > 0) {
-            return ($stuckIn + $steam) * $this->avgPikUp($production);
+            return ($stuckIn + $steam) * $this->avgPickUp($production);
         } else {
             return $ffbForward;
         }
@@ -227,12 +245,12 @@ class ProductionReportService
         $shiftA = is_numeric($production->ShiftA) ? $production->ShiftA : 0;
         $shiftB = is_numeric($production->ShiftB) ? $production->ShiftB : 0;
         $shift3 = is_numeric($production->Shift3) ? $production->Shift3 : 0;
-        $avgPickup = is_numeric($this->avgPikUp($production)) ? $this->avgPikUp($production) : 0;
+        $avgPickup = is_numeric($this->avgPickUp($production)) ? $this->avgPickUp($production) : 0;
 
         return ($shiftA + $shiftB + $shift3) * $avgPickup;
     }
 
-    protected function avgPikUp($production)
+    protected function avgPickUp($production)
     {
         $sumFFB = is_numeric($this->sumFFB($production)) ? $this->sumFFB($production) : 0;
         $sumShift = is_numeric($this->sumShift($production)) && $this->sumShift($production) > 0 ? $this->sumShift($production) : 1;
@@ -245,13 +263,13 @@ class ProductionReportService
         $shiftA = is_numeric($production->ShiftA) ? $production->ShiftA : 0;
         $shiftB = is_numeric($production->ShiftB) ? $production->ShiftB : 0;
         $shift3 = is_numeric($production->Shift3) ? $production->Shift3 : 0;
-        $pikupRemain = is_numeric($production->PikupRemain) ? $production->PikupRemain : 0;
+        $pickupRemain = is_numeric($production->PickupRemain) ? $production->PickupRemain : 0;
         $ramRemain = is_numeric($production->RamRemain) ? $production->RamRemain : 0;
 
-        return $shiftA + $shiftB + $shift3 + $pikupRemain + $ramRemain;
+        return $shiftA + $shiftB + $shift3 + $pickupRemain + $ramRemain;
     }
 
-    protected function sumShiftPikUp($production)
+    protected function sumShiftPickUp($production)
     {
         $shiftA = is_numeric($production->ShiftA) ? $production->ShiftA : 0;
         $shiftB = is_numeric($production->ShiftB) ? $production->ShiftB : 0;
@@ -263,7 +281,7 @@ class ProductionReportService
     protected function sumRamRemain($production)
     {
         $ffbRemain = (float) ($this->sumFFBRemain($production) ?? 0);
-        $pikUpRemain = (float) ($this->calculateSumPikUpRemain($production) ?? 0);
+        $pikUpRemain = (float) ($this->calculateSumPickUpRemain($production) ?? 0);
 
         return $ffbRemain - $pikUpRemain;
     }

@@ -64,8 +64,8 @@
                                         {{ $ffbCountProduction->Quantity == 0 ? "-" : $ffbCountProduction->Quantity}}
                                     </td>
                                     <td class="p-2 pl-4 text-center border">
-                                        {{ $ffbCountProduction->PikupForward ==0 ? "-" :
-                                        $ffbCountProduction->PikupForward}}
+                                        {{ $ffbCountProduction->PickupForward ==0 ? "-" :
+                                        $ffbCountProduction->PickupForward}}
                                     </td>
                                     <td class="p-2 pl-4 border min-w-[80px] max-w-[80px] truncate text-end">
                                         {{ $ffbCountProduction->Amount ==0 ? "-" :
@@ -277,14 +277,14 @@
 
         <div class="grid grid-cols-2 gap-4 m-4 mb-3 md:grid-cols-2 font-anuphan">
             <div>
-                <label for="PikupForward"
+                <label for="PickupForward"
                     class="block mb-2 text-sm font-medium text-gray-900">ยอดยกไป</label>
                 <div class="flex">
                     <span
                         class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
                         <i class="w-4 h-4 text-gray-500 fa-solid fa-share-from-square"></i>
                     </span>
-                    <input type="text" id="PikupForward" name="PikupForward" wire:model="PikupForward"
+                    <input type="text" id="PickupForward" name="PickupForward" wire:model="PickupForward"
                         class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
                         placeholder="กะบะ">
                 </div>

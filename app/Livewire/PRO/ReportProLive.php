@@ -16,15 +16,15 @@ class ReportProLive extends Component
     public $ShiftA;
     public $ShiftB;
     public $Shift3;
-    public $PikupRemain;
+    public $PickupRemain;
     public $RamRemain;
     public $TotalFFB;
-    public $AvgPikup;
-    public $avgPikUp;
+    public $AvgPickup;
+    public $avgPickUp;
     public $FFBGoodQty;
     public $StuckIn;
     public $Steam;
-    public $PikupRemain2;
+    public $PickupRemain2;
     public $RamRemain2;
     public $RawFFB;
     public $FFBRemain;
@@ -32,25 +32,31 @@ class ReportProLive extends Component
     public $CS2;
     public $tonCS1;
     public $tonCS2;
-    public $sumPikUpRemain;
-    public $sumShiftPikUp;
+    public $sumPickUpRemain;
+    public $sumShiftPickUp;
     public $tonShiftA;
     public $tonShiftB;
     public $tonShift3;
     public $selectedDate;
-    public function sumPikUpRemain()
+    public $totalFFBGoodQty;
+    public $totalShift_a;
+    public $totalShift_b;
+    public $totalShift_3;
+    public $totalShiftAll;
+    public $avgPickupMonth;
+    public function sumPickUpRemain()
     {
         $stuckIn = is_numeric($this->StuckIn) ? $this->StuckIn : 0;
         $steam = is_numeric($this->Steam) ? $this->Steam : 0;
         $ffbForward = is_numeric($this->FFBForward) ? $this->FFBForward : 0;
 
         if ($this->FFBGoodQty > 0) {
-            $sumPikUpRemain = ($stuckIn + $steam) * $this->avgPikUp();
+            $sumPickUpRemain = ($stuckIn + $steam) * $this->avgPickUp();
         } else {
-            $sumPikUpRemain = $ffbForward;
+            $sumPickUpRemain = $ffbForward;
         }
 
-        return $sumPikUpRemain;
+        return $sumPickUpRemain;
     }
     public function sumFFBRemain()
     {
@@ -70,49 +76,49 @@ class ReportProLive extends Component
         $shiftA = is_numeric($this->ShiftA) ? $this->ShiftA : 0;
         $shiftB = is_numeric($this->ShiftB) ? $this->ShiftB : 0;
         $shift3 = is_numeric($this->Shift3) ? $this->Shift3 : 0;
-        $avgPickup = is_numeric($this->avgPikUp()) ? $this->avgPikUp() : 0;
+        $avgPickup = is_numeric($this->avgPickUp()) ? $this->avgPickUp() : 0;
 
         $this->FFBGoodQty = number_format(($shiftA + $shiftB + $shift3) * $avgPickup, 2, '.', ',');
         $FFBGoodQty = (float) ($shiftA + $shiftB + $shift3) * $avgPickup;
 
         return $FFBGoodQty;
     }
-    public function avgPikUp()
+    public function avgPickUp()
     {
         $sumFFB = is_numeric($this->sumFFB()) ? $this->sumFFB() : 0;
         $sumShift = is_numeric($this->sumShift()) && $this->sumShift() > 0 ? $this->sumShift() : 1;
 
-        $AvgPikup = $sumFFB / $sumShift;
-        return $AvgPikup;
+        $AvgPickup = $sumFFB / $sumShift;
+        return $AvgPickup;
     }
     public function sumShift()
     {
         $shiftA = is_numeric($this->ShiftA) ? $this->ShiftA : 0;
         $shiftB = is_numeric($this->ShiftB) ? $this->ShiftB : 0;
         $shift3 = is_numeric($this->Shift3) ? $this->Shift3 : 0;
-        $pikupRemain = is_numeric($this->PikupRemain) ? $this->PikupRemain : 0;
+        $pickupRemain = is_numeric($this->PickupRemain) ? $this->PickupRemain : 0;
         $ramRemain = is_numeric($this->RamRemain) ? $this->RamRemain : 0;
 
-        $sumPikUp = $shiftA + $shiftB + $shift3 + $pikupRemain + $ramRemain;
+        $sumPickUp = $shiftA + $shiftB + $shift3 + $pickupRemain + $ramRemain;
 
-        return $sumPikUp;
+        return $sumPickUp;
     }
-    public function sumShiftPikUp()
+    public function sumShiftPickUp()
     {
         $shiftA = is_numeric($this->ShiftA) ? $this->ShiftA : 0;
         $shiftB = is_numeric($this->ShiftB) ? $this->ShiftB : 0;
         $shift3 = is_numeric($this->Shift3) ? $this->Shift3 : 0;
 
-        $sumShiftPikUp = $shiftA + $shiftB + $shift3;
+        $sumShiftPickUp = $shiftA + $shiftB + $shift3;
 
-        return $sumShiftPikUp;
+        return $sumShiftPickUp;
     }
     public function sumRamRemain()
     {
         $ffbRemain = (float) ($this->sumFFBRemain() ?? 0);
-        $pikUpRemain = (float) ($this->sumPikUpRemain() ?? 0);
+        $pickUpRemain = (float) ($this->sumPickUpRemain() ?? 0);
 
-        return number_format($ffbRemain - $pikUpRemain, 2, '.', ',');
+        return number_format($ffbRemain - $pickUpRemain, 2, '.', ',');
     }
     public function mount()
     {
@@ -133,13 +139,27 @@ class ReportProLive extends Component
         $service = new ProductionReportService('2025-05-01', 'month');
         $monthlyReport = $service->getRangeReport();
 
+
         // Custom date range
-        $service = new ProductionReportService(null, 'range', '2025-04-01', '2025-04-30');
+        $service = new ProductionReportService(null, 'range', '2025-01-01', $this->Date);
         $rangeReport = $service->getRangeReport();
 
         // Change date range after instantiation
-        $service->setDateRange('2025-04-01', 'month');
+        $service->setDateRange($this->Date, 'month');
         $newReport = $service->getRangeReport();
+
+        $chartData = [
+            'labels' => [],    // เก็บวันที่ (สำหรับแกน X)
+            'values' => []     // เก็บค่า ffb_good_qty (สำหรับแกน Y)
+        ];
+
+        foreach ($newReport['data'] as $date => $entry) {
+            $chartData['labels'][] = $date;
+
+            // แปลง String "1,030.48" => Float 1030.48
+            $value = str_replace(',', '', $entry['ffb_good_qty'] ?? '0');
+            $chartData['values'][] = (float)$value;
+        }
 
         $production = Production::whereDate('Date', Carbon::parse($this->Date)->format('Y-m-d'))->first();
         $cs = FFBCountProduction::whereDate('Date', Carbon::parse($this->Date)->format('Y-m-d'))->first();
@@ -165,18 +185,18 @@ class ReportProLive extends Component
             $this->Shift3 = $production->Shift3 > 0 ? $production->Shift3 : '-';
 
             $this->FFBGoodQty = ($production->FFBGoodQty == 0) ? '-' : number_format($production->FFBGoodQty, 2, '.', ',');
-            // $this->AvgPikup = number_format($production->AvgPikup, 2);
 
 
 
-            $avgPikup = is_numeric($production->AvgPikup) ? (float) $production->AvgPikup : 0;
 
-            $this->avgPikUp = number_format($avgPikup, 2);
+            $avgPickup = is_numeric($production->AvgPickup) ? (float) $production->AvgPickup : 0;
 
-            $this->tonShiftA = ($production->ShiftA > 0) ? number_format($production->ShiftA * $avgPikup, 2) : '-';
-            $this->tonShift3 = ($production->Shift3 > 0) ? number_format($production->Shift3 * $avgPikup, 2) : '-';
+            $this->avgPickUp = number_format($avgPickup, 2);
 
-            $tonShiftB = $production->FFBGoodQty - ($production->ShiftA * $avgPikup) - ($production->Shift3 * $avgPikup);
+            $this->tonShiftA = ($production->ShiftA > 0) ? number_format($production->ShiftA * $avgPickup, 2) : '-';
+            $this->tonShift3 = ($production->Shift3 > 0) ? number_format($production->Shift3 * $avgPickup, 2) : '-';
+
+            $tonShiftB = $production->FFBGoodQty - ($production->ShiftA * $avgPickup) - ($production->Shift3 * $avgPickup);
             $this->tonShiftB = ($tonShiftB > 0) ? number_format($tonShiftB, 2) : '-';
 
             $this->StuckIn = $production->StuckIn > 0 ? $production->StuckIn : '-';
@@ -189,25 +209,33 @@ class ReportProLive extends Component
             $this->CS2 = optional($cs)->CS2 ?? '-';
             $this->tonCS2 = is_numeric(optional($cs)->CS2) ? number_format(optional($cs)->CS2 * 0.1689, 2) : '-';
 
-            $this->PikupRemain = $production->PikupRemain;
+            $this->PickupRemain = $production->PickupRemain;
             $this->RamRemain = $production->RamRemain;
             if ($this->StuckIn == '-' && $this->Steam == '-') {
-                $this->sumPikUpRemain = 0;
+                $this->sumPickUpRemain = 0;
             } else {
-                $this->sumPikUpRemain = $this->sumPikUpRemain();
+                $this->sumPickUpRemain = $this->sumPickUpRemain();
             }
-            $this->sumShiftPikUp = $this->sumShiftPikUp() > 0 ? $this->sumShiftPikUp() : '-';
+            $this->sumShiftPickUp = $this->sumShiftPickUp() > 0 ? $this->sumShiftPickUp() : '-';
 
-            $RamRemain2 = $production->FFBRemain - $this->sumPikUpRemain;
+            $RamRemain2 = $production->FFBRemain - $this->sumPickUpRemain;
             $this->RamRemain2 = ($RamRemain2 > 0) ? number_format($RamRemain2, 2) : '-';
 
             $this->TotalFFB = number_format($production->TotalFFB ?? 0, 2, '.', ',');
+            $this->totalFFBGoodQty = ($newReport['summary']['total_ffb_good_qty']);
+            $this->totalShift_a = ($newReport['summary']['total_shift_a']);
+            $this->totalShift_b = ($newReport['summary']['total_shift_b']);
+            $this->totalShift_3 = ($newReport['summary']['total_shift_3']);
+            $this->totalShiftAll = ($newReport['summary']['total_shift_all']);
+            $this->avgPickupMonth = ($newReport['summary']['avgPickupMonth']);
         } else {
             $this->tonShiftA = '';
             $this->tonShift3 = '';
             $this->tonShiftB = '';
             $this->FFBGoodQty = '';
         }
-        return view('livewire.pro.report-pro-live');
+        return view('livewire.pro.report-pro-live', [
+            'chartData' => $chartData['values']
+        ]);
     }
 }

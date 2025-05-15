@@ -90,7 +90,7 @@
                                         number_format($production->FFBGoodQty,2)}}
                                     </td>
                                     <td class="p-2 text-end border min-w-[80px] max-w-[80px] truncate">
-                                        {{ $production->AvgPikup == 0 ? "-" :number_format($production->AvgPikup,2)}}
+                                        {{ $production->AvgPickup == 0 ? "-" :number_format($production->AvgPickup,2)}}
                                     </td>
                                     <td class="p-2 text-center border min-w-[80px] max-w-[80px] truncate">
                                         {{ $production->Steam == 0 ? "-" : $production->Steam}}
@@ -303,13 +303,13 @@
 
                     <div class="grid grid-cols-2 gap-4 m-4 mt-1 mb-3 md:grid-cols- font-anuphan">
                         <div>
-                            <label for="PikupRemain" class="block mb-2 text-sm font-medium text-gray-900 ">ค้างกะบะ</label>
+                            <label for="PickupRemain" class="block mb-2 text-sm font-medium text-gray-900 ">ค้างกะบะ</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
                                     <i class="w-4 h-4 text-gray-500 fa-solid fa-inbox"></i>
                                 </span>
-                                <input type="text" id="PikupRemain" name="PikupRemain" wire:model="PikupRemain" wire:change="sumFFBGoodQty"
+                                <input type="text" id="PickupRemain" name="PickupRemain" wire:model="PickupRemain" wire:change="sumFFBGoodQty"
                                     class="rounded-s-none rounded-md bg-gray-50 border text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
                                     placeholder="กะบะ">
                             </div>
@@ -331,13 +331,13 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4 m-4 mt-1 mb-3 md:grid-cols- font-anuphan">
                         <div>
-                            <label for="AvgPikup" class="block mb-2 text-sm font-medium text-gray-900 ">ค่าเฉลี่ย/กะบะ (ตัน)</label>
+                            <label for="AvgPickup" class="block mb-2 text-sm font-medium text-gray-900 ">ค่าเฉลี่ย/กะบะ (ตัน)</label>
                             <div class="flex">
                                 <span
                                     class="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-gray-300 rounded-e-0 border-e-0 rounded-s-md">
                                     <i class="w-4 h-4 text-gray-500 fa-solid fa-gauge"></i>
                                 </span>
-                                <input type="text" id="AvgPikup" name="AvgPikup" wire:model="AvgPikup"
+                                <input type="text" id="AvgPickup" name="AvgPickup" wire:model="AvgPickup"
                                     class="rounded-s-none rounded-md bg-gray-50 border text-blue-600 font-bold focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm border-gray-300 p-2.5"
                                     placeholder="" readonly>
                             </div>

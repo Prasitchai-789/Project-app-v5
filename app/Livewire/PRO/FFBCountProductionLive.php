@@ -41,7 +41,7 @@ class FFBCountProductionLive extends Component
         $Contain2,
         $DatePalm3,
         $Contain3,
-        $PikupForward,
+        $PickupForward,
         $RawFFB,
         $CS1,
         $CS2,
@@ -127,7 +127,7 @@ class FFBCountProductionLive extends Component
         $this->Contain2 = '';
         $this->DatePalm3 = '';
         $this->Contain3 = '';
-        $this->PikupForward = '';
+        $this->PickupForward = '';
         $this->RawFFB = '';
         $this->CS1 = '';
         $this->CS2 = '';
@@ -149,7 +149,7 @@ class FFBCountProductionLive extends Component
                 'Contain2' => 'nullable',
                 'DatePalm3' => 'nullable',
                 'Contain3' => 'nullable',
-                'PikupForward' => 'required',
+                'PickupForward' => 'required',
                 'RawFFB' => 'required',
                 'CS1' => 'required',
                 'CS2' => 'required',
@@ -159,7 +159,7 @@ class FFBCountProductionLive extends Component
             $validatedData['FlowMeterBefore'] = (float) str_replace(',', '', $this->FlowMeterBefore);
             $validatedData['FlowMeterAfter'] =  (float) str_replace(',', '', $this->FlowMeterAfter);
             $validatedData['Amount'] = $this->calculate_str_replace();
-            
+
             FFBCountProduction::create($validatedData);
 
             $this->dispatch(
@@ -184,7 +184,7 @@ class FFBCountProductionLive extends Component
         $datePalm2 = new DateTime($this->DatePalm2);
         $DatePalm2 = $datePalm2->format('d/m/Y');
         $Contain2 = $this->Contain2;
-        $PikupForward = $this->PikupForward;
+        $PickupForward = $this->PickupForward;
         $Amount = $validatedData['Amount'];
 
         $message =
@@ -197,7 +197,7 @@ class FFBCountProductionLive extends Component
             "\n" . "✅ บรรจุ: " . $Contain1 . " กะบะ" .
             "\n" . "📆 ผลปาล์มวันที่: " . $DatePalm2 .
             "\n" . "✅ บรรจุ: " . $Contain2 . " กะบะ" .
-            "\n" . "⤴️ ยอดยกไป: " . $PikupForward . " กะบะ" .
+            "\n" . "⤴️ ยอดยกไป: " . $PickupForward . " กะบะ" .
             "\n" . "ปริมาณ Flow Meter: " . number_format($Amount, 2) ;
             $Telegram = new Telegram();
             $Telegram->sendToTelegramPROCount($message);
@@ -247,7 +247,7 @@ class FFBCountProductionLive extends Component
             $this->DatePalm3 = $this->ffbCountProduction->DatePalm3;
         }
         $this->Contain3 = $this->ffbCountProduction->Contain3;
-        $this->PikupForward = $this->ffbCountProduction->PikupForward;
+        $this->PickupForward = $this->ffbCountProduction->PickupForward;
         $this->RawFFB = $this->ffbCountProduction->RawFFB;
         $this->CS1 = $this->ffbCountProduction->CS1;
         $this->CS2 = $this->ffbCountProduction->CS2;
@@ -270,7 +270,7 @@ class FFBCountProductionLive extends Component
                 'Contain2' => 'nullable',
                 'DatePalm3' => 'nullable',
                 'Contain3' => 'nullable',
-                'PikupForward' => 'required',
+                'PickupForward' => 'required',
                 'RawFFB' => 'required',
                 'CS1' => 'required',
                 'CS2' => 'required',

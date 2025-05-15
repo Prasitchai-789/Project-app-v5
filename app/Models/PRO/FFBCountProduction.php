@@ -21,7 +21,7 @@ class FFBCountProduction extends Model
         'Contain2',
         'DatePalm3',
         'Contain3',
-        'PikupForward',
+        'PickupForward',
         'RawFFB',
         'CS1',
         'CS2',

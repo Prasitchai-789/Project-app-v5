@@ -32,14 +32,14 @@ class ProductionLive extends Component
     public $ShiftA;
     public $ShiftB;
     public $Shift3;
-    public $PikupRemain;
+    public $PickupRemain;
     public $RamRemain;
     public $TotalFFB;
-    public $AvgPikup;
+    public $AvgPickup;
     public $FFBGoodQty;
     public $StuckIn;
     public $Steam;
-    public $PikupRemain2;
+    public $PickupRemain2;
     public $RamRemain2;
     public $RawFFB;
     public $FFBRemain;
@@ -77,12 +77,12 @@ class ProductionLive extends Component
         $shiftA = is_numeric($this->ShiftA) ? $this->ShiftA : 0;
         $shiftB = is_numeric($this->ShiftB) ? $this->ShiftB : 0;
         $shift3 = is_numeric($this->Shift3) ? $this->Shift3 : 0;
-        $pikupRemain = is_numeric($this->PikupRemain) ? $this->PikupRemain : 0;
+        $pickupRemain = is_numeric($this->PickupRemain) ? $this->PickupRemain : 0;
         $ramRemain = is_numeric($this->RamRemain) ? $this->RamRemain : 0;
 
-        $sumPikUp = $shiftA + $shiftB + $shift3 + $pikupRemain + $ramRemain;
+        $sumPickUp = $shiftA + $shiftB + $shift3 + $pickupRemain + $ramRemain;
 
-        return $sumPikUp;
+        return $sumPickUp;
     }
     public function sumFFB()
     {
@@ -94,36 +94,36 @@ class ProductionLive extends Component
     }
 
 
-    public function avgPikUp()
+    public function avgPickUp()
     {
         $sumFFB = is_numeric($this->sumFFB()) ? $this->sumFFB() : 0;
         $sumShift = is_numeric($this->sumShift()) && $this->sumShift() > 0 ? $this->sumShift() : 1;
 
-        $this->AvgPikup = number_format($sumFFB / $sumShift, 2);
+        $this->AvgPickup = number_format($sumFFB / $sumShift, 2);
 
-        $AvgPikup = $sumFFB / $sumShift;
-        return $AvgPikup;
+        $AvgPickup = $sumFFB / $sumShift;
+        return $AvgPickup;
     }
 
-    public function sumPikUpRemain()
+    public function sumPickUpRemain()
     {
         $stuckIn = is_numeric($this->StuckIn) ? $this->StuckIn : 0;
         $steam = is_numeric($this->Steam) ? $this->Steam : 0;
         $ffbForward = is_numeric($this->FFBForward) ? $this->FFBForward : 0;
 
         if ($this->FFBGoodQty > 0 ){
-            $sumPikUpRemain = ($stuckIn + $steam) * $this->avgPikUp();
+            $sumPickUpRemain = ($stuckIn + $steam) * $this->avgPickUp();
         }else{
-            $sumPikUpRemain = $ffbForward;
+            $sumPickUpRemain = $ffbForward;
         }
 
-        return $sumPikUpRemain;
+        return $sumPickUpRemain;
     }
     public function sumRamRemain()
     {
         $ffbRemain = (float) ($this->sumFFBRemain() ?? 0);
-        $pikUpRemain = (float) ($this->sumPikUpRemain() ?? 0);
-        $this->RamRemain2 = number_format($ffbRemain - $pikUpRemain, 2);
+        $pickUpRemain = (float) ($this->sumPickUpRemain() ?? 0);
+        $this->RamRemain2 = number_format($ffbRemain - $pickUpRemain, 2);
 
         return $this->RamRemain2;
     }
@@ -133,7 +133,7 @@ class ProductionLive extends Component
         $shiftA = is_numeric($this->ShiftA) ? $this->ShiftA : 0;
         $shiftB = is_numeric($this->ShiftB) ? $this->ShiftB : 0;
         $shift3 = is_numeric($this->Shift3) ? $this->Shift3 : 0;
-        $avgPickup = is_numeric($this->avgPikUp()) ? $this->avgPikUp() : 0;
+        $avgPickup = is_numeric($this->avgPickUp()) ? $this->avgPickUp() : 0;
 
         $this->FFBGoodQty = number_format(($shiftA + $shiftB + $shift3) * $avgPickup, 2, '.', ',');
         $FFBGoodQty = (float) ($shiftA + $shiftB + $shift3) * $avgPickup;
@@ -190,14 +190,14 @@ class ProductionLive extends Component
         $this->ShiftA = '';
         $this->ShiftB = '';
         $this->Shift3 = '';
-        $this->PikupRemain = '';
+        $this->PickupRemain = '';
         $this->RamRemain = '';
         $this->TotalFFB = '';
-        $this->AvgPikup = '';
+        $this->AvgPickup = '';
         $this->FFBGoodQty = '';
         $this->StuckIn = '';
         $this->Steam = '';
-        $this->PikupRemain2 = '';
+        $this->PickupRemain2 = '';
         $this->RamRemain2 = '';
         $this->RawFFB = '';
         $this->FFBRemain = '';
@@ -214,9 +214,9 @@ class ProductionLive extends Component
                 'ShiftA' => 'nullable',
                 'ShiftB' => 'nullable',
                 'Shift3' => 'nullable',
-                'PikupRemain' => 'nullable',
+                'PickupRemain' => 'nullable',
                 'RamRemain' => 'nullable',
-                'AvgPikup' => 'nullable',
+                'AvgPickup' => 'nullable',
                 'FFBGoodQty' => 'nullable',
                 'StuckIn' => 'nullable',
                 'Steam' => 'nullable',
@@ -224,7 +224,7 @@ class ProductionLive extends Component
                 'FFBRemain' => 'nullable',
                 'CS1' => 'nullable',
                 'CS2' => 'nullable',
-                'PikupRemain2' => 'nullable',
+                'PickupRemain2' => 'nullable',
             ]);
             $validatedData['FFBPurchase'] = (float) str_replace(',', '', $this->FFBPurchase);
             $validatedData['TotalFFB'] = $this->sumFFB();
@@ -271,9 +271,9 @@ class ProductionLive extends Component
         $this->ShiftA = $this->production->ShiftA;
         $this->ShiftB = $this->production->ShiftB;
         $this->Shift3 = $this->production->Shift3;
-        $this->PikupRemain = $this->production->PikupRemain;
+        $this->PickupRemain = $this->production->PickupRemain;
         $this->RamRemain = $this->production->RamRemain;
-        $this->AvgPikup = number_format($this->production->AvgPikup, 2);
+        $this->AvgPickup = number_format($this->production->AvgPickup, 2);
         $this->FFBGoodQty = number_format($this->production->FFBGoodQty, 2, '.', ',');
         $this->StuckIn = $this->production->StuckIn;
         $this->Steam = $this->production->Steam;
@@ -291,9 +291,9 @@ class ProductionLive extends Component
                 'ShiftA' => 'nullable',
                 'ShiftB' => 'nullable',
                 'Shift3' => 'nullable',
-                'PikupRemain' => 'nullable',
+                'PickupRemain' => 'nullable',
                 'RamRemain' => 'nullable',
-                'AvgPikup' => 'nullable',
+                'AvgPickup' => 'nullable',
                 'FFBGoodQty' => 'nullable',
                 'StuckIn' => 'nullable',
                 'Steam' => 'nullable',
@@ -301,7 +301,7 @@ class ProductionLive extends Component
                 'FFBRemain' => 'nullable',
                 'CS1' => 'nullable',
                 'CS2' => 'nullable',
-                'PikupRemain2' => 'nullable',
+                'PickupRemain2' => 'nullable',
             ]);
             $production = Production::find($this->updateId);
             $validatedData['FFBPurchase'] = (float) str_replace(',', '', $this->FFBPurchase);
@@ -404,7 +404,7 @@ class ProductionLive extends Component
                     'กะ B' => $production->ShiftB,
                     'กะ 3' => $production->Shift3,
                     'ปริมาณการผลิต' => $production->FFBGoodQty,
-                    'ค่าเฉลี่ย' => number_format($production->AvgPikup, 2), // ค่าเฉลี่ย
+                    'ค่าเฉลี่ย' => number_format($production->AvgPickup, 2), // ค่าเฉลี่ย
                     'อบรม' => $production->Steam,
                     'บรรจุ' => $production->StuckIn,
                     'ลานเท่า' => number_format($production->RamRemain2, 2),
