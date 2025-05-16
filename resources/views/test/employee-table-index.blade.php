@@ -8,7 +8,7 @@
 
 @section('content')
 
-<livewire:dashboard.production-report-live/>
+<livewire:hre.attendance-table/>
 
 @endsection
 

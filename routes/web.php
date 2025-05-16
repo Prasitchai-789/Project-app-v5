@@ -1,7 +1,6 @@
 <?php
 
-use App\Http\Controllers\GL\GLController;
-use App\Http\Controllers\QAC\CertificateController;
+use App\Models\QAC\Certificate;
 use App\Livewire\Test\DataTable;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HRE\Employee;
@@ -11,32 +10,34 @@ use App\Livewire\HRE\LeaveRequestList;
 use App\Livewire\ACC\ReceivePriceTable;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\GL\GLController;
+use App\Livewire\HRE\OvertimeRequestLive;
 use App\Http\Controllers\RPO\PalmPurchase;
 use App\Http\Controllers\CAR\CarController;
 use App\Http\Controllers\CAR\UseCarController;
+use App\Http\Controllers\HRE\DocAidController;
 use App\Http\Controllers\HRE\IdCardController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\HRE\StockHREController;
 use App\Http\Controllers\MAR\SalesPlanController;
+use App\Http\Controllers\PUR\StockCardController;
 use App\Http\Controllers\RPO\ReportRPOController;
+use App\Http\Controllers\User\UserViewController;
 use App\Http\Controllers\PRO\ProductionController;
 use App\Http\Controllers\RPO\GraphPriceController;
 use App\Http\Controllers\test\DataTableController;
 use App\Http\Controllers\Dashboard\GraphController;
 use App\Http\Controllers\MAR\SaleInvoiceController;
+use App\Http\Controllers\QAC\CertificateController;
+use App\Http\Controllers\Dashboard\RecordController;
 use App\Http\Controllers\RPO\AveragePriceController;
 use App\Http\Controllers\RPO\SalesProductController;
 use App\Http\Controllers\ACC\PurchasePriceController;
 use App\Http\Controllers\Dashboard\ReportAllController;
 use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
-use App\Http\Controllers\Dashboard\RecordController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
-use App\Http\Controllers\PUR\StockCardController;
 use App\Http\Controllers\QMR\DocumentActionRequestController;
-use App\Http\Controllers\User\UserViewController;
-use App\Livewire\HRE\OvertimeRequestLive;
-use App\Models\QAC\Certificate;
 
 Route::get('/', function () {
     return view('welcome');
@@ -91,6 +92,9 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-H
     Route::get('/overtime-list', [Employee::class, 'overTimeList'])->name('overtime.list');
     Route::get('/overtime/report', [Employee::class, 'overTimeReport'])->name('overtime.report');
     Route::get('/employee/dashboard', [Employee::class, 'employeeDashboard'])->name('employee.dashboard');
+    Route::get('/docaid', [DocAidController::class,'docaid'])->name('docaid');
+    Route::get('/cardaid', [DocAidController::class,'cardaid'])->name('cardaid');
+    Route::get('/aid/detail/{detailId}', [DocAidController::class, 'showDetail'])->name('aid.detail');
 });
 
 //-------- RPO ------//
@@ -193,3 +197,13 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|admin-QAC|user-QAC'
     Route::get('/ffb/calculator', [CertificateController::class, 'FfbCalculator'])->name('ffb.calculator');
 
 });
+
+
+
+
+// Route::get('/export-aids', function () {
+//     $start = request('start_date');
+//     $end = request('end_date');
+
+//     return Excel::download(new AidsExport($start, $end), 'aid-documents.xlsx');
+// });
