@@ -8,13 +8,11 @@
 <script src="https://unpkg.com/pdf-lib@1.4.0"></script>
 <script src="https://unpkg.com/downloadjs@1.4.7"></script>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress/nprogress.css" />
 @endsection
 
 @section('content')
 
 <livewire:mar.sales-plan-live />
-<livewire:global-loading>
 
 @endsection
 
@@ -533,15 +531,5 @@
 }
 </script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/nprogress/nprogress.js"></script>
-<script>
-  // เริ่มแสดงแถบโหลด
-  NProgress.start();
-
-  // สมมติโหลดเสร็จเรียก NProgress.done()
-  window.onload = () => {
-    NProgress.done();
-  }
-</script>
 
 @endsection

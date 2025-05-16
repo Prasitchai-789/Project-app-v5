@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:rpo.sales-product-live/>
-<livewire:global-loading>
 
 @endsection
 

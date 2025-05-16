@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:pur.stock-transaction-live/>
-<livewire:global-loading>
 
 @endsection
 

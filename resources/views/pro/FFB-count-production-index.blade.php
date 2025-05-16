@@ -6,7 +6,6 @@
 @section('content')
 
 <livewire:pro.FFB-count-production-live/>
-<livewire:global-loading>
 
 @endsection
 

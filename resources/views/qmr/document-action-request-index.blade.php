@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:qmr.document-action-request-live/>
-<livewire:global-loading>
 
 @endsection
 

@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress/nprogress.css" />
 
 
     @yield('css')
@@ -47,6 +48,18 @@
 
     @livewireScripts
 
+
 </body>
+<script src="https://cdn.jsdelivr.net/npm/nprogress/nprogress.js"></script>
+<script>
+    // เริ่มแสดงแถบโหลด
+  NProgress.start();
+
+  // สมมติโหลดเสร็จเรียก NProgress.done()
+  window.onload = () => {
+    NProgress.done();
+  }
+</script>
+
 
 </html>

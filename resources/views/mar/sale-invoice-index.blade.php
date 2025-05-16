@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:mar.sale-invoice-live/>
-<livewire:global-loading>
 
 
 @endsection

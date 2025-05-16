@@ -7,13 +7,11 @@
 {{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script> --}}
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress/nprogress.css" />
 @endsection
 
 @section('content')
 
 <livewire:technician.work-order-live />
-{{-- <livewire:global-loading> --}}
 
 
 @endsection
@@ -114,15 +112,5 @@
 </script>
 
 
-<script src="https://cdn.jsdelivr.net/npm/nprogress/nprogress.js"></script>
-<script>
-  // เริ่มแสดงแถบโหลด
-  NProgress.start();
-
-  // สมมติโหลดเสร็จเรียก NProgress.done()
-  window.onload = () => {
-    NProgress.done();
-  }
-</script>
 
 @endsection

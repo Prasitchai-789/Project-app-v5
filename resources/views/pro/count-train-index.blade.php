@@ -6,7 +6,6 @@
 @section('content')
 
 <livewire:pro.count-train-live/>
-<livewire:global-loading>
 
 @endsection
 

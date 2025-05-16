@@ -6,7 +6,6 @@
 @section('content')
 
 <livewire:dashboard.graph-total-palm-live/>
-<livewire:global-loading>
 
 @endsection
 

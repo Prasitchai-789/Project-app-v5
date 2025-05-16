@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:pro.report-pro-live/>
-<livewire:global-loading>
 
 @endsection
 

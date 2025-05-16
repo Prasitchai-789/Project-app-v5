@@ -6,7 +6,6 @@
 @section('content')
 
 <livewire:dashboard.stock-record-list />
-<livewire:global-loading>
 
 @endsection
 

@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:qmr.master-list-live/>
-<livewire:global-loading>
 
 @endsection
 

@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:hre.card-aid-live/>
-<livewire:global-loading>
 
 @endsection
 

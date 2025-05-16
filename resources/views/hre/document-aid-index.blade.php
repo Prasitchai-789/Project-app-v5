@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:hre.document-aid-live/>
-<livewire:global-loading>
 
 @endsection
 

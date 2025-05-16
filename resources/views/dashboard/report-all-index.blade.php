@@ -9,7 +9,6 @@
 @section('content')
 
 <livewire:dashboard.report-all-live/>
-<livewire:global-loading>
 
 @endsection
 

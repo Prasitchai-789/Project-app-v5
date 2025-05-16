@@ -6,7 +6,6 @@
 @section('content')
 
 <livewire:hre.employee-dashboard-live/>
-<livewire:global-loading>
 
 @endsection
 

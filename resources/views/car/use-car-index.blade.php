@@ -10,7 +10,6 @@
 @section('content')
 
 <livewire:car.use-car-live/>
-<livewire:global-loading>
 
 @endsection
 

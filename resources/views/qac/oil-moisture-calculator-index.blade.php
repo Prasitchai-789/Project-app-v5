@@ -8,7 +8,6 @@
 @section('content')
 
 <livewire:qac.oil-moisture-calculator-live/>
-<livewire:global-loading>
 
 @endsection
 

@@ -4,14 +4,12 @@
 <script src="https://unpkg.com/@pdf-lib/fontkit@0.0.4"></script>
 <script src="https://unpkg.com/pdf-lib@1.4.0"></script>
 <script src="https://unpkg.com/downloadjs@1.4.7"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress/nprogress.css" />
 
 @endsection
 
 @section('content')
 
 <livewire:hre.leave-request-list/>
-<livewire:global-loading>
 
 
 @endsection
@@ -93,16 +91,6 @@
 
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/nprogress/nprogress.js"></script>
-<script>
-  // เริ่มแสดงแถบโหลด
-  NProgress.start();
-
-  // สมมติโหลดเสร็จเรียก NProgress.done()
-  window.onload = () => {
-    NProgress.done();
-  }
-</script>
 
 @endsection
 

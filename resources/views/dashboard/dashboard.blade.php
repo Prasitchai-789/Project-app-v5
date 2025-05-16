@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:dashboard.dashboard-live/>
-<livewire:global-loading>
 
 @endsection
 

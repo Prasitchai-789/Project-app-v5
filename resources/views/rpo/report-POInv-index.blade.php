@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:rpo.report-POInv-live/>
-<livewire:global-loading>
 
 @endsection
 

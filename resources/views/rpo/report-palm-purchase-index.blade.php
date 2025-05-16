@@ -40,8 +40,6 @@ channel.bind('form-submit', function(data) {
 @section('content')
 
 <livewire:rpo.report-palm-purchase-live />
-<livewire:global-loading>
-
 @endsection
 
 

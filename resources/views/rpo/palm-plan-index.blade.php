@@ -23,7 +23,6 @@
 @section('content')
 
 <livewire:rpo.palm-plan-live />
-<livewire:global-loading>
 
 @endsection
 

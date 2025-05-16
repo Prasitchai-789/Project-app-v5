@@ -11,7 +11,6 @@
 @section('content')
 
 <livewire:car.car-request-live />
-<livewire:global-loading>
 
 @endsection
 

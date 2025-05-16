@@ -7,7 +7,6 @@
 @section('content')
 
 <livewire:acc.purchase-price-live/>
-<livewire:global-loading>
 
 @endsection
 
