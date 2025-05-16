@@ -108,7 +108,7 @@
                         <td class="px-6 py-4 text-center whitespace-nowrap">
                                 @if($request->DocStatus == '1000')
                                 @if(Auth::user()->hasAnyRole(['developer', 'admin',
-                                'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR']))
+                                'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR','admin-SEC','admin-PUR','admin-QAC']))
                                 <button
                                     class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
                                     wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
