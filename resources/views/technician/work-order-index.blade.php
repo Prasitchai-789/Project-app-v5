@@ -6,12 +6,14 @@
 <script src="https://unpkg.com/downloadjs@1.4.7"></script>
 {{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script> --}}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress/nprogress.css" />
 @endsection
 
 @section('content')
 
 <livewire:technician.work-order-live />
-<livewire:global-loading>
+{{-- <livewire:global-loading> --}}
 
 
 @endsection
@@ -28,8 +30,6 @@
     const { degrees, PDFDocument, rgb, StandardFonts } = PDFLib;
 
     async function modifyPdf(event) {
-        const loadingElement = document.getElementById("loading");
-        loadingElement.style.display = "block"; // แสดง Loading
 
         try {
             // ดึง PDF ต้นฉบับ
@@ -81,7 +81,6 @@
             console.error("เกิดข้อผิดพลาด:", error);
             alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
         } finally {
-            loadingElement.style.display = "none"; // ซ่อน Loading
         }
     }
 </script>
@@ -114,5 +113,16 @@
     });
 </script>
 
+
+<script src="https://cdn.jsdelivr.net/npm/nprogress/nprogress.js"></script>
+<script>
+  // เริ่มแสดงแถบโหลด
+  NProgress.start();
+
+  // สมมติโหลดเสร็จเรียก NProgress.done()
+  window.onload = () => {
+    NProgress.done();
+  }
+</script>
 
 @endsection

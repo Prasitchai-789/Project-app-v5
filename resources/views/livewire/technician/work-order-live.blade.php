@@ -702,5 +702,22 @@
         </div>
     </div>
 
+       <div wire:target="generatePdf" wire:loading wire:loading.attr="disabled" wire:key="loading-indicator"
+        class="font-prompt" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+         background: rgba(0, 0, 0, 0.7); color: white; padding: 15px 20px;
+         border-radius: 15px; font-size: 16px; font-weight: bold; z-index: 9999;">
+        กำลังสร้างเอกสาร
+        <button type="button"
+            class="inline-flex items-center justify-center gap-3 px-5 py-2 text-base font-semibold tracking-wide text-center align-middle duration-500 rounded-full cursor-default border-primary/10 text-primary hover:text-white">
+            <div class="animate-spin w-5 h-5 border-[3px] border-current border-t-transparent rounded-full"
+                role="status" aria-label="loading">
+                <span class="sr-only">Loading...</span>
+            </div>
+            Loading...
+        </button>
+    </div>
+
+    
+
 
 </div>

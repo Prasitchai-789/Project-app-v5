@@ -355,7 +355,6 @@ class WorkOrderLive extends Component
     {
         $workOrder = WorkOrder::find($id);
         if ($workOrder->TypeWork == 1) {
-
             $this->dispatch(
                 'modifyPdf',
                 NameOfInformant: $workOrder->NameOfInformant,

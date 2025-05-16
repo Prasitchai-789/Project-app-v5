@@ -18,41 +18,42 @@
     const loadingElement = document.getElementById("global-loading");
 
     // // แสดง loading ตอน DOM โหลด
-    // window.addEventListener("DOMContentLoaded", () => {
-    //     if (loadingElement) {
-    //         loadingElement.style.display = "block";
-    //     }
-    // });
-
-    // ซ่อน loading เมื่อโหลดทุกอย่างเสร็จ
-    // window.addEventListener("load", () => {
-    //     if (loadingElement) {
-    //         setTimeout(() => {
-    //             loadingElement.style.display = "none";
-    //         }, 0); // ปรับดีเลย์ตามต้องการ
-    //     }
-    // });
-
-    // แสดง loading เมื่อคลิกลิงก์ที่เปลี่ยนหน้าเท่านั้น
-    document.addEventListener("click", function (e) {
-        const target = e.target.closest("a");
-        if (target) {
-            const href = target.getAttribute("href");
-
-            // ถ้า href ไม่มีค่าหรือเป็น void/anchor ไม่ต้องแสดง loading
-            if (
-                !href ||
-                href === "#" ||
-                href.startsWith("javascript:") ||
-                target.getAttribute("target") === "_blank"
-            ) {
-                return;
-            }
-
-            // แสดง loading ถ้าเป็นลิงก์เปลี่ยนหน้า
-            if (loadingElement) {
-                loadingElement.style.display = "block";
-            }
+    window.addEventListener("DOMContentLoaded", () => {
+        if (loadingElement) {
+            loadingElement.style.display = "block";
         }
     });
+
+    // ซ่อน loading เมื่อโหลดทุกอย่างเสร็จ
+    window.addEventListener("load", () => {
+        if (loadingElement) {
+            setTimeout(() => {
+                loadingElement.style.display = "none";
+            }, 200); // ปรับดีเลย์ตามต้องการ
+        }
+    });
+
+    // แสดง loading เมื่อคลิกลิงก์ที่เปลี่ยนหน้าเท่านั้น
+    // document.addEventListener("click", function (e) {
+    //     const target = e.target.closest("a");
+    //     if (target) {
+    //         const href = target.getAttribute("href");
+
+    //         // ถ้า href ไม่มีค่าหรือเป็น void/anchor ไม่ต้องแสดง loading
+    //         if (
+    //             !href ||
+    //             href === "#" ||
+    //             href.startsWith("javascript:") ||
+    //             target.getAttribute("target") === "_blank"
+    //         ) {
+    //             return;
+    //         }
+
+    //         // แสดง loading ถ้าเป็นลิงก์เปลี่ยนหน้า
+    //         if (loadingElement) {
+    //             loadingElement.style.display = "block";
+    //         }
+    //     }
+    // });
 </script>
+
