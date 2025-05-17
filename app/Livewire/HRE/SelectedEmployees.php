@@ -30,23 +30,6 @@ class SelectedEmployees extends Component
 
 
 
-
-    // public function updateSelectedEmployees($selectedEmployees)
-    // {
-    //     $this->selectedEmployees = $selectedEmployees;
-    //     $this->employees = Employee::whereIn('EmpID', $this->selectedEmployees)->get();
-
-    //     // ตั้งค่าเริ่มต้นให้ TimeStart และ TimeEnd สำหรับพนักงานที่เพิ่งถูกเลือก
-    //     foreach ($this->selectedEmployees as $empId) {
-    //         if (!isset($this->TimeStart[$empId])) {
-    //             $this->TimeStart[$empId] = ''; // หรือค่าเริ่มต้นที่คุณต้องการ
-    //         }
-    //         if (!isset($this->TimeEnd[$empId])) {
-    //             $this->TimeEnd[$empId] = ''; // หรือค่าเริ่มต้นที่คุณต้องการ
-    //         }
-    //     }
-    // }
-
     public function updateSelectedEmployees($selectedEmployees)
     {
         // เก็บค่าเดิมของ TimeStart และ TimeEnd ก่อน
@@ -67,7 +50,6 @@ class SelectedEmployees extends Component
 
         // รวมพนักงานทั้งหมด
         $this->employees = Employee::whereIn('EmpID', $this->selectedEmployees)->get();
-
         // ตั้งค่าเริ่มต้น โดยคงค่าที่กรอกไว้แล้วถ้ามี
         foreach ($this->selectedEmployees as $empId) {
             $this->TimeStart[$empId] = $oldTimeStart[$empId] ?? '';
@@ -124,7 +106,6 @@ class SelectedEmployees extends Component
                 return;
             }
         }
-
 
 
         // ส่งข้อมูลทั้งหมดไปยัง confirmedSave

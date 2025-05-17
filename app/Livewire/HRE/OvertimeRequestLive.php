@@ -68,46 +68,6 @@ class OvertimeRequestLive extends Component
         }
     }
 
-    //     public function confirmedSave($selectedEmployees)
-    //     {
-    //         // try {
-    //             // DB::beginTransaction();
-
-    //             foreach ($selectedEmployees as $empId) {
-    //                 // ตรวจสอบให้แน่ใจว่ามีข้อมูล
-    //                 if (!isset($this->TimeStart[$empId]) || !isset($this->TimeEnd[$empId])) {
-    //                     throw new \Exception("ไม่พบข้อมูลเวลาสำหรับพนักงาน ID: $empId");
-    //                 }
-
-    //                 $start = \Carbon\Carbon::parse($this->TimeStart[$empId]);
-    //                 $end = \Carbon\Carbon::parse($this->TimeEnd[$empId]);
-
-    //                 if ($end <= $start) {
-    //                     throw new \Exception("เวลาเลิกงานต้องมากกว่าเวลาเริ่มงานสำหรับพนักงาน ID: $empId");
-    //                 }
-    // dd($start, $end);
-    //                 // $totalOT = $end->diffInHours($start);
-
-    //                 Overtime::create([
-    //                     'OTDate' => $this->OTDate,
-    //                     'EmpID' => $empId,
-    //                     'TimeStart' => $this->TimeStart[$empId],
-    //                     'TimeEnd' => $this->TimeEnd[$empId],
-    //                     // 'TotalOT' => $totalOT,
-    //                     'TypeOTID' => $this->TypeOTID,
-    //                     'Remarks' => $this->Remarks,
-    //                 ]);
-    //             }
-
-    //             DB::commit();
-    //             session()->flash('message', 'บันทึกข้อมูล OT เรียบร้อยแล้ว');
-    //             $this->reset(['TimeStart', 'TimeEnd', 'selectedEmployees']);
-    //         // } catch (\Exception $e) {
-    //         //     DB::rollBack();
-    //         //     session()->flash('error', 'เกิดข้อผิดพลาด: ' . $e->getMessage());
-    //         // }
-    //     }
-
 
     public function mount()
     {
@@ -179,10 +139,8 @@ class OvertimeRequestLive extends Component
     public function render()
     {
         $departments = EMDept::all();
-        // $overtimeTypes = OvertimeType::all();
         return view('livewire.hre.overtime-request-live', [
             'departments' => $departments,
-            // 'overtimeTypes' => $overtimeTypes,
         ]);
     }
 

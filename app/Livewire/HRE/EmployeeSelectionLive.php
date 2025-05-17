@@ -31,12 +31,12 @@ class EmployeeSelectionLive extends Component
     {
         if (in_array($employeeId, $this->selectedEmployees)) {
             $this->selectedEmployees = array_values(array_diff($this->selectedEmployees, [$employeeId]));
-        } else {
-            $this->selectedEmployees[] = $employeeId;
             unset($this->TimeStart[$employeeId]);
             unset($this->TimeEnd[$employeeId]);
+        } else {
+            $this->selectedEmployees[] = $employeeId;
         }
-
+        
         $this->dispatch('employeesSelected', $this->selectedEmployees);
 
     }
