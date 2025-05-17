@@ -26,37 +26,54 @@ class SelectedEmployees extends Component
     public function mount()
     {
         $this->employees = collect(); // เริ่มต้นด้วย Collection ว่าง
+        foreach ($this->selectedEmployees as $empId) {
+            if (!isset($this->TimeStart[$empId])) {
+                $this->TimeStart[$empId] = '';
+            }
+            if (!isset($this->TimeEnd[$empId])) {
+                $this->TimeEnd[$empId] = '';
+            }
+            if (!isset($this->TotalOT[$empId])) {
+                $this->TotalOT[$empId] = '';
+            }
+        }
     }
 
 
 
     public function updateSelectedEmployees($selectedEmployees)
     {
-        // เก็บค่าเดิมของ TimeStart และ TimeEnd ก่อน
+        // เก็บค่าเดิมไว้
         $oldTimeStart = $this->TimeStart;
         $oldTimeEnd = $this->TimeEnd;
         $oldTotalOT = $this->TotalOT;
 
-        // รีเซ็ตเฉพาะ arrays ที่เกี่ยวข้องกับพนักงาน
+        // หาพนักงานที่ถูกลบออกไป
+        $removedEmployees = array_diff($this->selectedEmployees, $selectedEmployees);
+
+        // ลบข้อมูลเวลาของพนักงานที่ถูกลบออก
+        foreach ($removedEmployees as $empId) {
+            unset($oldTimeStart[$empId], $oldTimeEnd[$empId], $oldTotalOT[$empId]);
+        }
+
+        // อัพเดต selectedEmployees
+        $this->selectedEmployees = $selectedEmployees;
+
+        // อัพเดต employees
+        $this->employees = Employee::whereIn('EmpID', $this->selectedEmployees)->get();
+
+        // เก็บข้อมูลเวลาที่เหลืออยู่ (ของพนักงานที่ยังเลือก)
         $this->TimeStart = [];
         $this->TimeEnd = [];
         $this->TotalOT = [];
-        $this->selectedEmployees = $selectedEmployees;
 
-        // ดึงข้อมูลพนักงานที่เลือก (เฉพาะคนที่ยังไม่เคยดึง)
-        $newEmployees = Employee::whereIn('EmpID', $this->selectedEmployees)
-            ->whereNotIn('EmpID', array_keys($oldTimeStart))
-            ->get();
-
-        // รวมพนักงานทั้งหมด
-        $this->employees = Employee::whereIn('EmpID', $this->selectedEmployees)->get();
-        // ตั้งค่าเริ่มต้น โดยคงค่าที่กรอกไว้แล้วถ้ามี
         foreach ($this->selectedEmployees as $empId) {
             $this->TimeStart[$empId] = $oldTimeStart[$empId] ?? '';
             $this->TimeEnd[$empId] = $oldTimeEnd[$empId] ?? '';
             $this->TotalOT[$empId] = $oldTotalOT[$empId] ?? '';
         }
     }
+
 
     public function removeEmployee($employeeId)
     {
@@ -126,7 +143,7 @@ class SelectedEmployees extends Component
 
     public function generatePDF()
     {
-            // ตรวจสอบข้อมูลพื้นฐาน
+        // ตรวจสอบข้อมูลพื้นฐาน
         if (empty($this->OTDate)) {
             session()->flash('error', 'กรุณาเลือกวันที่ทำโอที');
             return;

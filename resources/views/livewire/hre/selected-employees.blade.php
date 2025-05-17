@@ -54,12 +54,7 @@
             <tbody class="bg-white divide-y divide-gray-200">
                 @if(count($selectedEmployees) > 0)
                 @foreach($employees->whereIn('EmpID', $selectedEmployees) as $employee)
-                @if(!isset($TimeStart[$employee->EmpID]) || !isset($TimeEnd[$employee->EmpID]))
-                @php
-                $TimeStart[$employee->EmpID] = '';
-                $TimeEnd[$employee->EmpID] = '';
-                @endphp
-                @endif
+                
                 <tr class="transition-colors duration-150 hover:bg-green-50 font-anuphan">
                     <td class="px-4 py-3 whitespace-nowrap">
                         <div class="text-sm font-medium text-gray-900">{{ $employee->empTitle->EmpTitleName }}{{
