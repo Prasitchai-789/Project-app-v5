@@ -54,26 +54,26 @@
             <tbody class="bg-white divide-y divide-gray-200">
                 @if(count($selectedEmployees) > 0)
                 @foreach($employees->whereIn('EmpID', $selectedEmployees) as $employee)
-                
+
                 <tr class="transition-colors duration-150 hover:bg-green-50 font-anuphan">
                     <td class="px-4 py-3 whitespace-nowrap">
                         <div class="text-sm font-medium text-gray-900">{{ $employee->empTitle->EmpTitleName }}{{
                             $employee->EmpName }}</div>
                     </td>
                     <td class="px-4 py-3 whitespace-nowrap">
-                        <input type="time" wire:model="TimeStart.{{ $employee->EmpID }}"
+                        <input type="time" wire:model="TimeStart.{{ $employee->EmpID }}" wire:change="calculateTotalOT({{ $employee->EmpID }})"
                             class="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
                     </td>
                     <td class="px-4 py-3 whitespace-nowrap">
-                        <input type="time" wire:model="TimeEnd.{{ $employee->EmpID }}"
+                        <input type="time" wire:model="TimeEnd.{{ $employee->EmpID }}" wire:change="calculateTotalOT({{ $employee->EmpID }})"
                             class="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
                     </td>
                     <td class="px-4 py-3 whitespace-nowrap">
-                        <input type="text" wire:model="TotalOT.{{ $employee->EmpID }}"
+                        <input type="text" wire:model="TotalOT.{{ $employee->EmpID }}"  tabindex="-1"
                             class="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
                     </td>
                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                        <button wire:click="removeEmployee({{ $employee->EmpID }})"
+                        <button wire:click="removeEmployee({{ $employee->EmpID }})"  tabindex="-1"
                             class="text-red-500 transition-colors duration-200 hover:text-red-700">
                             <i class="fas fa-trash-alt"></i>
                         </button>

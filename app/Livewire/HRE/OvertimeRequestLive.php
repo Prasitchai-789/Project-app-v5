@@ -22,7 +22,7 @@ class OvertimeRequestLive extends Component
     public $employees = [];
     public $selectedDepartment;
     public $selectedEmployees = [];
-    public $EmpName ;
+    public $EmpName;
 
     protected $listeners = [
         'confirmedSave' => 'confirmedSave',
@@ -37,36 +37,6 @@ class OvertimeRequestLive extends Component
         'TimeStart.*' => 'required|date_format:H:i',
         'TimeEnd.*' => 'required|date_format:H:i|after:TimeStart.*',
     ];
-
-    public function calculateTotalOT($empId, $returnValue = false)
-    {
-        if (!isset($this->TimeStart[$empId]) || !isset($this->TimeEnd[$empId])) {
-            return 0;
-        }
-
-        try {
-            $startTime = \Carbon\Carbon::parse($this->TimeStart[$empId]);
-            $endTime = \Carbon\Carbon::parse($this->TimeEnd[$empId]);
-
-            if ($endTime->lessThan($startTime)) {
-                $endTime->addDay();
-            }
-
-            $totalOT = round($endTime->diffInMinutes($startTime) / 60, 2);
-
-            // อัปเดตค่าใน employees array
-            foreach ($this->employees as &$employee) {
-                if ($employee['EmpID'] == $empId) {
-                    $employee['TotalOT'] = $totalOT;
-                    break;
-                }
-            }
-
-            return $returnValue ? $totalOT : null;
-        } catch (\Exception $e) {
-            return 0;
-        }
-    }
 
 
     public function mount()
@@ -157,7 +127,7 @@ class OvertimeRequestLive extends Component
             if ($employee) {
                 $overtimeData[] = [
                     'OTDate' => $data['OTDate'],
-                    'EmpName' => $employee->empTitle->EmpTitleName.$employee->EmpName, // 👈 เปลี่ยนจาก EmpID เป็นชื่อ
+                    'EmpName' => $employee->empTitle->EmpTitleName . $employee->EmpName, // 👈 เปลี่ยนจาก EmpID เป็นชื่อ
                     'EmpDept' => $employee->webDept->DeptName, // 👈 เปลี่ยนจาก EmpID เป็นชื่อ
                     'TimeStart' => $data['TimeStart'][$empId],
                     'TimeEnd' => $data['TimeEnd'][$empId],
@@ -169,6 +139,5 @@ class OvertimeRequestLive extends Component
 
         DB::commit();
         $this->dispatch('modifyPdfOT', overtimeData: $overtimeData);
-
     }
 }

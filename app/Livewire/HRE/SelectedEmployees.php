@@ -38,39 +38,60 @@ class SelectedEmployees extends Component
             }
         }
     }
+    public function calculateTotalOT($empId, $returnValue = false)
+    {
+        if (!isset($this->TimeStart[$empId]) || !isset($this->TimeEnd[$empId])) {
+            return 0;
+        }
+
+        try {
+            $startTime = \Carbon\Carbon::parse($this->TimeStart[$empId]);
+            $endTime = \Carbon\Carbon::parse($this->TimeEnd[$empId]);
+
+            if ($endTime->lessThan($startTime)) {
+                $endTime->addDay();
+            }
+
+            $totalOT = round($startTime->diffInMinutes($endTime) / 60, 2);
+
+            // อัพเดตในตัวแปรที่ใช้ bind input
+            $this->TotalOT[$empId] = $totalOT;
+
+            return $returnValue ? $totalOT : null;
+        } catch (\Exception $e) {
+            return 0;
+        }
+    }
 
 
 
     public function updateSelectedEmployees($selectedEmployees)
     {
-        // เก็บค่าเดิมไว้
-        $oldTimeStart = $this->TimeStart;
-        $oldTimeEnd = $this->TimeEnd;
-        $oldTotalOT = $this->TotalOT;
-
         // หาพนักงานที่ถูกลบออกไป
         $removedEmployees = array_diff($this->selectedEmployees, $selectedEmployees);
 
-        // ลบข้อมูลเวลาของพนักงานที่ถูกลบออก
-        foreach ($removedEmployees as $empId) {
-            unset($oldTimeStart[$empId], $oldTimeEnd[$empId], $oldTotalOT[$empId]);
-        }
-
-        // อัพเดต selectedEmployees
+        // อัพเดต selectedEmployees ก่อน
         $this->selectedEmployees = $selectedEmployees;
 
         // อัพเดต employees
         $this->employees = Employee::whereIn('EmpID', $this->selectedEmployees)->get();
 
-        // เก็บข้อมูลเวลาที่เหลืออยู่ (ของพนักงานที่ยังเลือก)
-        $this->TimeStart = [];
-        $this->TimeEnd = [];
-        $this->TotalOT = [];
+        // ลบข้อมูลเวลาของพนักงานที่ถูกลบออก
+        foreach ($removedEmployees as $empId) {
+            unset($this->TimeStart[$empId], $this->TimeEnd[$empId], $this->TotalOT[$empId]);
+        }
 
+        // ตรวจสอบพนักงานใหม่ที่ถูกเพิ่มเข้ามา และเซ็ตค่า default
         foreach ($this->selectedEmployees as $empId) {
-            $this->TimeStart[$empId] = $oldTimeStart[$empId] ?? '';
-            $this->TimeEnd[$empId] = $oldTimeEnd[$empId] ?? '';
-            $this->TotalOT[$empId] = $oldTotalOT[$empId] ?? '';
+            if (!isset($this->TimeStart[$empId])) {
+                $this->TimeStart[$empId] = '';
+            }
+            if (!isset($this->TimeEnd[$empId])) {
+                $this->TimeEnd[$empId] = '';
+            }
+            if (!isset($this->TotalOT[$empId])) {
+                $this->TotalOT[$empId] = '';
+            }
         }
     }
 
