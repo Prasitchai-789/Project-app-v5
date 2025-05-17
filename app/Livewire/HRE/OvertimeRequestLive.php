@@ -62,6 +62,9 @@ class OvertimeRequestLive extends Component
 
             foreach ($data['selectedEmployees'] as $empId) {
 
+                if (!isset($data['TimeStart'][$empId])) {
+                    throw new \Exception("ไม่พบเวลาเริ่มงานสำหรับพนักงาน ID: $empId");
+                }
                 Overtime::create([
                     'OTDate' => $data['OTDate'],
                     'EmpID' => $empId,
@@ -69,7 +72,7 @@ class OvertimeRequestLive extends Component
                     'Remarks' => $this->EmpName . ' - ' . now()->format('Y-m-d H:i:s'),
                     'TimeStart' => $data['TimeStart'][$empId],
                     'TimeEnd' => $data['TimeEnd'][$empId],
-                    'TotalOT' => $data['TotalOTs'][$empId],
+                    'TotalOT' => $data['TotalOT'][$empId],
                     'TypeOTID' => $data['TypeOTID'],
                 ]);
             }
@@ -117,10 +120,7 @@ class OvertimeRequestLive extends Component
 
     public function confirmedGeneratePDF($data)
     {
-
         $overtimeData = [];
-
-        DB::beginTransaction();
 
         foreach ($data['selectedEmployees'] as $empId) {
             $employee = Employee::find($empId);
@@ -131,13 +131,13 @@ class OvertimeRequestLive extends Component
                     'EmpDept' => $employee->webDept->DeptName, // 👈 เปลี่ยนจาก EmpID เป็นชื่อ
                     'TimeStart' => $data['TimeStart'][$empId],
                     'TimeEnd' => $data['TimeEnd'][$empId],
-                    'TotalOT' => $data['TotalOTs'][$empId],
+                    'TotalOT' => $data['TotalOT'][$empId],
                     'TypeOTID' => $data['TypeOTID'],
+
                 ];
             }
         }
 
-        DB::commit();
         $this->dispatch('modifyPdfOT', overtimeData: $overtimeData);
     }
 }

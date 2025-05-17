@@ -45,8 +45,7 @@
                 @foreach($employees as $employee)
                 <tr class="transition-colors duration-150 hover:bg-blue-50 font-anuphan">
                     <td class="px-4 py-3 whitespace-nowrap">
-                        <input  type="checkbox" wire:click="toggleEmployee('{{ $employee->EmpID }}')"
-                        @checked(in_array($employee->EmpID, $selectedEmployees))
+                        <input type="checkbox" wire:model="selectedEmployees"  value="{{ $employee->EmpID }}" wire:change="syncSelectedEmployees({{ json_encode($selectedEmployees) }})"
                             class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
                     </td>
                     <td class="px-4 py-3 whitespace-nowrap">
@@ -54,11 +53,13 @@
                             <div
                                 class="flex items-center justify-center flex-shrink-0 w-10 h-10 mr-3 bg-blue-100 rounded-full">
                                 <img class="w-10 h-10 rounded-full"
-                                src="{{ $employee->Image ? asset('storage/'.$employee->Image) : asset('images/users/avatar-7.jpg')}}"
-                                alt="">
+                                    src="{{ $employee->Image ? asset('storage/'.$employee->Image) : asset('images/users/avatar-7.jpg')}}"
+                                    lt="{{ $employee->EmpName }}"
+                                    onerror="this.onerror=null;this.src='{{ asset('images/users/avatar-default.jpg') }}'">
                             </div>
                             <div>
-                                <div class="text-sm font-medium text-gray-900">{{ $employee->empTitle->EmpTitleName }}{{ $employee->EmpName }}</div>
+                                <div class="text-sm font-medium text-gray-900">{{ $employee->empTitle->EmpTitleName }}{{
+                                    $employee->EmpName }}</div>
                                 <div class="text-xs text-gray-500">{{ $employee->EmpCode }}</div>
                             </div>
                         </div>
@@ -68,6 +69,11 @@
                     </td>
                 </tr>
                 @endforeach
+                @endif
+                @if($employees->isEmpty())
+                <tr>
+                    <td colspan="4" class="text-center text-gray-500 ">ไม่มีข้อมูลพนักงาน</td>
+                </tr>
                 @endif
             </tbody>
         </table>

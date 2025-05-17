@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\HRE\Employee;
 use App\Models\HRE\Overtime;
+use Illuminate\Validation\ValidationException;
 
 class SelectedEmployees extends Component
 {
@@ -13,9 +14,10 @@ class SelectedEmployees extends Component
     public $employees = [];
     public $TimeStart = [];
     public $TimeEnd = [];
+    public $TotalOT = [];
     public $OTDate;
-    public $TotalOT;
     public $TypeOTID = 1000;
+    public $employeeTimeData = [];
 
 
     protected $listeners = [
@@ -23,87 +25,77 @@ class SelectedEmployees extends Component
         'generatePDF' => 'generatePDF',
     ];
 
-    public function mount()
+    // public function mount()
+    // {
+    //     $this->employees = collect(); // เริ่มต้นด้วย Collection ว่าง
+    //     foreach ($this->selectedEmployees as $empId) {
+    //         if (!isset($this->TimeStart[$empId])) {
+    //             $this->TimeStart[$empId] = '';
+    //         }
+    //         if (!isset($this->TimeEnd[$empId])) {
+    //             $this->TimeEnd[$empId] = '';
+    //         }
+    //         if (!isset($this->TotalOT[$empId])) {
+    //             $this->TotalOT[$empId] = '';
+    //         }
+    //     }
+    // }
+    public function calculateTotalOT($empId)
     {
-        $this->employees = collect(); // เริ่มต้นด้วย Collection ว่าง
-        foreach ($this->selectedEmployees as $empId) {
-            if (!isset($this->TimeStart[$empId])) {
-                $this->TimeStart[$empId] = '';
-            }
-            if (!isset($this->TimeEnd[$empId])) {
-                $this->TimeEnd[$empId] = '';
-            }
-            if (!isset($this->TotalOT[$empId])) {
-                $this->TotalOT[$empId] = '';
-            }
-        }
-    }
-    public function calculateTotalOT($empId, $returnValue = false)
-    {
-        if (!isset($this->TimeStart[$empId]) || !isset($this->TimeEnd[$empId])) {
-            return 0;
+        if (
+            empty($this->employeeTimeData[$empId]['TimeStart']) ||
+            empty($this->employeeTimeData[$empId]['TimeEnd'])
+        ) {
+            $this->employeeTimeData[$empId]['TotalOT'] = '';
+            return;
         }
 
         try {
-            $startTime = \Carbon\Carbon::parse($this->TimeStart[$empId]);
-            $endTime = \Carbon\Carbon::parse($this->TimeEnd[$empId]);
+            $start = Carbon::parse($this->employeeTimeData[$empId]['TimeStart']);
+            $end = Carbon::parse($this->employeeTimeData[$empId]['TimeEnd']);
 
-            if ($endTime->lessThan($startTime)) {
-                $endTime->addDay();
+            if ($end->lt($start)) {
+                $end->addDay();
             }
 
-            $totalOT = round($startTime->diffInMinutes($endTime) / 60, 2);
-
-            // อัพเดตในตัวแปรที่ใช้ bind input
-            $this->TotalOT[$empId] = $totalOT;
-
-            return $returnValue ? $totalOT : null;
+            $totalHours = $start->diffInMinutes($end) / 60;
+            $this->employeeTimeData[$empId]['TotalOT'] = number_format($totalHours, 2);
         } catch (\Exception $e) {
-            return 0;
+            $this->employeeTimeData[$empId]['TotalOT'] = '';
         }
     }
 
-
-
     public function updateSelectedEmployees($selectedEmployees)
     {
-        // หาพนักงานที่ถูกลบออกไป
-        $removedEmployees = array_diff($this->selectedEmployees, $selectedEmployees);
-
-        // อัพเดต selectedEmployees ก่อน
+        $previousSelection = $this->selectedEmployees;
         $this->selectedEmployees = $selectedEmployees;
 
-        // อัพเดต employees
-        $this->employees = Employee::whereIn('EmpID', $this->selectedEmployees)->get();
-
-        // ลบข้อมูลเวลาของพนักงานที่ถูกลบออก
-        foreach ($removedEmployees as $empId) {
-            unset($this->TimeStart[$empId], $this->TimeEnd[$empId], $this->TotalOT[$empId]);
+        // เคลียร์ข้อมูลของพนักงานที่ถูกเอาออก
+        foreach (array_diff($previousSelection, $selectedEmployees) as $empId) {
+            unset($this->employeeTimeData[$empId]);
         }
 
-        // ตรวจสอบพนักงานใหม่ที่ถูกเพิ่มเข้ามา และเซ็ตค่า default
-        foreach ($this->selectedEmployees as $empId) {
-            if (!isset($this->TimeStart[$empId])) {
-                $this->TimeStart[$empId] = '';
-            }
-            if (!isset($this->TimeEnd[$empId])) {
-                $this->TimeEnd[$empId] = '';
-            }
-            if (!isset($this->TotalOT[$empId])) {
-                $this->TotalOT[$empId] = '';
+        // เตรียมโครงสร้างข้อมูลสำหรับพนักงานใหม่
+        foreach ($selectedEmployees as $empId) {
+            if (!isset($this->employeeTimeData[$empId])) {
+                $this->employeeTimeData[$empId] = [
+                    'TimeStart' => '',
+                    'TimeEnd' => '',
+                    'TotalOT' => ''
+                ];
             }
         }
+
+        $this->employees = Employee::whereIn('EmpID', $selectedEmployees)
+            ->orderBy('EmpName')
+            ->get();
     }
 
 
     public function removeEmployee($employeeId)
     {
         $this->selectedEmployees = array_values(array_diff($this->selectedEmployees, [$employeeId]));
-        // ลบข้อมูลเวลาที่เกี่ยวข้อง
-        unset($this->TimeStart[$employeeId]);
-        unset($this->TimeEnd[$employeeId]);
-
-        // อัพเดทรายชื่อพนักงานที่แสดงผล
+        unset($this->employeeTimeData[$employeeId]);
         $this->employees = Employee::whereIn('EmpID', $this->selectedEmployees)->get();
         $this->dispatch('employeeRemoved', $employeeId);
     }
@@ -112,100 +104,80 @@ class SelectedEmployees extends Component
 
     public function saveOvertime()
     {
-        // ตรวจสอบข้อมูลพื้นฐาน
-        if (empty($this->OTDate)) {
-            session()->flash('error', 'กรุณาเลือกวันที่ทำโอที');
-            return;
-        }
+        $this->validate([
+            'OTDate' => 'required|date',
+            'TypeOTID' => 'required|numeric',
+            'selectedEmployees' => 'required|array|min:1',
+        ]);
 
-        if (empty($this->TypeOTID)) {
-            session()->flash('error', 'กรุณาเลือกประเภทโอที');
-            return;
-        }
-
-        // ตรวจสอบว่ามีพนักงานถูกเลือก
-        if (count($this->selectedEmployees) === 0) {
-            session()->flash('error', 'กรุณาเลือกพนักงานอย่างน้อย 1 คน');
-            return;
-        }
-
-        // ตรวจสอบข้อมูลเวลาของแต่ละพนักงาน
+        // Validate ข้อมูลเวลาของแต่ละพนักงาน
         foreach ($this->selectedEmployees as $empId) {
-            if (empty($this->TimeStart[$empId])) {
-                session()->flash('error', "กรุณากรอกเวลาเริ่มงานสำหรับพนักงาน ID: $empId");
-                return;
+            if (empty($this->employeeTimeData[$empId]['TimeStart'] ?? null)) {
+                throw ValidationException::withMessages([
+                    'employeeTimeData.' . $empId . '.TimeStart' => 'กรุณากรอกเวลาเริ่มงานสำหรับพนักงาน ' . $empId
+                ]);
             }
-            if (empty($this->TimeEnd[$empId])) {
-                session()->flash('error', "กรุณากรอกเวลาเลิกงานสำหรับพนักงาน ID: $empId");
-                return;
+            if (empty($this->employeeTimeData[$empId]['TimeEnd'] ?? null)) {
+                throw ValidationException::withMessages([
+                    'employeeTimeData.' . $empId . '.TimeEnd' => 'กรุณากรอกเวลาเลิกงานสำหรับพนักงาน ' . $empId
+                ]);
             }
-            if (empty($this->TotalOT[$empId])) {
-                session()->flash('error', "กรุณากรอกเวลาเลิกงานสำหรับพนักงาน ID: $empId");
-                return;
+            if (empty($this->employeeTimeData[$empId]['TotalOT'] ?? null)) {
+                throw ValidationException::withMessages([
+                    'employeeTimeData.' . $empId . '.TotalOT' => 'กรุณากรอกจำนวนโอทีสำหรับพนักงาน ' . $empId
+                ]);
             }
         }
 
+        // เตรียมข้อมูล associative arrays ที่ key เป็น EmpID
+        $timeStart = [];
+        $timeEnd = [];
+        $totalOT = [];
 
-        // ส่งข้อมูลทั้งหมดไปยัง confirmedSave
-        $this->dispatch('confirmedSave', [
+        foreach ($this->selectedEmployees as $empId) {
+            $timeStart[$empId] = $this->employeeTimeData[$empId]['TimeStart'];
+            $timeEnd[$empId] = $this->employeeTimeData[$empId]['TimeEnd'];
+            $totalOT[$empId] = $this->employeeTimeData[$empId]['TotalOT'];
+        }
+
+        $data = [
             'selectedEmployees' => $this->selectedEmployees,
             'OTDate' => $this->OTDate,
             'TypeOTID' => $this->TypeOTID,
-            'TimeStart' => $this->TimeStart,
-            'TimeEnd' => $this->TimeEnd,
-            'TotalOTs' => $this->TotalOT,
-        ]);
+            'TimeStart' => $timeStart,
+            'TimeEnd' => $timeEnd,
+            'TotalOT' => $totalOT,
+        ];
+
+
+        $this->dispatch('confirmedSave', $data);
     }
 
     public function render()
     {
-        return view('livewire.hre.selected-employees', []);
+        return view('livewire.hre.selected-employees');
     }
 
     public function generatePDF()
     {
-        // ตรวจสอบข้อมูลพื้นฐาน
-        if (empty($this->OTDate)) {
-            session()->flash('error', 'กรุณาเลือกวันที่ทำโอที');
-            return;
-        }
 
-        if (empty($this->TypeOTID)) {
-            session()->flash('error', 'กรุณาเลือกประเภทโอที');
-            return;
-        }
+        $timeStart = [];
+        $timeEnd = [];
+        $totalOT = [];
 
-        // ตรวจสอบว่ามีพนักงานถูกเลือก
-        if (count($this->selectedEmployees) === 0) {
-            session()->flash('error', 'กรุณาเลือกพนักงานอย่างน้อย 1 คน');
-            return;
-        }
-
-        // ตรวจสอบข้อมูลเวลาของแต่ละพนักงาน
         foreach ($this->selectedEmployees as $empId) {
-            if (empty($this->TimeStart[$empId])) {
-                session()->flash('error', "กรุณากรอกเวลาเริ่มงานสำหรับพนักงาน ID: $empId");
-                return;
-            }
-            if (empty($this->TimeEnd[$empId])) {
-                session()->flash('error', "กรุณากรอกเวลาเลิกงานสำหรับพนักงาน ID: $empId");
-                return;
-            }
-            if (empty($this->TotalOT[$empId])) {
-                session()->flash('error', "กรุณากรอกเวลาเลิกงานสำหรับพนักงาน ID: $empId");
-                return;
-            }
+            $timeStart[$empId] = $this->employeeTimeData[$empId]['TimeStart'];
+            $timeEnd[$empId] = $this->employeeTimeData[$empId]['TimeEnd'];
+            $totalOT[$empId] = $this->employeeTimeData[$empId]['TotalOT'];
         }
-
-
         // ส่งข้อมูลทั้งหมดไปยัง confirmedSave
         $this->dispatch('confirmedGeneratePDF', [
             'selectedEmployees' => $this->selectedEmployees,
             'OTDate' => $this->OTDate,
             'TypeOTID' => $this->TypeOTID,
-            'TimeStart' => $this->TimeStart,
-            'TimeEnd' => $this->TimeEnd,
-            'TotalOTs' => $this->TotalOT,
+            'TimeStart' => $timeStart,
+            'TimeEnd' => $timeEnd,
+            'TotalOT' => $totalOT,
         ]);
     }
 }

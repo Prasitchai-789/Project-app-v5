@@ -7,43 +7,49 @@ use App\Models\WIN\EMDept;
 use App\Models\HRE\Employee;
 use Livewire\WithPagination;
 use App\Models\WIN\WebappDept;
+use Illuminate\Container\Attributes\Log;
 
 class EmployeeSelectionLive extends Component
 {
     use WithPagination;
     public $selectedDepartment;
-    public $employees = [];
+    public $employees;
     public $selectedEmployees = [];
-    public $TimeEnd = [];
-    public $TimeStart = [];
 
-    protected $listeners = ['employeeRemoved' => 'employeeRemoved'];
+    protected $listeners = ['clearSelectedEmployees' => 'clearSelection'];
+
+    public function mount()
+    {
+        $this->employees = collect();
+    }
+
+    public function updatedSelectedDepartment($value)
+    {
+        $this->fetchEmployees();
+        $this->selectedEmployees = [];
+        $this->dispatch('employeesSelected', $this->selectedEmployees);
+    }
 
     public function fetchEmployees()
     {
-        $this->employees = Employee::where('DeptID', $this->selectedDepartment)
-            ->where('Company', 'ISP')
-            ->where('Status', 1)->get();
-    }
-
-
-    public function toggleEmployee($employeeId)
-    {
-        if (in_array($employeeId, $this->selectedEmployees)) {
-            $this->selectedEmployees = array_values(array_diff($this->selectedEmployees, [$employeeId]));
-            unset($this->TimeStart[$employeeId]);
-            unset($this->TimeEnd[$employeeId]);
+        if ($this->selectedDepartment) {
+            $this->employees = Employee::where('DeptID', $this->selectedDepartment)
+                ->where('Status', 1)
+                ->get();
         } else {
-            $this->selectedEmployees[] = $employeeId;
+            $this->employees = collect();
         }
-        
-        $this->dispatch('employeesSelected', $this->selectedEmployees);
-
     }
 
-    public function employeeRemoved($employeeId)
+    public function syncSelectedEmployees()
     {
-       //
+        $this->dispatch('employeesSelected', $this->selectedEmployees);
+    }
+
+    public function clearSelection()
+    {
+        $this->selectedEmployees = [];
+        $this->dispatch('employeesSelected', $this->selectedEmployees);
     }
     public function render()
     {
