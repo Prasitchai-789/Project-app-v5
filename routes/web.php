@@ -38,6 +38,7 @@ use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
 use App\Http\Controllers\QMR\DocumentActionRequestController;
+use App\Http\Controllers\Technician\MachineryReportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -130,9 +131,16 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-PRO|user-P
     Route::get('/set-shift', [ProductionController::class, 'setShift'])->name('set-shift');
 });
 
-//-------- Technician ------//
+//-------- Work order ------//
 Route::group(['middleware' => ['auth', 'role:developer|admin|GM|user']], function () {
     Route::get('/work-order', [WorkOrderController::class, 'workOrder'])->name('work-order');
+});
+//-------- Technician ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-PRO|user-PRO|Staff-PRO']], function () {
+    Route::get('/machinery', [MachineryReportController::class, 'machinery'])->name('machinery');
+    Route::get('/machinery/report/{machineryId}', [MachineryReportController::class, 'machineryReport'])->name('machinery.report');
+    Route::get('/machinery/spare-part/{sparePartId}', [MachineryReportController::class, 'sparePart'])->name('spare-part');
+    Route::get('/machinery/list-spare-part/', [MachineryReportController::class, 'listSparePart'])->name('list-spare-part');
 });
 
 //-------- Dashboard ------//
