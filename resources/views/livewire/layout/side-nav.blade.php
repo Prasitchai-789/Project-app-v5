@@ -484,7 +484,7 @@
                                 </a>
                             </li>
                             <li class="menu-item">
-                                <a href="{{ route('docaid') }}"
+                                <a href="{{ route('cardaid') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
                                     <i class="menu-dot"></i>
                                     <span class="menu-text">บันทึกเอกสารรับเข้า</span>
