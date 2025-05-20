@@ -163,6 +163,13 @@ class SelectedEmployees extends Component
             'TotalOT' => $totalOT,
         ];
 
+        foreach ($this->selectedEmployees as $empId) {
+            if (!isset($this->employeeTimeData[$empId])) {
+                throw ValidationException::withMessages([
+                    'employeeTimeData' => 'ข้อมูลเวลาของพนักงาน ' . $empId . ' ไม่ครบ'
+                ]);
+            }
+        }
 
         $this->dispatch('confirmedSave', $data);
     }
