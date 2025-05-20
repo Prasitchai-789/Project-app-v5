@@ -71,24 +71,38 @@ class SelectedEmployees extends Component
         $this->selectedEmployees = $selectedEmployees;
 
         // เคลียร์ข้อมูลของพนักงานที่ถูกเอาออก
-        foreach (array_diff($previousSelection, $selectedEmployees) as $empId) {
-            unset($this->employeeTimeData[$empId]);
-        }
+        // foreach (array_diff($previousSelection, $selectedEmployees) as $empId) {
+        //     unset($this->employeeTimeData[$empId]);
+        // }
 
-        // เตรียมโครงสร้างข้อมูลสำหรับพนักงานใหม่
+        // // เตรียมโครงสร้างข้อมูลสำหรับพนักงานใหม่
+        // foreach ($selectedEmployees as $empId) {
+        //     if (!isset($this->employeeTimeData[$empId])) {
+        //         $this->employeeTimeData[$empId] = [
+        //             'TimeStart' => '',
+        //             'TimeEnd' => '',
+        //             'TotalOT' => ''
+        //         ];
+        //     }
+        // }
+
+        // $this->employees = Employee::whereIn('EmpID', $selectedEmployees)
+        //     // ->orderBy('EmpID')
+        //     ->get();
+
+        $this->employees = Employee::whereIn('EmpID', $selectedEmployees)->get();
+
+        // สร้าง associative array ให้ key เป็น EmpID เพื่อให้เรียงได้ง่าย
+        $employeesById = $this->employees->keyBy('EmpID');
+
+        // สร้าง collection หรือ array ใหม่เรียงตามลำดับ $selectedEmployees
+        $this->employees = collect();
+
         foreach ($selectedEmployees as $empId) {
-            if (!isset($this->employeeTimeData[$empId])) {
-                $this->employeeTimeData[$empId] = [
-                    'TimeStart' => '',
-                    'TimeEnd' => '',
-                    'TotalOT' => ''
-                ];
+            if (isset($employeesById[$empId])) {
+                $this->employees->push($employeesById[$empId]);
             }
         }
-
-        $this->employees = Employee::whereIn('EmpID', $selectedEmployees)
-            ->orderBy('EmpName')
-            ->get();
     }
 
 
