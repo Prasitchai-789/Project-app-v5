@@ -6,7 +6,7 @@
 
             <div class="relative w-full max-w-full overflow-hidden rounded-lg shadow-md">
                 <img src="{{ $sparePart->photo_spare ? asset('storage/'.$sparePart->photo_spare) : asset('images/user/picture.png') }}"
-                    alt="Spare part image" class="object-cover w-full h-64 md:h-80">
+                    alt="Spare part image" class="object-cover w-full h-full md:h-80">
                 <div class="absolute inset-0 bg-gradient-to-t from-blue-600 to-transparent opacity-20"></div>
             </div>
         </div>
