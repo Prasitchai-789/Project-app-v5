@@ -8,7 +8,7 @@
         <!-- Machinery Info Section -->
         <div class="grid grid-cols-1 gap-2 mb-2 md:grid-cols-2">
             <div class="p-6 card">
-                <div class="relative w-full h-64 overflow-hidden rounded-lg">
+                <div class="relative w-full overflow-hidden rounded-lg h-80">
                     <img src="{{ $machinery->photo_machinery ? asset('storage/' . $machinery->photo_machinery) : asset('images/user/picture.png') }}"
                         alt="machinery image" class="object-cover w-full h-full">
                     <div class="absolute inset-0 bg-gradient-to-t from-blue-500 to-transparent opacity-20">
@@ -22,13 +22,12 @@
                         <i class="mr-1 bi bi-arrow-left-short"></i> Back
                     </a>
                 </div>
-                <h3 class="mb-4 text-xl font-semibold text-center text-gray-800">ข้อมูลเครื่องจักร</h3>
-                <div class="flex items-start mb-4">
+                <div class="flex items-start mb-4 text-lg">
                         <span class="w-32 font-semibold text-gray-800">ชื่อเครื่องจักร:</span>
                         <span class="font-bold text-gray-900">{{ $machinery->name_machinery }}</span>
                 </div>
 
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-1 gap-4 text-md md:grid-cols-2">
 
                     <div class="flex items-start">
                         <span class="w-32 font-semibold text-gray-800">หมายเลขเครื่องจักร:</span>
