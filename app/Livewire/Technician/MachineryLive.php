@@ -16,6 +16,7 @@ class MachineryLive extends Component
     protected $paginationTheme = 'bootstrap';
     protected $listeners = ['deleteConfirmed' => 'deleteItem'];
     public $edit = false;
+    public $showModal = false;
     public $name_machinery;
     public $number_machinery;
     public $register_machinery;
@@ -39,6 +40,20 @@ class MachineryLive extends Component
     public function initLoading()
     {
         $this->isLoading = true;
+    }
+
+     public function openModal()
+    {
+        $this->showModal = true;
+    }
+    public function addEmployee()
+    {
+        $this->edit = false;
+    }
+     public function closeModal()
+    {
+        // $this->resetInputFields();
+        $this->showModal = false;
     }
 
     protected $rules = [

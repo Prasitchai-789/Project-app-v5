@@ -26,7 +26,7 @@
                 <thead class="rounded-lg shadow-md bg-gray-50 font-anuphan">
                     <tr>
                         <th class="px-6 py-3 font-bold tracking-wider text-gray-500 uppercase text-start text-md">
-                            วันที่ลา
+                            วันที่
                         </th>
                         <th class="px-6 py-3 font-bold tracking-wider text-gray-500 uppercase text-start text-md">
                             พนักงาน

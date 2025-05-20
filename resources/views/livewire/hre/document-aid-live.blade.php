@@ -623,25 +623,37 @@
 
 
                 <!-- File Uploads -->
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                    <!-- Document File -->
-                    <div>
-                        <label for="file_aid" class="block text-sm font-medium text-gray-700">อัปโหลดไฟล์เอกสาร <span
-                                class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 font-anuphan">
+                <!-- File Upload Container -->
+                <div class="space-y-3">
+                    <label class="block text-gray-500">
+                        อัปโหลดไฟล์เอกสาร <span class="text-red-500">*</span>
+                    </label>
+                    <div
+                        class="flex items-center transition-shadow duration-200 border border-gray-300 rounded-lg shadow-sm bg-gray-50 hover:shadow-md">
+                        <span
+                            class="inline-flex items-center justify-center px-4 text-xl text-gray-500 border-r border-gray-300 rounded-l-lg">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </span>
                         <input type="file" id="file_aid" wire:model="file_aid"
-                            class="block w-full mt-1 text-sm text-gray-900 border border-gray-300 border-gray-500 rounded-md rounded-lg shadow-sm cursor-pointer focus:ring-blue-500 focus:border-blue-500 bg-gray-50">
-                        @error('file_aid') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
-                    </div>
-
-                    <!-- Image File -->
-                    <div>
-                        <label for="image_aid"
-                            class="block text-sm font-medium text-gray-700">อัปโหลดไฟล์รูปภาพประกอบ</label>
-                        <input type="file" id="image_aid" wire:model="image_aid"
-                            class="block w-full mt-1 text-sm text-gray-900 border border-gray-300 border-gray-500 rounded-md rounded-lg shadow-sm cursor-pointer focus:ring-blue-500 focus:border-blue-500 bg-gray-50">
-                        @error('image_aid') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
+                            class="block w-full text-sm text-gray-700 bg-transparent rounded-r-lg cursor-pointer focus:outline-none" />
                     </div>
                 </div>
+
+                <!-- Image File -->
+                <div class="space-y-3">
+                    <label class="block text-gray-500">อัพโหลดภาพ</label>
+                    <div
+                        class="flex items-center transition-shadow duration-200 border border-gray-300 rounded-lg shadow-sm bg-gray-50 hover:shadow-md">
+                        <span
+                            class="inline-flex items-center justify-center px-4 text-xl text-gray-500 border-r border-gray-300 rounded-l-lg">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </span>
+                        <input type="file" id="image_aid" wire:model="image_aid"
+                            class="block w-full text-sm text-gray-700 bg-transparent rounded-r-lg cursor-pointer focus:outline-none" />
+                    </div>
+                </div>
+            </div>
 
                 <!-- Form Actions -->
                 <div class="flex justify-end pt-6 space-x-3 border-t">
