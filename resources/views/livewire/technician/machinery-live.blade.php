@@ -1,12 +1,12 @@
 <div>
     @include('layouts.root/page-title', ['subtitle' => 'ผลิตและวิศวกรรม', 'title' => 'รายการเครื่องจักร'])
 
-    <div class="card-header">
+    <div class="card">
         <!-- Table -->
         <div class="">
             <div class="overflow-x-auto rounded-lg font-anuphan">
                 <table class="w-full border border-collapse">
-                    <thead class="text-center bg-gray-200 ">
+                    <thead class="text-center text-white bg-green-600">
                         <tr class="font-prompt">
                             <th class="p-4">
                                 ลำดับ
@@ -37,7 +37,7 @@
                     </thead>
                     <tbody>
                         @foreach ($machineries as $machinery)
-                        <tr class="border font-anuphan hover:bg-gray-100 hover:text-blue-500">
+                        <tr class="bg-white border font-anuphan hover:bg-gray-100 hover:text-blue-500 ">
                             <td class="p-3.5 text-center min-w-[60px] max-w-[70px] truncate">{{
                                 ($machineries->firstItem() + $loop->index) }}</td>
                             <td class="">{{ $machinery->name_machinery }} </td>

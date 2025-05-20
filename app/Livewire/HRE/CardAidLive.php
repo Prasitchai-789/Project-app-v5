@@ -22,9 +22,6 @@ class CardAidLive extends Component
     public $updateId;
     public $created_at;
     public $searchDateIn;
-
-
-
     public $code_aid;
     public $date_in;
     public $date_doc;
@@ -221,16 +218,19 @@ public function filterByDate()
 
     public function editDocAid($id)
     {
+         $this->edit = true;
+        $this->showModal = true;
+
         $aid = DocumentAid::find($id);
         $this->code_aid = $aid->code_aid;
-        $this->date_in = $aid->date_in;
-        $this->date_doc = $aid->date_doc;
+        $this->date_in =  \Carbon\Carbon::parse($aid->date_in)->format('Y-m-d');
+        $this->date_doc = \Carbon\Carbon::parse($aid->date_doc)->format('Y-m-d');
         $this->title_aid = $aid->title_aid;
         $this->list_aid = $aid->list_aid;
         $this->agency_aid = $aid->agency_aid;
         $this->group_aid = $aid->group_aid;
         $this->amount_aid = $aid->amount_aid;
-        $this->date_out = $aid->date_out;
+        $this->date_out = \Carbon\Carbon::parse($aid->date_out)->format('Y-m-d');
         $this->file_aid = $aid->file_aid;
         $this->image_aid = $aid->image_aid;
         $this->user_receive = $aid->user_receive;
@@ -301,7 +301,7 @@ public function filterByDate()
                 showConfirmButton: false,
                 timer: 1500
             );
-            $this->showEdit = false; // ปิด Modal
+        $this->closeModal();
         } else {
             session()->flash('error', 'User not found.');
         }

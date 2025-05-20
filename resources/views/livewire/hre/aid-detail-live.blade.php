@@ -1,12 +1,10 @@
 <div>
-    @include('layouts.root/page-title', [
-    'subtitle' => 'ฝ่ายทรัพยากรบุคคล',
-    'title' => 'บันทึกเอกสารรับเข้า',
-    ])
+    {{-- @include('layouts.root/page-title', [ 'subtitle' => 'ฝ่ายทรัพยากรบุคคล', 'title' => 'บันทึกเอกสารรับเข้า', ])
+    --}}
 
     <div class="hidden lg:block">
         <div class="page-header">
-            <div class="w-full h-[660px] p-5 bg-white rounded-lg shadow-lg ">
+            <div class="w-full h-[750px] p-5 bg-white rounded-lg shadow-lg ">
                 <!-- Start Create Modal -->
                 <div class="mb-4 rounded-lg ">
                     <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between font-anuphan">
@@ -16,7 +14,7 @@
 
                         <div class="flex items-center gap-2">
                             <a href="{{ url()->previous() !== url()->current() ? url()->previous() : url('/cardaid') }}"
-                                class="px-6 py-2 font-semibold text-white transition duration-200 ease-in-out bg-gray-500 rounded-lg shadow-md hover:bg-gray-600">
+                                class="px-6 py-2 font-semibold text-white transition duration-200 ease-in-out bg-red-500 rounded-lg shadow-md hover:bg-red-600">
                                 ← กลับ
                             </a>
                         </div>
@@ -91,11 +89,11 @@
                             </div>
                         </div>
                         <div
-                            class="grid grid-cols-1 gap-2 w-full h-[360px] mt-2 p-5 bg-white rounded-lg shadow-lg font-anuphan font-bold ">
+                            class="grid grid-cols-1 gap-2 w-full h-[450px] mt-2 p-5 bg-white rounded-lg shadow-lg font-anuphan font-bold">
                             <div class="font-semibold text-lg h-[180px]"><i
                                     class="text-blue-600 fa-solid fa-circle-info"></i>
                                 รายการ
-                                <h4 class="text-sm font-semibold">{{ $detailId->list_aid }}</h4>
+                                <h4 class="p-2 text-sm font-semibold">{{ $detailId->list_aid }}</h4>
                             </div>
 
                             <div class="grid grid-cols-2 ">
@@ -103,9 +101,9 @@
                                 <div class="text-lg font-bold ">
                                     <hr class="border-gray-200">
                                     <i class="mt-4 text-teal-600 fa-solid fa-user"></i> ฝ่ายรับผิดชอบ
-                                    <h4 class="text-sm font-semibold">ชื่อ-นามสกุล :
+                                    <h4 class="p-2 text-sm font-semibold">ชื่อ-นามสกุล :
                                         {{ $detailId->employee->EmpName }}</h4>
-                                    <h4 class="text-sm font-semibold">ฝ่าย / แผนก : {{ $detailId->dept_aid }}</h4>
+                                    <h4 class="p-2 text-sm font-semibold">ฝ่าย / แผนก : {{ $detailId->dept_aid }}</h4>
                                 </div>
                                 <div class="text-lg font-bold ">
                                     <hr class="border-gray-200">
@@ -114,33 +112,32 @@
                                         {{ $detailId->remark }} </h4>
                                 </div>
                             </div>
+                            <div>
+                                <h2 class="mb-2 text-sm font-semibold">ดาวน์โหลดรูปภาพ</h2>
+                                @if ($image_aid)
+                                <div class="p-2">
+                                    <a href="{{ asset('storage/' . $image_aid) }}" target="_blank"
+                                        class="text-blue-500 me-4 hover:text-blue-700" title="ดูไฟล์">
+                                         <i class="fa-solid fa-image"style="font-size: 16px; vertical-align: middle;"></i>
+                                    </a>
+                                    <a href="{{ asset('storage/' . $image_aid) }}" download
+                                        class="text-red-500 me-4 hover:text-red-700" title="ดาวน์โหลด">
+                                        <i class="fa-solid fa-download " style="font-size: 16px; vertical-align: middle;"></i>
+                                    </a>
+                                </div>
+                                @else
+                                <span class="text-gray-400">ไม่มีไฟล์</span>
+                                @endif
+                            </div>
                         </div>
                     </div>
 
-                    <div class="grid h-full grid-cols-1 gap-2 md:grid-cols-2 font-anuphan">
-
-                        <!-- Card 1: ภาพประกอบ -->
-                        <div class="overflow-hidden bg-white rounded-lg shadow-lg ">
-                            <!-- Header -->
-                            <div class="py-2 text-center text-white bg-blue-500 rounded-t-lg">
-                                <h2 class="text-xl font-semibold">ภาพประกอบ</h2>
-                            </div>
-                            <!-- Content -->
-                            <div class="flex justify-center p-4">
-                                <img src="{{ asset('storage/' . $detailId->image_aid) }}" alt="Aid Image"
-                                    class="object-cover rounded w-full h-[400px] max-w-md" />
-                            </div>
-                        </div>
-
+                    <div class="grid h-full grid-cols-1 gap-2 md:grid-cols-1 font-anuphan">
                         <!-- Card 2: หนังสือขอความอนุเคราะห์ -->
                         <div class="overflow-hidden bg-white rounded-lg shadow-lg">
-                            <!-- Header -->
-                            <div class="py-2 text-center text-white bg-green-500 rounded-t-lg">
-                                <h2 class="text-xl font-semibold">หนังสือขอความอนุเคราะห์</h2>
-                            </div>
                             <!-- Content -->
-                            <div class="flex justify-center p-4">
-                                <iframe class="w-full h-[480px] max-w-md"
+                            <div class="flex justify-center p-1">
+                                <iframe class="w-full h-[630px]"
                                     src="{{ asset('storage/' . $detailId->file_aid) }}"></iframe>
                             </div>
                         </div>
@@ -165,13 +162,12 @@
                         <!-- ปุ่ม กลับ -->
                         <div class="flex items-center gap-2">
                             <a href="{{ url()->previous() !== url()->current() ? url()->previous() : url('/cardaid') }}"
-                                class="px-6 py-2 font-semibold text-white transition duration-200 ease-in-out bg-gray-500 rounded-lg shadow-md hover:bg-gray-600">
+                                class="px-6 py-2 font-semibold text-white transition duration-200 ease-in-out bg-red-500 rounded-lg shadow-md hover:bg-red-600">
                                 ← กลับ
                             </a>
                         </div>
                     </div>
                 </div>
-
                 <!-- End Create Modal -->
 
                 <!-- Document Details -->
@@ -268,32 +264,31 @@
                                 <h4 class="text-sm font-semibold">{{ $detailId->remark }}</h4>
                             </div>
                         </div>
+                         <div>
+                                <h2 class="mb-2 text-sm font-semibold">ดาวน์โหลดรูปภาพ</h2>
+                                @if ($image_aid)
+                                <div class="p-2">
+                                    <a href="{{ asset('storage/' . $image_aid) }}" target="_blank"
+                                        class="text-blue-500 me-4 hover:text-blue-700" title="ดูไฟล์">
+                                         <i class="fa-solid fa-image"style="font-size: 16px; vertical-align: middle;"></i>
+                                    </a>
+                                    <a href="{{ asset('storage/' . $image_aid) }}" download
+                                        class="text-red-500 me-4 hover:text-red-700" title="ดาวน์โหลด">
+                                        <i class="fa-solid fa-download " style="font-size: 16px; vertical-align: middle;"></i>
+                                    </a>
+                                </div>
+                                @else
+                                <span class="text-gray-400">ไม่มีไฟล์</span>
+                                @endif
+                            </div>
                     </div>
 
                 </div>
 
                 <!-- Media Cards -->
                 <div class="grid grid-cols-1 gap-4 py-4 md:grid-cols-2 font-anuphan">
-
-                    <!-- Card 1: ภาพประกอบ -->
-                    <div class="overflow-hidden bg-white rounded-lg shadow-lg">
-                        <!-- Header -->
-                        <div class="py-2 text-center text-white bg-blue-500 rounded-t-lg">
-                            <h2 class="text-xl font-semibold">ภาพประกอบ</h2>
-                        </div>
-                        <!-- Content -->
-                        <div class="flex justify-center p-4">
-                            <img src="{{ asset('storage/' . $detailId->image_aid) }}" alt="Aid Image"
-                                class="object-cover w-full max-w-md rounded max-h-md" />
-                        </div>
-                    </div>
-
                     <!-- Card 2: หนังสือขอความอนุเคราะห์ -->
                     <div class="overflow-hidden bg-white rounded-lg shadow-lg">
-                        <!-- Header -->
-                        <div class="py-2 text-center text-white bg-green-500 rounded-t-lg">
-                            <h2 class="text-xl font-semibold">หนังสือขอความอนุเคราะห์</h2>
-                        </div>
                         <!-- Content -->
                         <div class="flex justify-center p-4">
                             <iframe class="w-full h-[480px] max-w-md"
