@@ -90,7 +90,7 @@
         </div>
         <!-- End Table -->
         <!-- ตัวแบ่งหน้า -->
-        <div class="flex mt-4">
+        <div class="flex m-3">
             {{ $machineries->links('vendor.livewire.custom-pagination') ?? '' }}
         </div>
     </div>

@@ -6,76 +6,70 @@
 
 
         <!-- Machinery Info Section -->
-        <div class="p-6 mb-2 bg-white rounded-lg shadow-md">
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-4">
-                <!-- Machinery Image -->
-                <div class="flex justify-center md:col-span-1">
-                    <div class="relative w-full h-64 overflow-hidden rounded-lg">
-                        <img src="{{ $machinery->photo_machinery ? asset('storage/' . $machinery->photo_machinery) : asset('images/user/picture.png') }}"
-                            alt="machinery image" class="object-cover w-full h-full">
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-500 to-transparent opacity-20">
-                        </div>
+        <div class="grid grid-cols-1 gap-2 mb-2 md:grid-cols-2">
+            <div class="p-6 card">
+                <div class="relative w-full h-64 overflow-hidden rounded-lg">
+                    <img src="{{ $machinery->photo_machinery ? asset('storage/' . $machinery->photo_machinery) : asset('images/user/picture.png') }}"
+                        alt="machinery image" class="object-cover w-full h-full">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-500 to-transparent opacity-20">
                     </div>
                 </div>
+            </div>
+            <div class="w-full h-full p-6 card">
+                <div class="flex justify-end">
+                    <a href="{{ route('machinery') }}"
+                        class="flex items-center px-4 py-2 text-white bg-red-500 rounded-md hover:bg-red-600">
+                        <i class="mr-1 bi bi-arrow-left-short"></i> Back
+                    </a>
+                </div>
+                <h3 class="mb-4 text-xl font-semibold text-center text-gray-800">ข้อมูลเครื่องจักร</h3>
+                <div class="flex items-start mb-4">
+                        <span class="w-32 font-semibold text-gray-800">ชื่อเครื่องจักร:</span>
+                        <span class="font-bold text-gray-900">{{ $machinery->name_machinery }}</span>
+                </div>
 
-                <!-- Machinery Details -->
-                <div class="md:col-span-3">
-                    <div class="flex justify-end">
-                        <a href="{{ route('machinery') }}"
-                            class="flex items-center px-4 py-2 text-white bg-red-500 rounded-md hover:bg-red-600">
-                            <i class="mr-1 bi bi-arrow-left-short"></i> Back
-                        </a>
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+                    <div class="flex items-start">
+                        <span class="w-32 font-semibold text-gray-800">หมายเลขเครื่องจักร:</span>
+                        <span class="font-bold text-gray-900">{{ $machinery->number_machinery }}</span>
                     </div>
-                    <h3 class="mb-4 text-xl font-semibold text-center text-gray-800">ข้อมูลเครื่องจักร</h3>
-
-                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                        <div class="flex items-start">
-                            <span class="w-32 font-medium text-gray-700">ชื่อเครื่องจักร:</span>
-                            <span class="text-gray-900">{{ $machinery->name_machinery }}</span>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="w-32 font-medium text-gray-700">หมายเลขเครื่องจักร:</span>
-                            <span class="text-gray-900">{{ $machinery->number_machinery }}</span>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="w-32 font-medium text-gray-700">ทะเบียนเครื่องจักร:</span>
-                            <span class="text-gray-900">{{ $machinery->register_machinery }}</span>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="w-32 font-medium text-gray-700">ลักษณะงาน:</span>
-                            <span class="text-gray-900">{{ $machinery->job_machinery }}</span>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="w-32 font-medium text-gray-700">หน่วยงาน:</span>
-                            <span class="text-gray-900">{{ $machinery->agency_machinery }}</span>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="w-32 font-medium text-gray-700">เริ่มใช้งาน:</span>
-                            <span class="text-gray-900">
-                                @if ($machinery->start_machinery)
-                                {{ \Carbon\Carbon::parse($machinery->start_machinery)->translatedFormat('j F Y') }}
-                                @else
-                                ไม่ระบุวันที่
-                                @endif
-                            </span>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="w-32 font-medium text-gray-700">สถานะ:</span>
-                            <span class="text-gray-900">
-                                @if ($machinery->status_machinery == 1)
-                                <span
-                                    class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">ปกติ</span>
-                                @else
-                                <span
-                                    class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded">ชำรุด</span>
-                                @endif
-                            </span>
-                        </div>
+                    <div class="flex items-start">
+                        <span class="w-32 font-semibold text-gray-800">ทะเบียนเครื่องจักร:</span>
+                        <span class="font-bold text-gray-900">{{ $machinery->register_machinery }}</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="w-32 font-semibold text-gray-800">ลักษณะงาน:</span>
+                        <span class="font-bold text-gray-900">{{ $machinery->job_machinery }}</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="w-32 font-semibold text-gray-800">หน่วยงาน:</span>
+                        <span class="font-bold text-gray-900">{{ $machinery->agency_machinery }}</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="w-32 font-semibold text-gray-800">เริ่มใช้งาน:</span>
+                        <span class="font-bold text-gray-900">
+                            @if ($machinery->start_machinery)
+                            {{ \Carbon\Carbon::parse($machinery->start_machinery)->translatedFormat('j F Y') }}
+                            @else
+                            ไม่ระบุวันที่
+                            @endif
+                        </span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="w-32 font-semibold text-gray-800">สถานะ:</span>
+                        <span class="font-bold text-gray-900">
+                            @if ($machinery->status_machinery == 1)
+                            <span
+                                class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">ปกติ</span>
+                            @else
+                            <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded">ชำรุด</span>
+                            @endif
+                        </span>
                     </div>
                 </div>
             </div>
         </div>
-
         <!-- Spare Parts Section -->
         <div class="p-6 bg-white rounded-lg shadow-md">
             <div class="flex flex-wrap items-center justify-between">
@@ -95,40 +89,40 @@
                     <thead class="bg-gray-50">
                         <tr>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 ลำดับ</th>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 รายการ</th>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 ยี่ห้อ</th>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 รุ่น</th>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 หมายเลข</th>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 ขนาด</th>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 สถานะ</th>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 แผนบำรุงรักษา</th>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 จำนวนการซ่อม</th>
                             <th scope="col"
-                                class="px-6 py-3 text-xs font-medium tracking-wider text-left text-gray-500 uppercase">
+                                class="px-6 py-3 text-xs tracking-wider text-left text-gray-500 uppercase font-font-semibold">
                                 Action</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         @foreach ($spareParts as $sparePart)
-                        <tr class="hover:bg-gray-50">
+                        <tr class="hover:bg-gray-50 hover:text-blue-600">
                             <td class="px-6 py-4 text-center whitespace-nowrap">{{ $loop->iteration }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">{{ $sparePart->name_spare }}</td>
                             <td class="px-6 py-4 text-center whitespace-nowrap">{{ $sparePart->brand_spare }}</td>
