@@ -8,19 +8,28 @@ use App\Models\Technician\SparePart;
 
 class SparePartLive extends Component
 {
-    protected $paginationTheme = 'bootstrap';
-    public SparePart $sparePart;
+    public $sparePart;
     public $sparePartId;
 
-    public function mount(SparePart $sparePartId)
+    public function mount()
     {
-        $this->sparePart = SparePart::findOrFail($sparePartId->id);
+        $this->sparePartId = session('sparePartId');
+
+        if (!$this->sparePartId) {
+            abort(404, 'Machinery ID not found in session.');
+        }
+
+        $this->sparePart = SparePart::find($this->sparePartId);
+
+        if (!$this->sparePart) {
+            abort(404, 'Machinery not found.');
+        }
     }
 
     public function render()
     {
         Carbon::setLocale('th');
-        return view('livewire.technician.spare-part-live',[
+        return view('livewire.technician.spare-part-live', [
             'sparePart' => $this->sparePart,
         ]);
     }

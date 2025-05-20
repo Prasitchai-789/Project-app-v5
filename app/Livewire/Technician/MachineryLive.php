@@ -11,9 +11,8 @@ use Illuminate\Support\Facades\Storage;
 
 class MachineryLive extends Component
 {
-     use WithFileUploads;
+    use WithFileUploads;
     use WithPagination;
-    protected $paginationTheme = 'bootstrap';
     protected $listeners = ['deleteConfirmed' => 'deleteItem'];
     public $edit = false;
     public $showModal = false;
@@ -52,7 +51,7 @@ class MachineryLive extends Component
     }
      public function closeModal()
     {
-        // $this->resetInputFields();
+        $this->resetInputFields();
         $this->showModal = false;
     }
 
@@ -139,8 +138,7 @@ class MachineryLive extends Component
 
             Machinery::create($validateData);
 
-            $this->dispatch('close-modal');
-            $this->resetInputFields();
+            $this->closeModal();
             $this->dispatch(
                 'alert',
                 position: "center",
@@ -165,6 +163,8 @@ class MachineryLive extends Component
     public function confirmEdit($id)
     {
         $this->edit = 1;
+        $this->showModal = true;
+
         $this->updateId = $id;
         $this->resetInputFields();
         $machinery = Machinery::find($id);
@@ -238,8 +238,7 @@ class MachineryLive extends Component
 
 
             $machinery->update($validateData);
-            $this->dispatch('close-modal');
-            $this->resetInputFields();
+            $this->closeModal();
             $this->dispatch(
                 'alert',
                 position: "center",
@@ -267,7 +266,7 @@ class MachineryLive extends Component
 
         if ($machinery) {
             $this->dispatch(
-                'alertconfirmDelete',
+                'alertConfirmDelete',
                 [
                     'deleteId' => $this->deleteId,
                 ]

@@ -5,13 +5,15 @@ namespace App\Livewire\Technician;
 use Carbon\Carbon;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Livewire\WithFileUploads;
 use App\Models\Technician\Machinery;
 use App\Models\Technician\SparePart;
 use Illuminate\Support\Facades\Storage;
 
 class ListSparePartLive extends Component
 {
-     use WithPagination;
+    use WithFileUploads;
+    use WithPagination;
     protected $paginationTheme = 'bootstrap';
     protected $listeners = ['deleteConfirmed' => 'deleteItem'];
     public $deleteId;
@@ -19,6 +21,7 @@ class ListSparePartLive extends Component
     public SparePart $sparePart;
     public Machinery $machinery;
     public $edit = false;
+    public $showModal = false;
     public $id_machinery;
     public $name_spare;
     public $brand_spare;
@@ -40,8 +43,21 @@ class ListSparePartLive extends Component
     public $plan_startDate;
     public $plan_endDate;
     public $status;
+    public $page = 8;
+
+    public $filter;
 
 
+    public function toggleFilter()
+    {
+        $this->filter = !$this->filter;
+
+        if ($this->filter) {
+            $this->page = 10;
+        } else {
+            $this->page = 8;
+        }
+    }
 
     public bool $isLoading = false;
 
@@ -49,24 +65,16 @@ class ListSparePartLive extends Component
     {
         $this->isLoading = true;
     }
-    protected $rules = [
-        'id_machinery' => 'required|string|max:255',
-        'name_spare' => 'required|string|max:255',
-        'brand_spare' => 'nullable|string|max:255',
-        'type_spare' => 'nullable|string|max:255',
-        'model_spare' => 'nullable|string|max:255',
-        'number_spare' => 'nullable|string|max:255',
-        'size_spare' => 'nullable|string|max:255',
-        'lubricant' => 'nullable|string|max:255',
-        'kw_spare' => 'nullable|string|max:255',
-        'quantity_spare' => 'nullable|string|max:255',
-        'status_spare' => 'nullable|string|max:255',
-        'plan_spare' => 'nullable|max:255',
-        // 'breakdown_spare' => 'nullable',
-        'remark_spare' => 'nullable',
-        'photo_spare' => 'nullable|image|max:1024',
-        'start_spare' => 'nullable',
-    ];
+    public function openModal()
+    {
+        $this->showModal = true;
+    }
+
+    public function closeModal()
+    {
+        $this->resetInputFields();
+        $this->showModal = false;
+    }
 
     public function mount(SparePart $sparePart)
     {
@@ -78,7 +86,7 @@ class ListSparePartLive extends Component
     {
         Carbon::setLocale('th');
         $spareParts = SparePart::orderBy('plan_spare', 'ASC')
-            ->paginate(10);
+            ->paginate($this->page);
         return view('livewire.technician.list-spare-part-live', [
             'spareParts' => $spareParts,
         ]);
@@ -107,26 +115,27 @@ class ListSparePartLive extends Component
     public function confirmEdit($id)
     {
         $this->edit = 1;
+        $this->showModal = true;
         $this->updateId = $id;
         $this->resetInputFields();
-        $sparepart = SparePart::find($id);
-        $this->id_machinery = $sparepart->id_machinery;
-        $this->name_spare = $sparepart->name_spare;
-        $this->brand_spare = $sparepart->brand_spare;
-        $this->type_spare = $sparepart->type_spare;
-        $this->model_spare = $sparepart->model_spare;
-        $this->number_spare = $sparepart->number_spare;
-        $this->size_spare = $sparepart->size_spare;
-        $this->lubricant = $sparepart->lubricant;
-        $this->kw_spare = $sparepart->kw_spare;
-        $this->quantity_spare = $sparepart->quantity_spare;
-        $this->status_spare = $sparepart->status_spare;
-        $this->breakdown_spare = $sparepart->breakdown_spare;
-        $this->remark_spare = $sparepart->remark_spare;
-        $this->photo_spare = $sparepart->photo_spare;
-        if ($sparepart) {
-            $this->start_spare = date_format(date_create($sparepart->start_spare), "Y-m-d");
-            $this->plan_spare = date_format(date_create($sparepart->plan_spare), "Y-m-d");
+        $sparePart = SparePart::find($id);
+        $this->id_machinery = $sparePart->id_machinery;
+        $this->name_spare = $sparePart->name_spare;
+        $this->brand_spare = $sparePart->brand_spare;
+        $this->type_spare = $sparePart->type_spare;
+        $this->model_spare = $sparePart->model_spare;
+        $this->number_spare = $sparePart->number_spare;
+        $this->size_spare = $sparePart->size_spare;
+        $this->lubricant = $sparePart->lubricant;
+        $this->kw_spare = $sparePart->kw_spare;
+        $this->quantity_spare = $sparePart->quantity_spare;
+        $this->status_spare = $sparePart->status_spare;
+        $this->breakdown_spare = $sparePart->breakdown_spare;
+        $this->remark_spare = $sparePart->remark_spare;
+        $this->photo_spare = $sparePart->photo_spare;
+        if ($sparePart) {
+            $this->start_spare = date_format(date_create($sparePart->start_spare), "Y-m-d");
+            $this->plan_spare = date_format(date_create($sparePart->plan_spare), "Y-m-d");
         } else {
             return redirect()->back()->with('error', '');
         }
@@ -137,7 +146,7 @@ class ListSparePartLive extends Component
         try {
             $validateData = $this->validate(
                 [
-                    'id_machinery' => 'required|string|max:255',
+                    // 'id_machinery' => 'required|string|max:255',
                     'name_spare' => 'required|string|max:255',
                     'brand_spare' => 'nullable|string|max:255',
                     'type_spare' => 'nullable|string|max:255',
@@ -151,21 +160,20 @@ class ListSparePartLive extends Component
                     'plan_spare' => 'nullable|date',
                     // 'breakdown_spare' => 'nullable',
                     'remark_spare' => 'nullable',
-                    // 'photo_spare' => 'nullable|image|max:3072',
+                    // 'photo_spare' => 'nullable|image|max:4072',
                     'start_spare' => 'nullable|date',
                 ]
             );
 
-            $sparepart = SparePart::findOrFail($this->updateId);
+            $sparePart = SparePart::findOrFail($this->updateId);
 
             if ($this->photo_spare) {
-                $sparepart = SparePart::findOrFail($this->updateId);
+                $sparePart = SparePart::findOrFail($this->updateId);
 
 
-                if ($sparepart->photo_spare) {
-                    Storage::delete('public/' . $sparepart->photo_spare);
+                if ($sparePart->photo_spare) {
+                    Storage::delete('public/' . $sparePart->photo_spare);
                 }
-
 
                 if ($this->photo_spare instanceof \Illuminate\Http\UploadedFile) {
 
@@ -188,11 +196,10 @@ class ListSparePartLive extends Component
                 }
             }
 
-            $validateData['id_machinery'] = $this->machinery->id;
-            $sparepart->update($validateData);
+            // $validateData['id_machinery'] = $this->machinery->id;
+            $sparePart->update($validateData);
 
-            $this->dispatch('close-modal');
-            $this->resetInputFields();
+            $this->closeModal();
             $this->dispatch(
                 'alert',
                 position: "center",

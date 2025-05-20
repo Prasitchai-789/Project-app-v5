@@ -4,6 +4,7 @@ namespace App\Livewire\Technician;
 
 use Carbon\Carbon;
 use Livewire\Component;
+use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use App\Models\Technician\Machinery;
 use App\Models\Technician\SparePart;
@@ -12,13 +13,14 @@ use Illuminate\Support\Facades\Storage;
 class MachineryReportLive extends Component
 {
     use WithFileUploads;
-    protected $paginationTheme = 'bootstrap';
+    use WithPagination;
     protected $listeners = ['deleteConfirmed' => 'deleteItem'];
     public $deleteId;
     public $updateId;
     public SparePart $sparePart;
-    public Machinery $machinery;
+    public $machinery;
     public $edit = false;
+    public $showModal = false;
     public $id_machinery;
     public $name_spare;
     public $brand_spare;
@@ -49,6 +51,16 @@ class MachineryReportLive extends Component
     {
         $this->isLoading = true;
     }
+    public function openModal()
+    {
+        $this->showModal = true;
+    }
+
+    public function closeModal()
+    {
+        $this->resetInputFields();
+        $this->showModal = false;
+    }
 
     protected $rules = [
         'id_machinery' => 'required|string|max:255',
@@ -65,26 +77,23 @@ class MachineryReportLive extends Component
         'plan_spare' => 'nullable|max:255',
         // 'breakdown_spare' => 'nullable',
         'remark_spare' => 'nullable',
-        'photo_spare' => 'nullable|image|max:1024',
+        'photo_spare' => 'nullable|image|max:3072',
         'start_spare' => 'nullable',
     ];
 
     public function mount(SparePart $sparePart)
     {
-         $this->machineryId = session('machineryId');
+        $this->machineryId = session('machineryId');
 
-    if (!$this->machineryId) {
-        // กรณีไม่มี machineryId ใน session
-        abort(404, 'Machinery ID not found in session.');
-    }
+        if (!$this->machineryId) {
+            abort(404, 'Machinery ID not found in session.');
+        }
 
-    // หา Machinery model ตาม ID
-    $this->machinery = Machinery::find($this->machineryId);
+        $this->machinery = Machinery::find($this->machineryId);
 
-    if (!$this->machinery) {
-        // กรณีหา machinery ไม่เจอในฐานข้อมูล
-        abort(404, 'Machinery not found.');
-    }
+        if (!$this->machinery) {
+            abort(404, 'Machinery not found.');
+        }
 
 
         $spareParts = SparePart::where('id_machinery', $this->machinery->id)
@@ -101,15 +110,6 @@ class MachineryReportLive extends Component
     public function calculateStatus($sparePart)
     {
         $daysDifference = $this->plan_startDate->diffInDays($this->plan_endDate);
-
-        // if ($daysDifference < 1) {
-        //     $sparepart->status_spare = 3;
-        // } elseif ($daysDifference < 7) {
-        //     $sparepart->status_spare = 2;
-        // } else {
-        //     $sparepart->status_spare = 1;
-        // }
-        // $sparepart->update();
     }
 
     public function render()
@@ -123,11 +123,6 @@ class MachineryReportLive extends Component
             'spareParts' => $spareParts,
             'machinery' => $this->machinery,
         ]);
-    }
-
-    public function addSparePart()
-    {
-        $this->edit = false;
     }
 
     public function saveSparePart()
@@ -149,10 +144,11 @@ class MachineryReportLive extends Component
                     'plan_spare' => 'nullable|max:255',
                     // 'breakdown_spare' => 'nullable',
                     'remark_spare' => 'nullable',
-                    'photo_spare' => 'nullable|image|max:1024',
+                    'photo_spare' => 'nullable|image|max:3072',
                     'start_spare' => 'nullable',
                 ]
             );
+
             if ($this->photo_spare) {
 
                 if ($this->photo_spare instanceof \Illuminate\Http\UploadedFile) {
@@ -179,7 +175,7 @@ class MachineryReportLive extends Component
             $validateData['id_machinery'] = $this->machinery->id;
             SparePart::create($validateData);
 
-            $this->dispatch('close-modal');
+            $this->closeModal();
             $this->resetInputFields();
             $this->dispatch(
                 'alert',
@@ -224,6 +220,7 @@ class MachineryReportLive extends Component
     public function confirmEdit($id)
     {
         $this->edit = 1;
+        $this->showModal = true;
         $this->updateId = $id;
         $this->resetInputFields();
         $sparepart = SparePart::find($id);
@@ -308,8 +305,8 @@ class MachineryReportLive extends Component
             $validateData['id_machinery'] = $this->machinery->id;
             $sparepart->update($validateData);
 
-            $this->dispatch('close-modal');
-            $this->resetInputFields();
+            $this->closeModal();
+
             $this->dispatch(
                 'alert',
                 position: "center",

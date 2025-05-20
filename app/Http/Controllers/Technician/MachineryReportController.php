@@ -16,17 +16,14 @@ class MachineryReportController extends Controller
     public function machineryReport($machineryId)
     {
         session(['machineryId' => $machineryId]);
-        // $machinery = Machinery::findOrFail($machineryId);
         return view('technician.machinery-report-index', [
-            // 'machinery' => $machinery,
         ]);
     }
 
-    public function sparePart(Request $request,$sparePartId)
+    public function sparePart($sparePartId)
     {
-        $sparePartId = SparePart::findOrFail($sparePartId);
+        session(['sparePartId' => $sparePartId]);
         return view('technician.spare-part-index',[
-            'sparePart' => $sparePartId,
         ]);
     }
 

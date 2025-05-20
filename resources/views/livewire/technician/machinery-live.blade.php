@@ -356,6 +356,7 @@
                     @error('remark_machinery') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
                 </div>
             </div>
+
             <div class="mb-6 font-anuphan">
                 <!-- File Upload Container -->
                 <div class="space-y-2">
