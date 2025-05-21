@@ -4,7 +4,6 @@
     <div class="p-4 mb-0 bg-white rounded-lg shadow-lg">
         <!-- Search Box (คงเดิม) -->
         <div class="flex-wrap items-center justify-between hidden gap-4 mb-4 md:flex">
-
             <!-- 🔍 Search Input -->
             <div class="relative md:w-[500px] font-anuphan sm:w-[300px]">
                 <input wire:model.lazy="search" type="text" placeholder="ค้นหาพนักงาน..."
@@ -50,7 +49,6 @@
                 </div>
 
             </div>
-
 
         </div>
 
