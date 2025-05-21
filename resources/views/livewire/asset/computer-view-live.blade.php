@@ -9,29 +9,21 @@
                     <i class="mr-1 bi bi-arrow-left-short"></i> Back
                 </a>
             </div>
-            <div class="flex flex-wrap">
-
-                <div class="w-full lg:w-1/2">
-                    <div class="">
-                        <div class="">
-                            <div class="w-full md:w-[610px] md:ml-1/6 sm:w-full">
-                                <div class="" id="v-pills-tabContent">
-                                    <div class="" id="product-1">
-                                        <div class="relative w-full overflow-hidden rounded-lg h-80">
-                                            <img src="{{ $computer->photo ? asset('storage/' . $computer->photo) : asset('images/user/picture.png') }}"
-                                                alt="machinery image" class="object-cover w-full h-full">
-                                            <div
-                                                class="absolute inset-0 bg-gradient-to-t from-blue-500 to-transparent opacity-20">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+            <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
+                <div class="w-full">
+                    <div class="w-full max-w-[600px]">
+                        <div class="relative w-full h-0 pb-[50%] rounded-lg">
+                            <!-- Aspect ratio 4:3 - adjust as needed -->
+                            <img src="{{ $computer->photo ? asset('storage/' . $computer->photo) : asset('images/user/picture.png') }}"
+                                alt="machinery image"
+                                class="absolute inset-0 object-contain w-full h-full p-1 bg-white">
+                            <div class="absolute inset-0 bg-gradient-to-t from-white to-transparent opacity-20">
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="w-full lg:w-1/2">
+                <div class="w-full">
                     <div class="mt-4 lg:mt-2">
                         <a href="javascript:void(0);"
                             class="text-blue-500 font-anuphan text-[15px] font-semibold">ชื่อเครื่อง</a>
@@ -120,7 +112,7 @@
                 </div>
             </div>
 
-            <div class="mt-8 mb-4 ml-8 overflow-auto">
+            <div class="hidden mt-8 mb-4 ml-8 overflow-auto md:block">
                 <h5 class="mb-3 text-xl font-bold font-anuphan">Specifications :</h5>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2  font-anuphan text-[15px] text-gray-500 ml-20">
                     <!-- กล่องซ้าย -->
