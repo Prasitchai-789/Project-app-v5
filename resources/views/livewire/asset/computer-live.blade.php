@@ -109,7 +109,7 @@
 
     <div class="card {{ $filter ? 'hidden' : '' }}">
         <div class="p-2 pt-0 font-anuphan">
-            <div class="grid grid-cols-3 gap-2 py-2 text-end font-anuphan ">
+            <div class="grid grid-cols-1 gap-2 py-2 text-end font-anuphan md:grid-cols-3">
 
                 @foreach ($computers as $computer)
                 <div class="shadow-md card font-anuphan">
