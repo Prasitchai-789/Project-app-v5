@@ -40,7 +40,7 @@ class ComputerLive extends Component
     public $remark;
     public Computer $computer;
     public $windows;
-    public $offices;
+    // public $offices;
     public $deleteId;
     public $updateId;
     public $currentPath;
@@ -61,10 +61,10 @@ class ComputerLive extends Component
         $this->showModal = false;
     }
 
-    public function updated($propertyName)
-    {
-        $this->validateOnly($propertyName);
-    }
+    // public function updated($propertyName)
+    // {
+    //     $this->validateOnly($propertyName);
+    // }
 
     public function mount(Computer $computer,)
     {
@@ -77,13 +77,13 @@ class ComputerLive extends Component
     {
         $computers = Computer::orderBy('id', 'desc')->paginate(10);
         $windows = Windows::orderBy('id', 'desc')->get();
-        // $offices = Office::orderBy('id', 'desc')->get();
+        $offices = Office::orderBy('id', 'desc')->get();
         $users = Employee::orderBy('EmpName', 'asc')->get();
 
         return view('livewire.asset.computer-live', [
             'computers' => $computers,
             'windows' => $windows,
-            // 'offices' => $offices,
+            'offices' => $offices,
             'users' => $users,
             'currentPath' => $this->currentPath,
         ]);
@@ -100,19 +100,20 @@ class ComputerLive extends Component
                     'ram' => 'required|string|max:255',
                     'storage' => 'required|string|max:255',
                     'cd_rom' => 'required|string|max:255',
-                    'graphic' => 'required|string|max:255',
+                    'graphic' => 'nullable|string|max:255',
                     'mainboard' => 'required|string|max:255',
                     'model' => 'required|string|max:255',
                     'service_tag' => 'nullable',
-                    'monitor' => 'nullable',
+                    // 'monitor' => 'nullable',
                     'os' => 'nullable',
                     'office' => 'nullable',
-                    'user' => 'nullable',
+                    // 'user' => 'nullable',
                     'status' => 'nullable',
                     'photo' => 'image|max:4096',
                     'remark' => 'nullable',
                 ]
             );
+
             if ($this->photo) {
                 $fileName = $this->photo->getClientOriginalName();
                 $filePath = 'Image_computer/' . $fileName;
@@ -178,7 +179,6 @@ class ComputerLive extends Component
 
     public function resetInputFields()
     {
-
         $this->code_com = '';
         $this->cpu = '';
         $this->socket = '';
@@ -198,6 +198,7 @@ class ComputerLive extends Component
     public function confirmEdit($id)
     {
         $this->edit = 1;
+        $this->showModal = true;
         $this->updateId = $id;
         $this->resetInputFields();
         $computer = Computer::find($id);
@@ -236,19 +237,20 @@ class ComputerLive extends Component
                     'ram' => 'required|string|max:255',
                     'storage' => 'required|string|max:255',
                     'cd_rom' => 'required|string|max:255',
-                    'graphic' => 'required|string|max:255',
+                    'graphic' => 'nullable|string|max:255',
                     'mainboard' => 'required|string|max:255',
                     'model' => 'required|string|max:255',
                     'service_tag' => 'nullable',
-                    'monitor' => 'nullable',
+                    // 'monitor' => 'nullable',
                     'os' => 'nullable',
                     'office' => 'nullable',
-                    'status' => 'nullable',
-                    'user' => 'nullable',
+                    // 'status' => 'nullable',
+                    // 'user' => 'nullable',
                     'photo' => 'nullable',
                     'remark' => 'nullable',
                 ]
             );
+
             $asset = Computer::findOrFail($this->updateId);
 
             if ($this->photo) {
@@ -308,9 +310,6 @@ class ComputerLive extends Component
                     }
                 }
             }
-
-
-
 
             if (($validateData['user']) == '') {
                 $validateData['status'] = '';

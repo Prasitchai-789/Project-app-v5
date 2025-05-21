@@ -571,7 +571,7 @@
                 <li class="menu-item hs-accordion font-prompt">
                     <a href="javascript:void(0)"
                         class="hs-accordion-toggle group flex items-center gap-x-3.5 rounded-md px-3 py-2 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5 hs-accordion-active:bg-default-100/5 hs-accordion-active:text-default-100">
-                        <span class="text-2xl fa-solid fa-network-wired"></span>
+                        <span class="text-2xl fa-solid fa-circle-info"></span>
                         <span class="menu-text"> ฝ่ายเทคโนโลยีสารสนเทศ </span>
                         <span class="menu-arrow"></span>
                     </a>

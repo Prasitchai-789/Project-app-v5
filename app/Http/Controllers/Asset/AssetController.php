@@ -25,17 +25,15 @@ class AssetController extends Controller
 
     public function assetView($assetId)
     {
-        $assetId = Asset::findOrFail($assetId);
+        session(['assetId' => $assetId]);
         return view('asset.asset-view-index',[
-            'assetId' => $assetId,
         ]);
     }
 
     public function comView($comId)
     {
-        $comId = Computer::findOrFail($comId);
+        session(['comId' => $comId]);
         return view('asset.computer-view-index',[
-            'comId' => $comId,
         ]);
     }
 }

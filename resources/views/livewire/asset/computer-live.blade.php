@@ -1,5 +1,5 @@
 <div>
-     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายเทคโนโลยีสารสนเทศ', 'title' => 'คอมพิวเตอร์'])
+    @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายเทคโนโลยีสารสนเทศ', 'title' => 'คอมพิวเตอร์'])
 
     <div class="flex items-center gap-2 mb-2 md:justify-end">
         <button type="button"
@@ -70,7 +70,7 @@
                                 @endif
                             </td>
                             <td class="flex items-center justify-center mt-2">
-                                <a href="{{ route('machinery.report', ['machineryId' => $computer->id]) }}">
+                                <a href="{{ route('computer.view', ['comId' => $computer->id]) }}">
                                     <i class="me-4 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
                                         style="font-size: 16px; vertical-align: middle;"></i>
                                 </a>
@@ -98,264 +98,350 @@
 
     <!-- Create Modal -->
     <x-modal title="กรอกข้อมูล" wire:model="showModal" maxWidth="4xl" zIndex="20" closeModal="closeModal">
-        <form wire:submit.prevent="{{ $edit ? 'updateMachinery' : 'saveMachinery' }}" id="addMachinery"
+        <form wire:submit.prevent="{{ $edit ? 'updateComputer' : 'saveComputer' }}" id="addComputer"
             class="p-6 space-y-6 font-anuphan">
             <!-- Document Information -->
             <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
-                <!-- ชื่อเครื่อง -->
+                <!-- รหัสเครื่อง -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-layer-group"
-                            style="font-size: 18px; vertical-align: middle;"></i>
+                        <i class="text-blue-700 ph ph-desktop-tower"
+                            style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="name_machinery" name="name_machinery" wire:model="name_machinery"
+                        <input type="text" id="code_com" name="code_com" wire:model="code_com"
                             required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
                                 border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
                             placeholder=" " />
-                        <label for="name_machinery"
+                        <label for="code_com"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            ชื่อเครื่อง <span class="text-red-500">*</span>
+                            รหัสเครื่อง <span class="text-red-500">*</span>
                         </label>
                     </div>
-                    @error('name_machinery') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @error('code_com') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <!-- หมายเลขเครื่อง -->
+                <!-- CPU -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-list-ol"
-                            style="font-size: 18px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 ph ph-cpu"
+                            style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="number_machinery" name="number_machinery" wire:model="number_machinery"
+                        <input type="text" id="cpu" name="cpu" wire:model="cpu"
                             required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
                                 border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
                             placeholder=" " />
-                        <label for="number_machinery"
+                        <label for="cpu"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            หมายเลขเครื่อง <span class="text-red-500">*</span>
+                            CPU <span class="text-red-500">*</span>
                         </label>
                     </div>
-                    @error('number_machinery') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @error('cpu') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
 
             <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
-                <!-- เลขทะเบียนเครื่องจักร -->
+                <!-- Socket -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-list-ol"
-                            style="font-size: 18px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 ph ph-copy-simple"
+                            style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="register_machinery" name="register_machinery"
-                            wire:model="register_machinery" required
+                        <input type="text" id="socket" name="socket"
+                            wire:model="socket" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
                                 border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
-                        <label for="register_machinery"
+                        <label for="socket"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            เลขทะเบียนเครื่องจักร <span class="text-red-500">*</span>
+                            Socket <span class="text-red-500">*</span>
                         </label>
                     </div>
-                    @error('register_machinery') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @error('socket') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <!-- ลักษณะงานที่ใช้ -->
+                <!-- Ram -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-plug-circle-check"
-                            style="font-size: 18px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 fa-solid fa-memory"
+                            style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="job_machinery" name="job_machinery" wire:model="job_machinery" required
+                        <input type="text" id="ram" name="ram" wire:model="ram" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
                                 border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
                             placeholder=" " />
-                        <label for="job_machinery"
+                        <label for="ram"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            ลักษณะงานที่ใช้ <span class="text-red-500">*</span>
+                            Ram <span class="text-red-500">*</span>
                         </label>
                     </div>
-                    @error('job_machinery') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @error('ram') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
 
             <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
-                <!-- หน่วยงาน -->
+                <!-- Storage -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-users" style="font-size: 18px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 fa-solid fa-hard-drive" style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="agency_machinery" name="agency_machinery" wire:model="agency_machinery"
+                        <input type="text" id="storage" name="storage" wire:model="storage"
                             required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
                                 border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
                             placeholder=" " />
-                        <label for="agency_machinery"
+                        <label for="storage"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            หน่วยงาน <span class="text-red-500">*</span>
+                            Storage <span class="text-red-500">*</span>
                         </label>
                     </div>
-                    @error('agency_machinery') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @error('storage') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
-
-                <!-- แบบ (Type) -->
+                 <!-- CD-ROM -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-users" style="font-size: 18px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 fa-solid fa-compact-disc"
+                            style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="type" name="type" wire:model="type" required
-                            class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
-                        <label for="type"
-                            class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
-                                scale-75 top-2 z-10 origin-[0] bg-white px-2
-                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
-                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
-                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            แบบ (Type) <span class="text-red-500">*</span>
-                        </label>
-                    </div>
-                    @error('type') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
-                    @enderror
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
-                <!-- สถานะ -->
-                <div class="flex items-stretch">
-                    <div
-                        class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-toggle-off"
-                            style="font-size: 18px; vertical-align: middle;"></i>
-                    </div>
-                    <div class="relative flex-1">
-                        <select id="status_machinery" name="status_machinery" wire:model="status_machinery" required
+                        <select id="cd_rom" name="cd_rom" wire:model="cd_rom" required
                             class="form-select-floating  h-[42px] rounded-s-none rounded-md block px-2.5 pb-2.5 pt-2.5 w-full text-sm text-gray-900 bg-transparent
                                          border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
                             <option selected value="">เลือก...</option>
-                            <option value="1">ปกติ</option>
-                            <option value="2">แจ้งซ่อม</option>
-                            <option value="3">ยกเลิก</option>
+                            <option value="yes">มี</option>
+                            <option value="no">ไม่มี</option>
                         </select>
-                        <label for="status_machinery"
+                        <label for="cd_rom"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            สถานะ <span class="text-red-500">*</span>
+                            CD-ROM <span class="text-red-500">*</span>
                         </label>
                     </div>
-                    @error('status_machinery') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @error('cd_rom') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <!-- เริ่มใช้งาน -->
+
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+
+                <!-- Graphic -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-calendar-days"
-                            style="font-size: 18px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 ph ph-monitor" style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="date" id="start_machinery" name="start_machinery" wire:model="start_machinery"
+                        <input type="text" id="graphic" name="graphic" wire:model="graphic"
+                            class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                        <label for="graphic"
+                            class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                            Graphic
+                        </label>
+                    </div>
+                    @error('graphic') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <!-- Mainboard -->
+                <div class="flex items-stretch">
+                    <div
+                        class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                        <i class="text-blue-500 ph ph-chalkboard-simple"
+                            style="font-size: 20px; vertical-align: middle;"></i>
+                    </div>
+                    <div class="relative flex-1">
+                        <input type="text" id="mainboard" name="mainboard" wire:model="mainboard"
                             required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
                                 border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
                             placeholder=" " />
-                        <label for="start_machinery"
+                        <label for="mainboard"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            เริ่มใช้งาน <span class="text-red-500">*</span>
+                            Mainboard <span class="text-red-500">*</span>
                         </label>
                     </div>
-                    @error('start_machinery') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @error('mainboard') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
 
             <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
-                <!-- แผนการบำรุงรักษา -->
+                <!-- Model -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-gears" style="font-size: 18px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 ph ph-list-numbers" style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="date" id="plan_machinery" name="plan_machinery" wire:model="plan_machinery"
+                        <input type="text" id="model" name="model" wire:model="model"
                             required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
                                 border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
                             placeholder=" " />
-                        <label for="plan_machinery"
+                        <label for="model"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            แผนการบำรุงรักษา <span class="text-red-500">*</span>
+                            Model <span class="text-red-500">*</span>
                         </label>
                     </div>
-                    @error('plan_machinery') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @error('model') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @enderror
+                </div>
+                <!-- Service Tag -->
+                <div class="flex items-stretch">
+                    <div
+                        class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                        <i class="text-blue-500 ph ph-hash" style="font-size: 20px; vertical-align: middle;"></i>
+                    </div>
+                    <div class="relative flex-1">
+                        <input type="text" id="service_tag" name="service_tag" wire:model="service_tag"
+                            required
+                            class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
+                            placeholder=" " />
+                        <label for="service_tag"
+                            class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                            Service Tag <span class="text-red-500">*</span>
+                        </label>
+                    </div>
+                    @error('service_tag') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-1 font-anuphan">
+            <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
+                 <!-- Operation System -->
+                <div class="flex items-stretch">
+                    <div
+                        class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                        <i class="text-blue-500 ph ph-windows-logo"
+                            style="font-size: 20px; vertical-align: middle;"></i>
+                    </div>
+                    <div class="relative flex-1">
+                        <select id="os" name="os" wire:model="os"
+                            class="form-select-floating  h-[42px] rounded-s-none rounded-md block px-2.5 pb-2.5 pt-2.5 w-full text-sm text-gray-900 bg-transparent
+                                         border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                            <option selected value="">เลือก...</option>
+                            @foreach ($windows as $window)
+                            <option value="{{ $window->id}}">{{ $window->version}}</option>
+                            @endforeach
+                        </select>
+                        <label for="os"
+                            class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                            Operation System
+                        </label>
+                    </div>
+                    @error('os') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @enderror
+                </div>
 
+                 <!-- Office -->
+                <div class="flex items-stretch">
+                    <div
+                        class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                        <i class="text-blue-500 ph ph-qr-code"
+                            style="font-size: 20px; vertical-align: middle;"></i>
+                    </div>
+                    <div class="relative flex-1">
+                        <select id="office" name="office" wire:model="office"
+                            class="form-select-floating  h-[42px] rounded-s-none rounded-md block px-2.5 pb-2.5 pt-2.5 w-full text-sm text-gray-900 bg-transparent
+                                         border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                            <option selected value="">เลือก...</option>
+                            @foreach ($offices as $office)
+                            <option value="{{ $office->id}}">{{ $office->licensed}}</option>
+                            @endforeach
+                        </select>
+                        <label for="office"
+                            class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
+                                scale-75 top-2 z-10 origin-[0] bg-white px-2
+                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
+                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
+                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                            Office
+                        </label>
+                    </div>
+                    @error('office') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @enderror
+                </div>
+
+
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-1 font-anuphan">
                 <!-- Details -->
                 <div>
-                    <label for="remark_machinery" class="block text-sm font-medium text-gray-700">หมายเหตุ</label>
-                    <textarea id="remark_machinery" wire:model="remark_machinery" rows="3"
+                    <label for="remark" class="block text-sm font-medium text-gray-700">รายละเอียด</label>
+                    <textarea id="remark" wire:model="remark" rows="3"
                         class="block w-full mt-1 text-sm border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
-                    @error('remark_machinery') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
+                    @error('remark') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
                 </div>
             </div>
 
-            {{-- <div class="mb-6 font-anuphan">
+            <div class="mb-6 font-anuphan">
                 <!-- File Upload Container -->
                 <div class="space-y-2">
-                    <label for="photo_machinery" class="block text-sm font-medium text-gray-700">
+                    <label for="photo" class="block text-sm font-medium text-gray-700">
                         อัปโหลดไฟล์รูปภาพประกอบ
                     </label>
 
@@ -376,7 +462,7 @@
                             </div>
 
                             <!-- Hidden File Input -->
-                            <input type="file" id="photo_machinery" wire:model="photo_machinery"
+                            <input type="file" id="photo" wire:model="photo"
                                 accept="image/jpeg,image/png"
                                 class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" x-on:change="const file = $event.target.files[0];
                                 if (file) {
@@ -387,20 +473,20 @@
 
                     <!-- Selected File Name -->
                     <div x-data="{ fileName: '' }" x-on:file-selected.window="fileName = $event.detail.name"
-                        x-show="fileName || $wire.photo_machinery"
+                        x-show="fileName || $wire.photo"
                         class="flex items-center px-3 py-2 mt-2 text-sm text-gray-700 bg-gray-100 rounded-md">
                         <i class="mr-2 text-green-500 fa-solid fa-file-image"></i>
-                        <span x-text="fileName || ($wire.photo_machinery && $wire.photo_machinery.name) || ''"
+                        <span x-text="fileName || ($wire.photo && $wire.photo.name) || ''"
                             class="truncate"></span>
                         <button x-show="fileName"
-                            @click="fileName = ''; document.getElementById('photo_machinery').value = ''"
+                            @click="fileName = ''; document.getElementById('photo').value = ''"
                             class="ml-auto text-gray-400 hover:text-gray-600">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
 
                     <!-- Error Message -->
-                    @error('photo_machinery')
+                    @error('photo')
                     <div class="flex items-center mt-1 text-sm text-red-600">
                         <i class="mr-1 fa-solid fa-circle-exclamation"></i>
                         <span>{{ $message }}</span>
@@ -409,7 +495,7 @@
                 </div>
 
                 <!-- Uploading Indicator -->
-                <div wire:loading wire:target="photo_machinery" class="mt-3">
+                <div wire:loading wire:target="photo" class="mt-3">
                     <div class="flex items-center text-sm text-blue-600">
                         <div
                             class="w-4 h-4 mr-2 border-2 border-blue-600 rounded-full border-t-transparent animate-spin">
@@ -419,16 +505,16 @@
                 </div>
 
                 <!-- Preview Uploaded File (after successful upload) -->
-                @if($photo_machinery && is_string($photo_machinery))
+                @if($photo && is_string($photo))
                 <div class="flex items-center px-3 py-2 mt-2 text-sm text-gray-700 bg-gray-100 rounded-md">
                     <i class="mr-2 text-green-500 fa-solid fa-file-image"></i>
-                    <span class="truncate">{{ basename($photo_machinery) }}</span>
+                    <span class="truncate">{{ basename($photo) }}</span>
                     <button wire:click="removePhoto" class="ml-auto text-gray-400 hover:text-gray-600">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
                 @endif
-            </div> --}}
+            </div>
 
 
             <!-- Form Actions -->

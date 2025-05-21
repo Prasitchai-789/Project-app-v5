@@ -215,7 +215,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin']], function () {
     Route::get('/windows', [AssetController::class, 'windows'])->name('windows');
     Route::get('/office', [AssetController::class, 'office'])->name('office');
     Route::get('/asset/view/{assetId}', [AssetController::class, 'assetView'])->name('asset.view');
-    Route::get('/com/view/{comId}', [AssetController::class, 'comView'])->name('com.view');
+    Route::get('/computer/view/{comId}', [AssetController::class, 'comView'])->name('computer.view');
 
 });
 
