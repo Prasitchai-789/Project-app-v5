@@ -45,6 +45,8 @@ class ComputerLive extends Component
     public $updateId;
     public $currentPath;
     public $oldPhoto;
+    public $filter;
+    public $page = 6;
     public $errorMessage = '';
 
     public bool $isLoading = false;
@@ -62,6 +64,16 @@ class ComputerLive extends Component
         $this->resetInputFields();
         $this->showModal = false;
     }
+    public function toggleFilter()
+    {
+        $this->filter = !$this->filter;
+
+        if ($this->filter) {
+            $this->page = 10;
+        } else {
+            $this->page = 6;
+        }
+    }
 
     // public function updated($propertyName)
     // {
@@ -77,7 +89,7 @@ class ComputerLive extends Component
     }
     public function render()
     {
-        $computers = Computer::orderBy('id', 'desc')->paginate(10);
+        $computers = Computer::orderBy('id', 'desc')->paginate($this->page);
         $windows = Windows::orderBy('id', 'desc')->get();
         $offices = Office::orderBy('id', 'desc')->get();
         $users = Employee::orderBy('EmpName', 'asc')->get();

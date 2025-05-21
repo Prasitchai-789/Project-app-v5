@@ -8,12 +8,18 @@
     @endif
     <div class="flex items-center gap-2 mb-2 md:justify-end">
         <button type="button"
-            class="w-full px-6 py-2 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-blue-700 to-blue-800 hover:bg-blue-600 md:w-auto"
+            class="w-full px-6 py-2.5 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-blue-700 to-blue-800 hover:bg-blue-600 md:w-auto"
             wire:click="openModal" @click="show = true">
             CREATE
         </button>
+        <button type="button"
+            class="w-full px-3 py-2 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-green-700 to-green-800 hover:bg-green-600 md:w-auto"
+            wire:click="toggleFilter">
+            <i class="ph ph-squares-four {{ $filter ? 'hidden' : '' }}" style="font-size: 22px; vertical-align: middle;"></i>
+            <i class="ph ph-list-dashes {{ $filter ? '' : 'hidden' }}" style="font-size: 22px; vertical-align: middle;"></i>
+        </button>
     </div>
-    <div class="card">
+    <div class="card {{ $filter ? '' : 'hidden' }}">
         <!-- Table -->
         <div class="">
             <div class="overflow-x-auto rounded-lg font-anuphan">
@@ -98,6 +104,60 @@
         <!-- End Table -->
         <div class="flex m-3">
             {{ $computers->links('vendor.livewire.custom-pagination') ?? '' }}
+        </div>
+    </div>
+
+    <div class="card {{ $filter ? 'hidden' : '' }}">
+        <div class="p-2 pt-0 font-anuphan">
+            <div class="grid grid-cols-3 gap-2 py-2 text-end font-anuphan ">
+
+                @foreach ($computers as $computer)
+                <div class="shadow-md card font-anuphan">
+                    <div class="w-full max-w-[600px] p-2">
+                        <div class="relative w-full h-0 pb-[50%] rounded-lg">
+                            <!-- Aspect ratio 4:3 - adjust as needed -->
+                            <img src="{{ $computer->photo ? asset('storage/' . $computer->photo) : asset('images/user/picture.png') }}"
+                                alt="Computer image" class="absolute inset-0 object-contain w-full h-full p-1 bg-white">
+                            <div class="absolute inset-0 bg-gradient-to-t from-white to-transparent opacity-20">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-primary/20 rounded-lg-b card-body">
+                        <h4 class="text-xl font-semibold font-anuphan text-start">{{ $computer->code_com }}</h4>
+
+                        <div class="flex items-center gap-2">
+                            <i class="text-blue-500 ph ph-cpu"></i>
+                            <span class="">CPU</span>
+                            <span class="text-gray-800">: {{ $computer->cpu }}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="text-teal-500 fa-regular fa-hard-drive"></i>
+                            <span class="">Storage</span>
+                            <span class="text-gray-800">: {{ $computer->storage }}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="text-blue-400 fa-solid fa-memory"></i>
+                            <span class="">Memory</span>
+                            <span class="text-gray-800">: {{ $computer->ram }}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="{{ route('computer.view', ['comId' => $computer->id]) }}">
+                                <i class="me-1 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
+                                    style="font-size: 16px; vertical-align: middle;"></i>
+                                    <span class="">รายละเอียด</span>
+                            </a>
+
+                        </div>
+
+
+                    </div>
+                </div>
+                @endforeach
+            </div>
+            <div class="mb-4 ">
+                {{ $computers->links('vendor.livewire.custom-pagination') ?? '' }}
+            </div>
         </div>
     </div>
 
