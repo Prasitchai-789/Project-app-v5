@@ -41,7 +41,7 @@ class MachineryLive extends Component
         $this->isLoading = true;
     }
 
-     public function openModal()
+    public function openModal()
     {
         $this->showModal = true;
     }

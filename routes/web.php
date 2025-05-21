@@ -33,12 +33,14 @@ use App\Http\Controllers\Dashboard\RecordController;
 use App\Http\Controllers\RPO\AveragePriceController;
 use App\Http\Controllers\RPO\SalesProductController;
 use App\Http\Controllers\ACC\PurchasePriceController;
+use App\Http\Controllers\Asset\AssetController;
 use App\Http\Controllers\Dashboard\ReportAllController;
 use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
 use App\Http\Controllers\QMR\DocumentActionRequestController;
 use App\Http\Controllers\Technician\MachineryReportController;
+use App\Models\Asset\Asset;
 
 Route::get('/', function () {
     return view('welcome');
@@ -203,6 +205,17 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|admin-QAC|user-QAC'
     Route::get('/certificate/kn', [CertificateController::class, 'CertificateKN'])->name('certificate.kn');
     Route::get('/oil/calculator', [CertificateController::class, 'oilMoistureCalculator'])->name('oil.calculator');
     Route::get('/ffb/calculator', [CertificateController::class, 'FfbCalculator'])->name('ffb.calculator');
+
+});
+
+//-------- Asset ------//
+Route::group(['middleware' => ['auth', 'role:developer|admin']], function () {
+    Route::get('/asset', [AssetController::class, 'asset'])->name('asset');
+    Route::get('/computer', [AssetController::class, 'computer'])->name('computer');
+    Route::get('/windows', [AssetController::class, 'windows'])->name('windows');
+    Route::get('/office', [AssetController::class, 'office'])->name('office');
+    Route::get('/asset/view/{assetId}', [AssetController::class, 'assetView'])->name('asset.view');
+    Route::get('/com/view/{comId}', [AssetController::class, 'comView'])->name('com.view');
 
 });
 
