@@ -15,8 +15,8 @@
         <button type="button"
             class="w-full px-3 py-2 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-green-700 to-green-800 hover:bg-green-600 md:w-auto"
             wire:click="toggleFilter">
-            <i class="ph ph-squares-four {{ $filter ? 'hidden' : '' }}" style="font-size: 22px; vertical-align: middle;"></i>
-            <i class="ph ph-list-dashes {{ $filter ? '' : 'hidden' }}" style="font-size: 22px; vertical-align: middle;"></i>
+            <i class="ph ph-squares-four {{ $filter ? '' : 'hidden' }}" style="font-size: 22px; vertical-align: middle;"></i>
+            <i class="ph ph-list-dashes {{ $filter ? 'hidden' : '' }}" style="font-size: 22px; vertical-align: middle;"></i>
         </button>
     </div>
     <div class="card {{ $filter ? '' : 'hidden' }}">
