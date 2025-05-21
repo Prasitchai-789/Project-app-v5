@@ -1,6 +1,11 @@
 <div>
     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายเทคโนโลยีสารสนเทศ', 'title' => 'คอมพิวเตอร์'])
 
+    @if ($errorMessage)
+    <div class="p-4 mb-4 text-red-700 bg-red-100 border-l-4 border-red-500">
+        <p>{{ $errorMessage }}</p>
+    </div>
+    @endif
     <div class="flex items-center gap-2 mb-2 md:justify-end">
         <button type="button"
             class="w-full px-6 py-2 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-blue-700 to-blue-800 hover:bg-blue-600 md:w-auto"
@@ -110,11 +115,9 @@
                             style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="code_com" name="code_com" wire:model="code_com"
-                            required
+                        <input type="text" id="code_com" name="code_com" wire:model="code_com" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
-                            placeholder=" " />
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
                         <label for="code_com"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
@@ -132,15 +135,12 @@
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 ph ph-cpu"
-                            style="font-size: 20px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 ph ph-cpu" style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="cpu" name="cpu" wire:model="cpu"
-                            required
+                        <input type="text" id="cpu" name="cpu" wire:model="cpu" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
-                            placeholder=" " />
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
                         <label for="cpu"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
@@ -160,12 +160,10 @@
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 ph ph-copy-simple"
-                            style="font-size: 20px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 ph ph-copy-simple" style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="socket" name="socket"
-                            wire:model="socket" required
+                        <input type="text" id="socket" name="socket" wire:model="socket" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
                                 border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
                         <label for="socket"
@@ -191,8 +189,7 @@
                     <div class="relative flex-1">
                         <input type="text" id="ram" name="ram" wire:model="ram" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
-                            placeholder=" " />
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
                         <label for="ram"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
@@ -212,14 +209,13 @@
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 fa-solid fa-hard-drive" style="font-size: 20px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 fa-solid fa-hard-drive"
+                            style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="storage" name="storage" wire:model="storage"
-                            required
+                        <input type="text" id="storage" name="storage" wire:model="storage" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
-                            placeholder=" " />
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
                         <label for="storage"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
@@ -232,7 +228,7 @@
                     @error('storage') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
-                 <!-- CD-ROM -->
+                <!-- CD-ROM -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
@@ -296,11 +292,9 @@
                             style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="mainboard" name="mainboard" wire:model="mainboard"
-                            required
+                        <input type="text" id="mainboard" name="mainboard" wire:model="mainboard" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
-                            placeholder=" " />
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
                         <label for="mainboard"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
@@ -320,14 +314,13 @@
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 ph ph-list-numbers" style="font-size: 20px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 ph ph-list-numbers"
+                            style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="model" name="model" wire:model="model"
-                            required
+                        <input type="text" id="model" name="model" wire:model="model" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
-                            placeholder=" " />
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
                         <label for="model"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
@@ -347,11 +340,9 @@
                         <i class="text-blue-500 ph ph-hash" style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="service_tag" name="service_tag" wire:model="service_tag"
-                            required
+                        <input type="text" id="service_tag" name="service_tag" wire:model="service_tag" required
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer"
-                            placeholder=" " />
+                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
                         <label for="service_tag"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
@@ -367,7 +358,7 @@
             </div>
 
             <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
-                 <!-- Operation System -->
+                <!-- Operation System -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
@@ -396,12 +387,11 @@
                     @enderror
                 </div>
 
-                 <!-- Office -->
+                <!-- Office -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 ph ph-qr-code"
-                            style="font-size: 20px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 ph ph-qr-code" style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
                         <select id="office" name="office" wire:model="office"
@@ -462,8 +452,7 @@
                             </div>
 
                             <!-- Hidden File Input -->
-                            <input type="file" id="photo" wire:model="photo"
-                                accept="image/jpeg,image/png"
+                            <input type="file" id="photo" wire:model="photo" accept="image/jpeg,image/png"
                                 class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" x-on:change="const file = $event.target.files[0];
                                 if (file) {
                                     $dispatch('file-selected', {name: file.name});
@@ -476,10 +465,8 @@
                         x-show="fileName || $wire.photo"
                         class="flex items-center px-3 py-2 mt-2 text-sm text-gray-700 bg-gray-100 rounded-md">
                         <i class="mr-2 text-green-500 fa-solid fa-file-image"></i>
-                        <span x-text="fileName || ($wire.photo && $wire.photo.name) || ''"
-                            class="truncate"></span>
-                        <button x-show="fileName"
-                            @click="fileName = ''; document.getElementById('photo').value = ''"
+                        <span x-text="fileName || ($wire.photo && $wire.photo.name) || ''" class="truncate"></span>
+                        <button x-show="fileName" @click="fileName = ''; document.getElementById('photo').value = ''"
                             class="ml-auto text-gray-400 hover:text-gray-600">
                             <i class="fa-solid fa-xmark"></i>
                         </button>

@@ -74,7 +74,7 @@ class WindowsLive extends Component
     {
         try {
 
-            $validateData = $this->validate(
+            $validatedData = $this->validate(
                 [
                     'version' => 'required|string|max:255',
                     'licensed' => 'required|string|max:255',
@@ -85,9 +85,9 @@ class WindowsLive extends Component
                 ]
             );
 
-            $validateData['status'] = 1;
+            $validatedData['status'] = 1;
 
-            Windows::create($validateData);
+            Windows::create($validatedData);
 
             $this->dispatch(
                 'alert',
@@ -137,7 +137,7 @@ class WindowsLive extends Component
     public function updateWindows()
     {
         try {
-            $validateData = $this->validate(
+            $validatedData = $this->validate(
                 [
                     'version' => 'required|string|max:255',
                     'licensed' => 'required|string|max:255',
@@ -148,14 +148,14 @@ class WindowsLive extends Component
                 ]
             );
             if ($this->status == 2) {
-                $validateData['status'] = 2;
+                $validatedData['status'] = 2;
             } else {
-                $validateData['status'] = 1;
+                $validatedData['status'] = 1;
             }
 
             $wins = Windows::where('id', $this->updateId)->first();
 
-            $wins->update($validateData);
+            $wins->update($validatedData);
 
             $this->dispatch(
                 'alert',

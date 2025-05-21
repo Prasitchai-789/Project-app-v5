@@ -77,7 +77,7 @@ class AssetLive extends Component
     public function saveAsset()
     {
         try {
-            $validateData = $this->validate(
+            $validatedData = $this->validate(
                 [
                     'code_asset' => 'required|string|max:255',
                     'list_asset' => 'required|string|max:255',
@@ -102,10 +102,10 @@ class AssetLive extends Component
                 }
 
                 $filePath = $this->photo_asset->storeAs('Image_Asset', $fileName, 'public');
-                $validateData['photo_asset'] = $filePath;
+                $validatedData['photo_asset'] = $filePath;
             }
 
-            Asset::create($validateData);
+            Asset::create($validatedData);
 
             $this->dispatch(
                 'alert',
@@ -164,7 +164,7 @@ class AssetLive extends Component
     public function updateAsset()
     {
         try {
-            $validateData = $this->validate([
+            $validatedData = $this->validate([
                 'code_asset' => 'required|string|max:255',
                 'list_asset' => 'required|string|max:255',
                 'name_asset' => 'required|string|max:255',
@@ -197,13 +197,13 @@ class AssetLive extends Component
 
                 // บันทึกไฟล์ใหม่
                 $this->photo_asset->storeAs('Image_Asset', $fileName, 'public');
-                $validateData['photo_asset'] = $filePath;
+                $validatedData['photo_asset'] = $filePath;
             } else {
                 // เก็บค่าเดิมถ้าไม่มีไฟล์ใหม่
-                $validateData['photo_asset'] = $asset->photo_asset;
+                $validatedData['photo_asset'] = $asset->photo_asset;
             }
 
-            $asset->update($validateData);
+            $asset->update($validatedData);
 
             $this->dispatch(
                 'alert',
@@ -265,14 +265,14 @@ class AssetLive extends Component
     public function saveCategory()
     {
         try {
-            $validateData = $this->validate(
+            $validatedData = $this->validate(
                 [
                     'name' => 'required|string|max:255',
                 ]
             );
 
-            CategoryAsset::create($validateData);
-           
+            CategoryAsset::create($validatedData);
+
             $this->dispatch(
                 'alert',
                 position: "center",

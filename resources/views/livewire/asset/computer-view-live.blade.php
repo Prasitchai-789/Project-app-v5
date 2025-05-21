@@ -1,7 +1,7 @@
 <div>
     @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายเทคโนโลยีสารสนเทศ', 'title' => 'ข้อมูลคอมพิวเตอร์'])
 
-    <div class="w-full h-[630px] bg-white  rounded-lg shadow">
+    <div class="w-full h-auto bg-white rounded-lg shadow">
         <div class="p-6 ">
             <div class="flex justify-end">
                 <a href="{{ route('computer') }}"
@@ -14,12 +14,15 @@
                 <div class="w-full lg:w-1/2">
                     <div class="">
                         <div class="">
-                            <div class="w-full md:w-10/12 md:ml-1/6 sm:w-full">
+                            <div class="w-full md:w-[610px] md:ml-1/6 sm:w-full">
                                 <div class="" id="v-pills-tabContent">
                                     <div class="" id="product-1">
-                                        <div>
-                                            <img src="{{ asset('storage/' . $computer->photo) }}" alt=""
-                                                class="h-auto max-w-full" style="max-width: 60%;">
+                                        <div class="relative w-full overflow-hidden rounded-lg h-80">
+                                            <img src="{{ $computer->photo ? asset('storage/' . $computer->photo) : asset('images/user/picture.png') }}"
+                                                alt="machinery image" class="object-cover w-full h-full">
+                                            <div
+                                                class="absolute inset-0 bg-gradient-to-t from-blue-500 to-transparent opacity-20">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -117,7 +120,7 @@
                 </div>
             </div>
 
-            <div class="mt-10 ml-8 overflow-auto">
+            <div class="mt-8 mb-4 ml-8 overflow-auto">
                 <h5 class="mb-3 text-xl font-bold font-anuphan">Specifications :</h5>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2  font-anuphan text-[15px] text-gray-500 ml-20">
                     <!-- กล่องซ้าย -->

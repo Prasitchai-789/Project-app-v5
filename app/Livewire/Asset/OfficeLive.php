@@ -74,7 +74,7 @@ class OfficeLive extends Component
     {
         try {
 
-            $validateData = $this->validate(
+            $validatedData = $this->validate(
                 [
                     'version' => 'required|string|max:255',
                     'licensed' => 'required|string|max:255',
@@ -84,7 +84,7 @@ class OfficeLive extends Component
                     'remark' => 'nullable',
                 ]
             );
-            Office::create($validateData);
+            Office::create($validatedData);
 
             $this->dispatch(
                 'alert',
@@ -134,7 +134,7 @@ class OfficeLive extends Component
     public function updateOffice()
     {
         try {
-            $validateData = $this->validate(
+            $validatedData = $this->validate(
                 [
                     'version' => 'required|string|max:255',
                     'licensed' => 'required|string|max:255',
@@ -145,7 +145,7 @@ class OfficeLive extends Component
                 ]
             );
             $office = Office::where('id', $this->updateId)->first();
-            $office->update($validateData);
+            $office->update($validatedData);
 
             $this->dispatch(
                 'alert',

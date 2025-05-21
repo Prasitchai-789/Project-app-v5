@@ -29,11 +29,11 @@ class Computer extends Model
         'remark',
         'photo',
     ];
-    public function windowsID()
+    public function windows()
     {
         return $this->belongsTo(Windows::class, 'os', 'id');
     }
-    public function officeID()
+    public function office()
     {
         return $this->belongsTo(Office::class, 'office', 'id');
     }

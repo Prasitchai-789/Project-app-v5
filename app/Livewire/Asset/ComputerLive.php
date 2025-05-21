@@ -44,6 +44,8 @@ class ComputerLive extends Component
     public $deleteId;
     public $updateId;
     public $currentPath;
+    public $oldPhoto;
+    public $errorMessage = '';
 
     public bool $isLoading = false;
 
@@ -92,7 +94,7 @@ class ComputerLive extends Component
     public function saveComputer()
     {
         try {
-            $validateData = $this->validate(
+            $validatedData = $this->validate(
                 [
                     'code_com' => 'required|string|max:255',
                     'cpu' => 'required|string|max:255',
@@ -115,45 +117,46 @@ class ComputerLive extends Component
             );
 
             if ($this->photo) {
-                $fileName = $this->photo->getClientOriginalName();
-                $filePath = 'Image_computer/' . $fileName;
+                if ($this->photo instanceof \Illuminate\Http\UploadedFile) {
+                    $fileName = pathinfo($this->photo->getClientOriginalName(), PATHINFO_FILENAME);
+                    $extension = $this->photo->getClientOriginalExtension();
 
+                    $fileName =  $this->photo->getClientOriginalName();
 
-                if (Storage::disk('public')->exists($filePath)) {
+                    $filePath = $this->photo->storeAs('Image_computer', $fileName, 'public');
 
-                    $fileName = pathinfo($fileName, PATHINFO_FILENAME) . '_' . time() . '.' . $this->photo->getClientOriginalExtension();
+                    $validatedData['photo'] = $filePath;
+                } else {
+                    $validatedData['photo'] = $this->photo;
                 }
-
-                $filePath = $this->photo->storeAs('Image_computer', $fileName, 'public');
-                $validateData['photo'] = $filePath;
             }
 
-            if (($validateData['user']) == '') {
-                $validateData['status'] = '';
-            } else {
-                $validateData['status'] = 1;
-            }
+        //    if (($validatedData['user']) == '') {
+        //         $validatedData['status'] = '';
+        //     } else {
+        //         $validatedData['status'] = 1;
+        //     }
 
-            Computer::create($validateData);
+            Computer::create($validatedData);
 
-            $computer = Computer::latest('id')->first();
-            $this->idLast = $computer ? $computer->id : null;
+            // $computer = Computer::latest('id')->first();
+            // $this->idLast = $computer ? $computer->id : null;
 
-            if ($validateData['os'] == '') {
-            } else {
-                $windows = Windows::findOrFail($validateData['os']);
-                $windows->status = 2;
-                $windows->code_com = $this->idLast++;
-                $windows->save();
-            }
+            // if ($validatedData['os'] == '') {
+            // } else {
+            //     $windows = Windows::findOrFail($validatedData['os']);
+            //     $windows->status = 2;
+            //     $windows->code_com = $this->idLast++;
+            //     $windows->save();
+            // }
 
-            if ($validateData['office'] == '') {
-            } else {
-                $office = Office::findOrFail($validateData['office']);
-                $office->status = 2;
-                $office->code_com = $this->idLast++;
-                $office->save();
-            }
+            // if ($validatedData['office'] == '') {
+            // } else {
+            //     $office = Office::findOrFail($validatedData['office']);
+            //     $office->status = 2;
+            //     $office->code_com = $this->idLast++;
+            //     $office->save();
+            // }
 
             $this->dispatch(
                 'alert',
@@ -164,7 +167,8 @@ class ComputerLive extends Component
                 timer: 1500
             );
             $this->closeModal();
-        } catch (\Throwable $th) {
+        } catch (\Exception $e) {
+            dd($e);
             $this->dispatch(
                 'alert',
                 position: "center",
@@ -200,7 +204,6 @@ class ComputerLive extends Component
         $this->edit = 1;
         $this->showModal = true;
         $this->updateId = $id;
-        $this->resetInputFields();
         $computer = Computer::find($id);
         $this->code_com = $computer->code_com;
         $this->cpu = $computer->cpu;
@@ -218,6 +221,7 @@ class ComputerLive extends Component
         $this->office = $computer->office;
         $this->remark = $computer->remark;
         $this->user = $computer->user;
+        $this->oldPhoto = $computer->photo;
         if (! $this->windows->contains('id', $this->os)) {
             $selectedOs = Windows::find($this->os);
             if ($selectedOs) {
@@ -229,7 +233,7 @@ class ComputerLive extends Component
     public function updateComputer()
     {
         try {
-            $validateData = $this->validate(
+            $validatedData = $this->validate(
                 [
                     'code_com' => 'required|string|max:255',
                     'cpu' => 'required|string|max:255',
@@ -244,80 +248,78 @@ class ComputerLive extends Component
                     // 'monitor' => 'nullable',
                     'os' => 'nullable',
                     'office' => 'nullable',
-                    // 'status' => 'nullable',
+                    'status' => 'nullable',
                     // 'user' => 'nullable',
                     'photo' => 'nullable',
                     'remark' => 'nullable',
                 ]
             );
 
-            $asset = Computer::findOrFail($this->updateId);
+            $computer = Computer::findOrFail($this->updateId);
 
-            if ($this->photo) {
-                $fileName = $this->photo->getClientOriginalName();
-                $filePath = 'Image_computer/' . $fileName;
-
-
-                if (Storage::disk('public')->exists($filePath)) {
-
-                    $fileName = pathinfo($fileName, PATHINFO_FILENAME) . '_' . time() . '.' . $this->photo->getClientOriginalExtension();
+            if ($this->photo instanceof \Illuminate\Http\UploadedFile) {
+                $oldPhoto = $this->oldPhoto;
+                if ($oldPhoto && Storage::disk('public')->exists($oldPhoto)) {
+                    Storage::disk('public')->delete($oldPhoto);
                 }
-
+                $fileName =  $this->photo->getClientOriginalName();
                 $filePath = $this->photo->storeAs('Image_computer', $fileName, 'public');
-                $validateData['photo'] = $filePath;
+                $validatedData['photo'] = $filePath;
+            } else {
+                $validatedData['photo'] = $this->oldPhoto;
             }
 
-            if ($validateData['os'] == '') {
-            } else {
-                $windows = Windows::findOrFail($validateData['os']);
-                $windows->status = 2;
-                $windows->code_com = $this->updateId;
-                $windows->save();
 
+            if (!empty($validatedData['os'])) {
                 if ($this->os !== $this->osOld) {
-                    $windows = Windows::findOrFail($validateData['os']);
-                    $windows->status = 2;
-                    $windows->code_com = $this->updateId;
-                    $windows->save();
+                    // Update new OS record
+                    $windows = Windows::findOrFail($validatedData['os']);
+                    $windows->update([
+                        'status' => 2,
+                        'code_com' => $this->updateId
+                    ]);
 
+                    // Reset old OS record if exists
                     if ($this->osOld) {
-                        $windowsOld = Windows::findOrFail($this->osOld);
-                        $windowsOld->status = 1;
-                        $windowsOld->code_com = '';
-                        $windowsOld->save();
+                        Windows::where('id', $this->osOld)->update([
+                            'status' => 1,
+                            'code_com' => null
+                        ]);
                     }
                 }
+            } elseif ($this->osOld) {
+                // If OS was removed, reset the old one
+                Windows::where('id', $this->osOld)->update([
+                    'status' => 1,
+                    'code_com' => null
+                ]);
             }
 
-            if ($validateData['office'] == '') {
-            } else {
-                $office = Office::findOrFail($validateData['office']);
-                $office->status = 2;
-                $office->code_com = $this->updateId;
-                $office->save();
-
+            if (!empty($validatedData['office'])) {
                 if ($this->office !== $this->officeOld) {
-                    $office = Office::findOrFail($validateData['office']);
-                    $office->status = 2;
-                    $office->code_com = $this->updateId;
-                    $office->save();
+                    $office = Office::findOrFail($validatedData['office']);
+                    $office->update([
+                        'status' => 2,
+                        'code_com' => $this->updateId
+                    ]);
 
                     if ($this->officeOld) {
-                        $officeOld = Office::findOrFail($this->officeOld);
-                        $officeOld->status = 1;
-                        $officeOld->code_com = '';
-                        $officeOld->save();
+                        Office::where('id', $this->officeOld)->update([
+                            'status' => 1,
+                            'code_com' => null
+                        ]);
                     }
                 }
+            } elseif ($this->officeOld) {
+                Office::where('id', $this->officeOld)->update([
+                    'status' => 1,
+                    'code_com' => null
+                ]);
             }
 
-            if (($validateData['user']) == '') {
-                $validateData['status'] = '';
-            } else {
-                $validateData['status'] = 1;
-            }
+            $validatedData['status'] = empty($validatedData['user']) ? null : 1;
 
-            $asset->update($validateData);
+            $computer->update($validatedData);
 
             $this->dispatch(
                 'alert',
@@ -328,7 +330,7 @@ class ComputerLive extends Component
                 timer: 1500
             );
             $this->closeModal();
-        } catch (\Throwable $th) {
+        } catch (\Exception $e) {
             $this->dispatch(
                 'alert',
                 position: "center",
