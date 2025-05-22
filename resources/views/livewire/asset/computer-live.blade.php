@@ -431,7 +431,7 @@
                                          border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
                             <option selected value="">เลือก...</option>
                             @foreach ($windows as $window)
-                            <option value="{{ $window->id}}">{{ $window->version}}</option>
+                            <option value="{{ $window->id}}">{{ $window->licensed}}</option>
                             @endforeach
                         </select>
                         <label for="os"

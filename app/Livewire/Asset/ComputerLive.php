@@ -130,11 +130,17 @@ class ComputerLive extends Component
 
             if ($this->photo) {
                 if ($this->photo instanceof \Illuminate\Http\UploadedFile) {
-                    $fileName = pathinfo($this->photo->getClientOriginalName(), PATHINFO_FILENAME);
+                    // Get original filename without extension
+                    $originalName = pathinfo($this->photo->getClientOriginalName(), PATHINFO_FILENAME);
                     $extension = $this->photo->getClientOriginalExtension();
 
-                    $fileName =  $this->photo->getClientOriginalName();
+                    // Create timestamp suffix
+                    $timestamp = now()->format('Ymd_His');
 
+                    // Create new filename with timestamp
+                    $fileName = "{$originalName}_{$timestamp}.{$extension}";
+
+                    // Store the file
                     $filePath = $this->photo->storeAs('Image_computer', $fileName, 'public');
 
                     $validatedData['photo'] = $filePath;
@@ -143,11 +149,11 @@ class ComputerLive extends Component
                 }
             }
 
-        //    if (($validatedData['user']) == '') {
-        //         $validatedData['status'] = '';
-        //     } else {
-        //         $validatedData['status'] = 1;
-        //     }
+            //    if (($validatedData['user']) == '') {
+            //         $validatedData['status'] = '';
+            //     } else {
+            //         $validatedData['status'] = 1;
+            //     }
 
             Computer::create($validatedData);
 
