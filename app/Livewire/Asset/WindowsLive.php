@@ -22,6 +22,8 @@ class WindowsLive extends Component
     public $status = 1;
     public $remark;
     public $currentPath;
+    public $filter;
+    public $page = 9;
 
 
     public bool $isLoading = false;
@@ -39,6 +41,16 @@ class WindowsLive extends Component
     {
         $this->resetInputFields();
         $this->showModal = false;
+    }
+    public function toggleFilter()
+    {
+        $this->filter = !$this->filter;
+
+        if ($this->filter) {
+            $this->page = 10;
+        } else {
+            $this->page = 9;
+        }
     }
 
     protected $rules = [
@@ -63,7 +75,7 @@ class WindowsLive extends Component
 
     public function render()
     {
-        $wins = Windows::orderby('id', 'desc')->paginate(10);
+        $wins = Windows::orderby('id', 'desc')->paginate($this->page);
         return view('livewire.asset.windows-live', [
             'wins' => $wins,
             'currentPath' => $this->currentPath,
@@ -123,13 +135,14 @@ class WindowsLive extends Component
     public function confirmEdit($id)
     {
         $this->edit = 1;
+        $this->showModal = true;
         $this->updateId = $id;
         $this->resetInputFields();
         $wins = Windows::find($id);
         $this->version = $wins->version;
         $this->licensed = $wins->licensed;
         $this->type = $wins->type;
-        $this->buy = $wins->buy;
+        $this->buy = $wins->buy ? \Carbon\Carbon::parse($wins->buy)->format('Y-m-d') : null;
         $this->status = $wins->status;
         $this->remark = $wins->remark;
     }

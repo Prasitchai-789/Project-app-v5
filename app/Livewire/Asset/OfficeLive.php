@@ -22,7 +22,8 @@ class OfficeLive extends Component
     public $status = 1;
     public $remark;
     public $currentPath;
-
+    public $filter;
+    public $page = 9;
 
     public bool $isLoading = false;
 
@@ -40,6 +41,18 @@ class OfficeLive extends Component
         $this->resetInputFields();
         $this->showModal = false;
     }
+
+    public function toggleFilter()
+    {
+        $this->filter = !$this->filter;
+
+        if ($this->filter) {
+            $this->page = 10;
+        } else {
+            $this->page = 9;
+        }
+    }
+
 
     protected $rules = [
         'version' => 'required|string|max:255',
@@ -63,7 +76,7 @@ class OfficeLive extends Component
 
     public function render()
     {
-        $offices = Office::orderby('id', 'desc')->paginate(10);
+        $offices = Office::orderby('id', 'desc')->paginate($this->page);
         return view('livewire.asset.office-live', [
             'offices' => $offices,
             'currentPath' => $this->currentPath,
@@ -84,6 +97,7 @@ class OfficeLive extends Component
                     'remark' => 'nullable',
                 ]
             );
+
             Office::create($validatedData);
 
             $this->dispatch(
@@ -94,7 +108,9 @@ class OfficeLive extends Component
                 showConfirmButton: false,
                 timer: 1500
             );
+
             $this->closeModal();
+
         } catch (\Throwable $th) {
             $this->dispatch(
                 'alert',
@@ -120,13 +136,14 @@ class OfficeLive extends Component
     public function confirmEdit($id)
     {
         $this->edit = 1;
+        $this->showModal = true;
         $this->updateId = $id;
         $this->resetInputFields();
         $office = Office::find($id);
         $this->version = $office->version;
         $this->licensed = $office->licensed;
         $this->type = $office->type;
-        $this->buy = $office->buy;
+        $this->buy = $office->buy ? \Carbon\Carbon::parse($office->buy)->format('Y-m-d') : null;
         $this->status = $office->status;
         $this->remark = $office->remark;
     }
@@ -175,7 +192,7 @@ class OfficeLive extends Component
 
         if ($office) {
             $this->dispatch(
-                'alertconfirmDelete',
+                'alertConfirmDelete',
                 [
                     'deleteId' => $this->deleteId,
                     'code' => 'prasit',
