@@ -3,6 +3,7 @@
 namespace App\Livewire\Asset;
 
 use Livewire\Component;
+use Illuminate\Support\Str;
 use App\Models\Asset\Office;
 use App\Models\HRE\Employee;
 use Livewire\WithPagination;
@@ -280,7 +281,12 @@ class ComputerLive extends Component
                 if ($oldPhoto && Storage::disk('public')->exists($oldPhoto)) {
                     Storage::disk('public')->delete($oldPhoto);
                 }
-                $fileName =  $this->photo->getClientOriginalName();
+                // Generate filename with timestamp
+                $originalName = pathinfo($this->photo->getClientOriginalName(), PATHINFO_FILENAME);
+                $extension = $this->photo->getClientOriginalExtension();
+                $timestamp = now()->format('Ymd_His');
+                $fileName = Str::slug($originalName) . '_' . $timestamp . '.' . $extension;
+
                 $filePath = $this->photo->storeAs('Image_computer', $fileName, 'public');
                 $validatedData['photo'] = $filePath;
             } else {
