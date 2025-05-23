@@ -118,7 +118,7 @@
                     <div class="w-full max-w-[600px] p-2">
                         <div class="relative w-full h-0 pb-[50%] rounded-lg">
                             <!-- Aspect ratio 4:3 - adjust as needed -->
-                            <img src="{{ $computer->photo ? asset('storage/' . $computer->photo) : asset('images/user/picture.png') }}"
+                            <img src="{{ $computer->photo ? asset('storage/' . $computer->photo) : asset('images/isp-touch-icon.png') }}"
                                 alt="Computer image" class="absolute inset-0 object-contain w-full h-full p-1 bg-white">
                             <div class="absolute inset-0 bg-gradient-to-t from-white to-transparent opacity-20">
                             </div>
