@@ -15,8 +15,10 @@
         <button type="button"
             class="w-full px-3 py-2 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-green-700 to-green-800 hover:bg-green-600 md:w-auto"
             wire:click="toggleFilter">
-            <i class="ph ph-squares-four {{ $filter ? '' : 'hidden' }}" style="font-size: 22px; vertical-align: middle;"></i>
-            <i class="ph ph-list-dashes {{ $filter ? 'hidden' : '' }}" style="font-size: 22px; vertical-align: middle;"></i>
+            <i class="ph ph-squares-four {{ $filter ? '' : 'hidden' }}"
+                style="font-size: 22px; vertical-align: middle;"></i>
+            <i class="ph ph-list-dashes {{ $filter ? 'hidden' : '' }}"
+                style="font-size: 22px; vertical-align: middle;"></i>
         </button>
     </div>
     <div class="card {{ $filter ? '' : 'hidden' }}">
@@ -124,7 +126,14 @@
                     </div>
 
                     <div class="bg-primary/20 rounded-lg-b card-body">
-                        <h4 class="text-xl font-semibold font-anuphan text-start">{{ $computer->code_com }}</h4>
+                        <div class="flex items-center justify-between py-1">
+                            <h4 class="text-xl font-semibold font-anuphan text-start">{{ $computer->code_com }}</h4>
+                            <a href="javascript:void(0)" wire:click='confirmEdit({{ $computer->id }})'>
+                                <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
+                                    style="font-size: 16px; vertical-align: middle;"></i>
+                            </a>
+                        </div>
+
 
                         <div class="flex items-center gap-2">
                             <i class="text-blue-500 ph ph-cpu"></i>
@@ -145,7 +154,7 @@
                             <a href="{{ route('computer.view', ['comId' => $computer->id]) }}">
                                 <i class="me-1 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
                                     style="font-size: 16px; vertical-align: middle;"></i>
-                                    <span class="">รายละเอียด</span>
+                                <span class="">รายละเอียด</span>
                             </a>
 
                         </div>
