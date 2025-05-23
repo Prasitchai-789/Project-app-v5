@@ -91,8 +91,13 @@
 
                     @foreach ($cards as $card)
                     <div class="shadow-md card font-anuphan">
-                        <img class=" h-[180px] rounded-t object-cover object-center"
-                            src="{{ asset('storage/' . $card->image_aid) }}" alt="รูปภาพ" class="w-32 h-auto rounded" />
+                        @if($card->image_aid)
+                        <img src="{{ asset('storage/' . $card->image_aid) }}" alt="รูปภาพ"
+                            class="object-cover w-full h-48">
+                        @else
+                        <img src="{{ asset('images/isp/PHOTO_Logos.jpg') }}" alt="รูปภาพ"
+                            class="object-cover w-full h-48">
+                        @endif
 
                         <div class="card-body">
                             <h3 class="font-bold text-blue-800 truncate text-md">{{ $card->title_aid }}</h3>
@@ -210,8 +215,11 @@
             <div class="grid grid-cols-1 gap-4 mt-4">
                 @foreach ($cards as $card)
                 <div class="overflow-hidden bg-white rounded-lg shadow-md">
+                    @if($card->image_aid)
                     <img src="{{ asset('storage/' . $card->image_aid) }}" alt="รูปภาพ" class="object-cover w-full h-48">
-
+                    @else
+                    <img src="{{ asset('images/isp/PHOTO_Logos.jpg') }}" alt="รูปภาพ" class="object-cover w-full h-48">
+                    @endif
                     <div class="p-3">
                         <h3 class="font-bold text-blue-800 text-md">{{ $card->title_aid }}</h3>
                         <p class="mt-1 text-sm text-gray-500 line-clamp-2">
