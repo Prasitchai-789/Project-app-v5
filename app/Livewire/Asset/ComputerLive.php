@@ -90,7 +90,7 @@ class ComputerLive extends Component
     }
     public function render()
     {
-        $computers = Computer::orderBy('id', 'desc')->paginate($this->page);
+        $computers = Computer::orderBy('code_com', 'desc')->paginate($this->page);
         $windows = Windows::orderBy('id', 'desc')->get();
         $offices = Office::orderBy('id', 'desc')->get();
         $users = Employee::orderBy('EmpName', 'asc')->get();

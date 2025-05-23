@@ -400,7 +400,7 @@ class EmployeeLive extends Component
     }
     public function saveEmployee()
     {
-        // try {
+        try {
         $validatedData = $this->validate(
             [
                 'EmpCode' => 'required',
@@ -435,8 +435,6 @@ class EmployeeLive extends Component
             ]
         );
 
-        // $lastEmpID = Employee::max('EmpID');
-        // $validatedData['EmpID'] = $lastEmpID ? $lastEmpID + 1 : 1001; // ถ้ายังไม่มีข้อมูลเริ่มที่ 1001
         if ($this->Image) {
             if ($this->Image instanceof \Illuminate\Http\UploadedFile) {
                 // ดึงชื่อไฟล์และส่วนขยาย
@@ -469,16 +467,17 @@ class EmployeeLive extends Component
         );
 
         $this->closeModal();
-        // } catch (\Throwable $th) {
-        //     $this->dispatch(
-        //         'alert',
-        //         position: "center",
-        //         icon: "error",
-        //         title: "เกิดข้อผิดพลาด",
-        //         showConfirmButton: false,
-        //         timer: 1600
-        //     );
-        // }
+        }  catch (\Exception $e) {
+            dd($e);
+            $this->dispatch(
+                'alert',
+                position: "center",
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                showConfirmButton: false,
+                timer: 1600
+            );
+        }
     }
 
 
@@ -569,6 +568,7 @@ class EmployeeLive extends Component
                 'Status' => 'boolean',
             ]
         );
+
         $employee = Employee::findOrFail($this->updateId);
 
         // $validatedData['Image'] = $this->Image;
