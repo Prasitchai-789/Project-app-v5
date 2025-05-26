@@ -2,6 +2,7 @@
 
 namespace App\Livewire\RPO;
 
+use DateTime;
 use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\WIN\POInvHD;
@@ -183,34 +184,34 @@ class ReportPOInvLive extends Component
                 ->orderBy('DocuDate', 'desc')
                 ->get();
 
-                $poDetails = $poData->flatMap(fn($item) => $item->poDT);
+            $poDetails = $poData->flatMap(fn($item) => $item->poDT);
 
-                // คำนวณค่ารวม
-                $totalPalm = $poDetails->sum('GoodStockQty');
-                $totalAmnt = $poDetails->sum('GoodAmnt') / 1000000;
-                $avgPrice = ($totalPalm > 0) ? ($totalAmnt * 1000000 / $totalPalm) : 0;
+            // คำนวณค่ารวม
+            $totalPalm = $poDetails->sum('GoodStockQty');
+            $totalAmnt = $poDetails->sum('GoodAmnt') / 1000000;
+            $avgPrice = ($totalPalm > 0) ? ($totalAmnt * 1000000 / $totalPalm) : 0;
 
-                // คำนวณเฉพาะ VendorGroupID = 1001
-                $sumRam = $poData
-                    ->filter(fn($item) => (string) $item->vendor?->VendorGroupID === '1001')
-                    ->flatMap(fn($item) => collect($item->poDT ?? []))
-                    ->sum('GoodStockQty');
+            // คำนวณเฉพาะ VendorGroupID = 1001
+            $sumRam = $poData
+                ->filter(fn($item) => (string) $item->vendor?->VendorGroupID === '1001')
+                ->flatMap(fn($item) => collect($item->poDT ?? []))
+                ->sum('GoodStockQty');
 
-                $this->dailyStats[] = [
-                    'date' => $date,
-                    'totalPalm' => $totalPalm,
-                    'totalAmnt' => $totalAmnt,
-                    'avgPrice' => $avgPrice,
-                    'sumRam' => $sumRam,
-                ];
+            $this->dailyStats[] = [
+                'date' => $date,
+                'totalPalm' => $totalPalm,
+                'totalAmnt' => $totalAmnt,
+                'avgPrice' => $avgPrice,
+                'sumRam' => $sumRam,
+            ];
         }
 
         $sumVendors = WebappPOInv::selectRaw('VendorCode, SUM(GoodNet) as totalGoodNet, AVG(Price2) as avgPrice')
-        ->whereBetween('DocuDate', [$startOfYear, $endOfYear])
-        ->groupBy('VendorCode')
-        ->orderByDesc('totalGoodNet') // เรียงจาก GoodNet มากไปน้อย
-        ->limit(10)
-        ->get();
+            ->whereBetween('DocuDate', [$startOfYear, $endOfYear])
+            ->groupBy('VendorCode')
+            ->orderByDesc('totalGoodNet') // เรียงจาก GoodNet มากไปน้อย
+            ->limit(10)
+            ->get();
         //----------------------
 
         // คำนวณค่าที่ต้องการ
@@ -347,6 +348,74 @@ class ReportPOInvLive extends Component
         $this->categoriesGD = $dailyGoodNet->pluck('day')->toArray();
         $this->dataSeriesGD = $dailyGoodNet->pluck('total_goodnet')->toArray();
 
+        // $venders = EMVendor::select('VendorCode', 'VendorName')
+        //     ->orderBy('VendorName', 'asc')
+        //     ->distinct() // ป้องกันค่าซ้ำ
+        //     ->get();
+
+        // 1. ดึงข้อมูล Vendor ในจังหวัดที่ต้องการ
+    //     $vendors = EMVendor::select('VendorCode', 'VendorName', 'Province')
+    //         ->where(function ($query) {
+    //             $query->where('Province', 'LIKE', '%นครราชสีมา%')
+    //                 ->orWhere('Province', 'LIKE', '%บุรีรัมย์%')
+    //                 ->orWhere('Province', 'LIKE', '%สุรินทร์%')
+    //                 ->orWhere('Province', 'LIKE', '%ศรีสะเกษ%')
+    //                 ->orWhere('Province', 'LIKE', '%อุบลราชธานี%')
+    //                 ->orWhere('Province', 'LIKE', '%อำนาจเจริญ%');
+    //         })
+    //         ->orderBy('VendorName', 'asc')
+    //         ->distinct()
+    //         ->get();
+
+    //     // 2. ดึงข้อมูลยอดขายปี 2024
+    //     $sumVendors = WebappPOInv::selectRaw('
+    //     VendorCode,
+    //     YEAR(DocuDate) as year,
+    //     MONTH(DocuDate) as month,
+    //     DAY(DocuDate) as day,
+    //     SUM(GoodNet) as total_goodnet
+    // ')
+    //         ->whereYear('DocuDate', 2025) // ปี 2024
+    //         ->whereIn('VendorCode', $vendors->pluck('VendorCode')) // เฉพาะ Vendor ที่เลือก
+    //         ->groupByRaw('VendorCode, YEAR(DocuDate), MONTH(DocuDate), DAY(DocuDate)')
+    //         ->orderByRaw('YEAR(DocuDate) ASC, MONTH(DocuDate) ASC, DAY(DocuDate) ASC')
+    //         ->get();
+    //     // 3. จัดกลุ่มข้อมูลสรุปผล
+    //     $reportData = [];
+
+    //     // จัดกลุ่ม Vendor ตามจังหวัด
+    //     $provinceGroups = $vendors->groupBy(function ($vendor) {
+    //         if (str_contains($vendor->Province, 'นครราชสีมา')) return 'นครราชสีมา';
+    //         if (str_contains($vendor->Province, 'บุรีรัมย์')) return 'บุรีรัมย์';
+    //         if (str_contains($vendor->Province, 'สุรินทร์')) return 'สุรินทร์';
+    //         if (str_contains($vendor->Province, 'ศรีสะเกษ')) return 'ศรีสะเกษ';
+    //         if (str_contains($vendor->Province, 'อุบลราชธานี')) return 'อุบลราชธานี';
+    //         if (str_contains($vendor->Province, 'อำนาจเจริญ')) return 'อำนาจเจริญ';
+    //         return 'อื่นๆ';
+    //     });
+
+    //     // สรุปผลตามจังหวัด
+    //     foreach ($provinceGroups as $province => $vendorGroup) {
+    //         $vendorCodes = $vendorGroup->pluck('VendorCode');
+
+    //         $provincePurchase = $sumVendors->whereIn('VendorCode', $vendorCodes);
+
+    //         $reportData[$province] = [
+    //             'vendor_count' => $vendorGroup->count(),
+    //             'total_Purchase' => $provincePurchase->sum('total_goodnet'),
+    //             'monthly_Purchase' => $provincePurchase->groupBy('month')->map->sum('total_goodnet'),
+    //             'vendors' => $vendorGroup->map(function ($vendor) use ($sumVendors) {
+    //                 $vendorPurchase = $sumVendors->where('VendorCode', $vendor->VendorCode);
+    //                 return [
+    //                     'code' => $vendor->VendorCode,
+    //                     'name' => $vendor->VendorName,
+    //                     'total_Purchase' => $vendorPurchase->sum('total_goodnet'),
+    //                     'daily_Purchase' => $vendorPurchase->groupBy('day')->map->sum('total_goodnet')
+    //                 ];
+    //             })
+    //         ];
+    //     }
+
         return view('livewire.rpo.report-POInv-live', [
             'webappPOInvs' => $webappPOInvs,
             'POInvDTCars' => $POInvDTCars,
@@ -355,6 +424,8 @@ class ReportPOInvLive extends Component
             'sumVendors' => $sumVendors,
             'formattedDates' => $formattedDates,
             'avgPrices' => $avgPrices,
+            // 'reportData' => $reportData,
+
         ]);
     }
 
@@ -375,7 +446,7 @@ class ReportPOInvLive extends Component
 
                 return [
                     'รหัสบิล' => $POInv->BillID,
-                    'วันที่' => $POInv->DocuDate,
+                    'วันที่' => $POInv->DocuDate ? (new DateTime($POInv->DocuDate))->format('d-m-Y') : null,
                     'ประเภทรถ' => $POInv->TypeCarID,
                     'ทะเบียนรถ' => $POInv->VendorCarID,
                     'น้ำหนักขาเข้า' => $POInv->GoodIB,
@@ -396,6 +467,11 @@ class ReportPOInvLive extends Component
                         optional($POInv->empVendor)->ContProvince,
                         optional($POInv->empVendor)->ContPostCode,
                     ])->filter()->implode(' '),
+                    'บ้านเลขที่' => $POInv->empVendor->ContAddr1 ?? '',
+                    'ตำบล' => $POInv->empVendor->ContDistrict ?? '',
+                    'อำเภอ' => $POInv->empVendor->ContAmphur ?? '',
+                    'จังหวัด' => $POInv->empVendor->ContProvince ?? '',
+                    'รหัสไปรษณีย์' => $POInv->empVendor->ContPostCode ?? '',
 
                 ];
             });

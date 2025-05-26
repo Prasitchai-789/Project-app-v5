@@ -8,7 +8,8 @@
                 <label for="selectedDate"
                     class="items-center inline-block text-sm font-medium text-default-800 me-2 font-anuphan">เลือกวันที่</label>
                 <div class="md:col-span-3">
-                    <input class="font-semibold text-blue-900 rounded-lg form-input focus:ring-blue-500 focus:border-blue-500"
+                    <input
+                        class="font-semibold text-blue-900 rounded-lg form-input focus:ring-blue-500 focus:border-blue-500"
                         type="date" id="selectedDate" wire:model="selectedDate" wire:change="setDate">
                 </div>
             </div>
@@ -20,7 +21,8 @@
                     {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('d F Y') }}
                 </span>
             </h5>
-            <button wire:click='openModal' class="px-4 py-2 text-sm font-bold text-white transition bg-green-500 rounded-lg hover:bg-green-600 hover:shadow-lg hover:scale-105 font-anuphan">
+            <button wire:click='openModal'
+                class="px-4 py-2 text-sm font-bold text-white transition bg-green-500 rounded-lg hover:bg-green-600 hover:shadow-lg hover:scale-105 font-anuphan">
                 <span>📥 Export Excel</span>
             </button>
 
@@ -32,7 +34,8 @@
             <div class="card-body">
                 <div class="mb-4">
                     <span
-                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Wins of Daily</span>
+                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Wins
+                        of Daily</span>
                     <h5 class="truncate card-title font-prompt">ราคาเฉลี่ย</h5>
                 </div>
 
@@ -42,11 +45,10 @@
                     </h2>
                     <span class="flex items-center">
                         <span class="text-sm text-default-400">{{ number_format($progressMaxPrice2, 0) }}%</span>
-                        @if ($progressMaxPrice2 < $avgPrice2)
-                        <i class="fa-solid fa-arrow-down text-success ms-2"></i>
-                        @else
-                        <i class="fa-solid fa-arrow-up text-danger ms-2"></i>
-                        @endif
+                        @if ($progressMaxPrice2 < $avgPrice2) <i class="fa-solid fa-arrow-down text-success ms-2"></i>
+                            @else
+                            <i class="fa-solid fa-arrow-up text-danger ms-2"></i>
+                            @endif
                     </span>
                 </div>
 
@@ -64,7 +66,8 @@
             <div class="card-body">
                 <div class="mb-4">
                     <span
-                    class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Wins of Daily</span>
+                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Wins
+                        of Daily</span>
                     <h5 class="truncate card-title font-prompt">เกษตรกร</h5>
                 </div>
 
@@ -96,7 +99,8 @@
             <div class="card-body">
                 <div class="mb-4">
                     <span
-                    class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Wins of Daily</span>
+                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Wins
+                        of Daily</span>
                     <h5 class="truncate card-title font-prompt">ลานเท</h5>
                 </div>
 
@@ -128,7 +132,8 @@
             <div class="card-body">
                 <div class="mb-4">
                     <span
-                    class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Wins of Daily</span>
+                        class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-success bg-success/20 float-end">Wins
+                        of Daily</span>
                     <h5 class="truncate card-title font-prompt">ปริมาณผลปาล์ม</h5>
                 </div>
 
@@ -159,17 +164,21 @@
     <div class="overflow-auto card">
         <div class="grid grid-cols-1 gap-5 mb-5 md:grid-cols-2 xl:grid-cols-3">
             <div class="mx-4 mt-4">
-                <h1 class="text-xl font-bold text-center font-anuphan text-default-700">การรับซื้อผลปาล์มประจำเดือน <span class="text-blue-500">
-                    {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('F Y') }}
-                </span></h1>
+                <h1 class="text-xl font-bold text-center font-anuphan text-default-700">การรับซื้อผลปาล์มประจำเดือน
+                    <span class="text-blue-500">
+                        {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('F Y') }}
+                    </span></h1>
                 <div class="mt-4 mb-4 shadow-md card border-left-blue">
                     <div class="card-body">
                         <div class="mb-4">
-                            <span class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-blue-500 bg-primary/20 float-end">Wins Of Month</span>
+                            <span
+                                class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-blue-500 bg-primary/20 float-end">Wins
+                                Of Month</span>
                             <h5 class="truncate card-title font-prompt">ยอดรวมผลปาล์มทั้งเดือน</h5>
                         </div>
                         <div class="flex items-center justify-end mb-4">
-                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalPalmOfMonth, 0, '.', ',') }}
+                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalPalmOfMonth, 0, '.',
+                                ',') }}
                                 <span class="text-sm font-anuphan"> kg.</span>
                             </h2>
                         </div>
@@ -179,11 +188,14 @@
                 <div class="mb-4 shadow-md card border-left-green">
                     <div class="card-body">
                         <div class="mb-4">
-                            <span class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-blue-500 bg-primary/20 float-end">Wins Of Month</span>
+                            <span
+                                class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-blue-500 bg-primary/20 float-end">Wins
+                                Of Month</span>
                             <h5 class="truncate card-title font-prompt">ยอดเงินทั้งเดือน</h5>
                         </div>
                         <div class="flex items-center justify-end mb-4">
-                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalAmnt2OfMonth, 3, '.', ',') }}
+                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalAmnt2OfMonth, 3, '.',
+                                ',') }}
                                 <span class="text-sm font-anuphan"> MB</span>
                             </h2>
                         </div>
@@ -193,11 +205,14 @@
                 <div class="mb-4 shadow-md card border-left-red">
                     <div class="card-body">
                         <div class="mb-4">
-                            <span class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-blue-500 bg-primary/20 float-end">Wins Of Month</span>
+                            <span
+                                class="px-1 py-0.5 text-[10px]/[1.25] font-semibold rounded text-blue-500 bg-primary/20 float-end">Wins
+                                Of Month</span>
                             <h5 class="truncate card-title font-prompt">ราคาเฉลี่ย / เดือน</h5>
                         </div>
                         <div class="flex items-center justify-end mb-4">
-                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($avgPriceOfMonth, 2, '.', ',') }}
+                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($avgPriceOfMonth, 2, '.',
+                                ',') }}
                                 <span class="text-sm font-anuphan"> บาท/kg.</span>
                             </h2>
                         </div>
@@ -210,8 +225,9 @@
                     <div class="overflow-x-auto">
                         <div class="inline-block min-w-full align-middle">
                             <div class="overflow-hidden">
-                                <h1 class="text-xl font-bold text-center font-anuphan text-default-700">กราฟแสดงราคาเฉลี่ย <span class="text-blue-500">ย้อนหลัง 7 วัน
-                                </span></h1>
+                                <h1 class="text-xl font-bold text-center font-anuphan text-default-700">
+                                    กราฟแสดงราคาเฉลี่ย <span class="text-blue-500">ย้อนหลัง 7 วัน
+                                    </span></h1>
                                 <div id="report-purchase" class="apex-charts" dir="ltr"></div>
                             </div>
                         </div>
@@ -242,14 +258,18 @@
                 <div class="mb-4 shadow-md card border-left-blue">
                     <div class="card-body">
                         <div class="mb-4">
-                            <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-red-500 bg-red-200 float-end">Wins Of Year</span>
-                            <h5 class="truncate card-title font-prompt">ยอดรวมการรับซื้อผลปาล์มทั้งปี  <span class="text-blue-500">
-                        {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat(' Y') }}
-                    </span></h5>
+                            <span
+                                class="px-1 py-0.5 text-[10px] font-semibold rounded text-red-500 bg-red-200 float-end">Wins
+                                Of Year</span>
+                            <h5 class="truncate card-title font-prompt">ยอดรวมการรับซื้อผลปาล์มทั้งปี <span
+                                    class="text-blue-500">
+                                    {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat(' Y') }}
+                                </span></h5>
 
                         </div>
                         <div class="flex items-center justify-end mb-4">
-                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalPalmOfYear, 0, '.', ',') }}
+                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalPalmOfYear, 0, '.',
+                                ',') }}
                                 <span class="text-sm font-anuphan"> kg.</span>
                             </h2>
                         </div>
@@ -259,13 +279,16 @@
                 <div class="mb-4 shadow-md card border-left-green">
                     <div class="card-body">
                         <div class="mb-4">
-                            <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-red-500 bg-red-200 float-end">Wins Of Year</span>
-                            <h5 class="truncate card-title font-prompt">ยอดเงินรวมทั้งปี  <span class="text-blue-500">
-                        {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat(' Y') }}
-                    </span></h5>
+                            <span
+                                class="px-1 py-0.5 text-[10px] font-semibold rounded text-red-500 bg-red-200 float-end">Wins
+                                Of Year</span>
+                            <h5 class="truncate card-title font-prompt">ยอดเงินรวมทั้งปี <span class="text-blue-500">
+                                    {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat(' Y') }}
+                                </span></h5>
                         </div>
                         <div class="flex items-center justify-end mb-4">
-                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalAmnt2OfYear, 3, '.', ',') }}
+                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($totalAmnt2OfYear, 3, '.',
+                                ',') }}
                                 <span class="text-sm font-anuphan"> MB</span>
                             </h2>
                         </div>
@@ -275,11 +298,14 @@
                 <div class="mb-4 shadow-md card border-left-red">
                     <div class="card-body">
                         <div class="mb-4">
-                            <span class="px-1 py-0.5 text-[10px] font-semibold rounded text-red-500 bg-red-200 float-end">Wins Of Year</span>
+                            <span
+                                class="px-1 py-0.5 text-[10px] font-semibold rounded text-red-500 bg-red-200 float-end">Wins
+                                Of Year</span>
                             <h5 class="truncate card-title font-prompt">ราคาเฉลี่ยทั้งปี</h5>
                         </div>
                         <div class="flex items-center justify-end mb-4">
-                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($AvgPriceYear, 2, '.', ',') }}
+                            <h2 class="text-3xl font-bold text-default-800">{{ number_format($AvgPriceYear, 2, '.', ',')
+                                }}
                                 <span class="text-sm font-anuphan"> บาท/kg.</span>
                             </h2>
                         </div>
@@ -303,21 +329,23 @@
                                     <tbody class="divide-y divide-default-200">
                                         @foreach ($sumVendors as $vendor)
                                         <tr class="text-xl font-anuphan">
-                                            <td class="px-6 py-2 text-sm font-medium whitespace-nowrap text-default-800">
+                                            <td
+                                                class="px-6 py-2 text-sm font-medium whitespace-nowrap text-default-800">
                                                 {{ $vendor->empVendor->VendorName ?? '' }}
                                             </td>
                                             <td class="px-6 py-2 text-sm font-bold whitespace-nowrap text-default-800">
                                                 {{ number_format($vendor->totalGoodNet, 2) }}
                                             </td>
                                             @if ($AvgPrice < $vendor->avgPrice)
-                                            <td class="px-6 py-2 text-sm font-bold text-red-500 whitespace-nowrap">
-                                                {{ number_format($vendor->avgPrice, 2) }}
-                                            </td>
-                                            @else
-                                            <td class="px-6 py-2 text-sm font-bold text-default-800 whitespace-nowrap">
-                                                {{ number_format($vendor->avgPrice, 2) }}
-                                            </td>
-                                            @endif
+                                                <td class="px-6 py-2 text-sm font-bold text-red-500 whitespace-nowrap">
+                                                    {{ number_format($vendor->avgPrice, 2) }}
+                                                </td>
+                                                @else
+                                                <td
+                                                    class="px-6 py-2 text-sm font-bold text-default-800 whitespace-nowrap">
+                                                    {{ number_format($vendor->avgPrice, 2) }}
+                                                </td>
+                                                @endif
                                         </tr>
                                         @endforeach
                                     </tbody>
@@ -331,9 +359,10 @@
     </div>
 
     <div class="mt-2 overflow-auto card">
-        <h1 class="mt-4 text-xl font-bold text-center font-anuphan text-default-700">กราฟแสดงปริมาณการรับซื้อผลปาล์มประจำเดือน <span class="text-blue-500">
-            {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('F Y') }}
-        </span> (ตัน)</h1>
+        <h1 class="mt-4 text-xl font-bold text-center font-anuphan text-default-700">
+            กราฟแสดงปริมาณการรับซื้อผลปาล์มประจำเดือน <span class="text-blue-500">
+                {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('F Y') }}
+            </span> (ตัน)</h1>
         <div id="graph-palm-date" class="m-2 mt-4 apex-charts" dir="ltr"></div>
     </div>
 
