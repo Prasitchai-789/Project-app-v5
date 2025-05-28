@@ -579,6 +579,14 @@
                     <div id="sidenavLevel"
                         class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300">
                         <ul class="mt-1 space-y-1">
+                            @can('view IT')
+                             <li class="menu-item">
+                                <a href="{{ route('asset.information') }}"
+                                    class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
+                                    <i class="menu-dot"></i>
+                                    <span class="menu-text">ทรัพย์สินสารสนเทศ</span>
+                                </a>
+                            </li>
                             <li class="menu-item">
                                 <a href="{{ route('computer') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
@@ -586,7 +594,7 @@
                                     <span class="menu-text">คอมพิวเตอร์</span>
                                 </a>
                             </li>
-                            @can('view IT')
+
                             <li class="menu-item">
                                 <a href="{{ route('windows') }}"
                                     class="flex items-center gap-x-3.5 rounded-md px-3 py-1.5 text-sm font-medium text-default-100 transition-all hover:bg-default-100/5">
