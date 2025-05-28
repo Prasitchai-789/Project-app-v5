@@ -7,8 +7,8 @@
     <div class="page-header">
         <div class="p-5 bg-white rounded-lg shadow-lg">
             <!-- Start Create Modal -->
-
             <div class="flex justify-center p-2 bg-white md:justify-end">
+
                 <div class="flex flex-col items-center w-full max-w-4xl gap-2 md:flex-row md:justify-end">
                     <!-- วันที่เริ่มต้น -->
                     <div class="flex flex-col items-center w-full gap-2 md:flex-row md:w-auto font-anuphan">
@@ -22,7 +22,7 @@
                 <div class="flex items-center justify-end gap-2 lg:gap-5">
                     <h4 class="text-xl font-semibold"></h4>
                     <button type="button"
-                        class="w-full px-6 py-2 font-semibold text-white transition duration-200 ease-in-out bg-blue-500 rounded-lg shadow-md hover:bg-blue-600 md:w-auto"
+                        class="w-full px-6 py-2.5 font-semibold text-white transition duration-200 ease-in-out bg-blue-500 rounded-lg shadow-md hover:bg-blue-600 md:w-auto"
                         wire:click=openModal @click="show = true">
                         CREATE
                     </button>
@@ -91,7 +91,7 @@
                         </tbody>
                     </table>
                     <div class="p-3">
-                        {{ $stocks->links() }}
+                        {{ $stocks->links('vendor.livewire.custom-pagination') ?? '' }}
                     </div>
                 </div>
             </div>
@@ -210,11 +210,11 @@
                 </div>
                 <div class="grid grid-cols-1 gap-4 p-4 mb-0 md:grid-cols-1 font-anuphan">
                     <div class="">
-                        <label for="detail"
-                            class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                        <label for="detail" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
                             รายละเอียด
                         </label>
-                        <textarea wire:model="detail" id="detail" rows="3" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                        <textarea wire:model="detail" id="detail" rows="3"
+                            class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
                         @error('detail') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
@@ -345,11 +345,11 @@
 
                 <div class="grid grid-cols-1 gap-4 p-4 mb-0 md:grid-cols-1 font-anuphan">
                     <div class="">
-                        <label for="detail"
-                            class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                        <label for="detail" class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
                             รายละเอียด
                         </label>
-                        <textarea wire:model="detail" id="detail" rows="3" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                        <textarea wire:model="detail" id="detail" rows="3"
+                            class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
                         @error('detail') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>

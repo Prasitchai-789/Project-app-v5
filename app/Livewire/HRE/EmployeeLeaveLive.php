@@ -7,6 +7,7 @@ use Livewire\Component;
 use App\Models\HRE\Employee;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
+use App\Models\WIN\WebappDept;
 use App\Models\HRE\LeaveRequest;
 
 class EmployeeLeaveLive extends Component
@@ -21,6 +22,7 @@ class EmployeeLeaveLive extends Component
     public $currentStep = 1;
     public $activeTab = 'working';
     public $CompanySelect = '';
+     public $DeptSelect = 'all';
     public $EmpID = '';
 
     public function sortBy($field)
@@ -42,6 +44,10 @@ class EmployeeLeaveLive extends Component
         $this->activeTab = 'working'; // ตั้งค่าเริ่มต้นให้แสดงแท็บ "working"
         $this->CompanySelect = session('CompanySelect', 'ISP'); // กำหนดค่าเริ่มต้นให้กับ CompanySelect
     }
+    public function changeDept()
+    {
+        $this->resetPage();
+    }
     public function render()
     {
         Carbon::setLocale('th');
@@ -51,6 +57,7 @@ class EmployeeLeaveLive extends Component
             ->when($this->CompanySelect, function ($query) {
                 return $query->where('Company', $this->CompanySelect);
             })
+            ->when($this->DeptSelect && $this->DeptSelect !== 'all', fn($q) => $q->where('DeptID', $this->DeptSelect))
             ->when($this->activeTab === 'working', function ($query) {
                 return $query->where('Status', 1);
             })
@@ -80,11 +87,15 @@ class EmployeeLeaveLive extends Component
             $employee->leave_summary = $this->getLeaveSummary($employee->EmpID, $year);
             return $employee;
         });
+
+        $depts = WebappDept::orderBy('DeptID')->get();
+
         return view('livewire.hre.employee-leave-live', [
             'employees' => $employees,
             'workingCount' => $workingCount,
             'resignedCount' => $resignedCount,
             'totalCount' => $totalCount,
+            'depts' => $depts,
             'leaveTypes' => [
                 1009 => 'กิจส่วนตัว',
                 1008 => 'พักร้อน',

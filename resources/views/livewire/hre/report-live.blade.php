@@ -94,7 +94,7 @@
                         </tbody>
                     </table>
                     <div class="p-3">
-                        {{ $stocks->links() }}
+                        {{ $stocks->links('vendor.livewire.custom-pagination') ?? '' }}
                     </div>
                 </div>
             </div>

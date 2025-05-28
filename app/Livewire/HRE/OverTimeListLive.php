@@ -56,9 +56,7 @@ class OverTimeListLive extends Component
     }
     public function changeCompany()
     {
-
         $this->resetPage();
-        // $this->isLoading = false;
     }
     public function render()
     {

@@ -338,6 +338,12 @@
                                         บ้านพักข้างนอก</option>
                                     <option value="อาคารกู้ภัย">อาคารกู้ภัย
                                     </option>
+                                    <option value="อาคารมั่นสกลฯ">อาคารมั่นสกลฯ
+                                    </option>
+                                    <option value="บ่อบำบัด">บ่อบำบัด
+                                    </option>
+                                    <option value="บ้านสวน">บ้านสวน
+                                    </option>
                                 </select>
                             </div>
                         </div>
@@ -717,7 +723,7 @@
         </button>
     </div>
 
-    
+
 
 
 </div>

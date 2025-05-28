@@ -8,12 +8,12 @@
     @endif
     <div class="flex items-center gap-2 mb-2 md:justify-end">
         <button type="button"
-            class="w-full px-6 py-2.5 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-blue-700 to-blue-800 hover:bg-blue-600 md:w-auto"
+            class="w-full px-6 py-2.5 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-blue-700 to-blue-800 hover:bg-blue-600 md:w-auto hover:scale-105"
             wire:click="openModal" @click="show = true">
             CREATE
         </button>
         <button type="button"
-            class="w-full px-3 py-2 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-green-700 to-green-800 hover:bg-green-600 md:w-auto"
+            class="w-full px-3 py-2 font-semibold text-white transition duration-200 ease-in-out rounded-lg shadow-md bg-gradient-to-r from-green-700 to-green-800 hover:bg-green-600 md:w-auto hover:scale-105"
             wire:click="toggleFilter">
             <i class="ph ph-squares-four {{ $filter ? '' : 'hidden' }}"
                 style="font-size: 22px; vertical-align: middle;"></i>

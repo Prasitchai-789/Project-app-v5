@@ -20,7 +20,7 @@ class AssetController extends Controller
         return view('asset.windows-index');
     }
     public function office() {
-        return view('asset.office-index');
+
     }
 
     public function assetView($assetId)
@@ -35,5 +35,15 @@ class AssetController extends Controller
         session(['comId' => $comId]);
         return view('asset.computer-view-index',[
         ]);
+    }
+
+    public function assetInformation()
+    {
+        return view('asset.asset-information-index');
+    }
+
+    public function assetInformationTable()
+    {
+        return view('asset.asset-information-table-index');
     }
 }

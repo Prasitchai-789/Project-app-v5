@@ -211,6 +211,8 @@ Route::group(['middleware' => ['auth', 'role:developer|admin|admin-QAC|user-QAC'
 //-------- Asset ------//
 Route::group(['middleware' => ['auth', 'role:developer|admin']], function () {
     Route::get('/asset', [AssetController::class, 'asset'])->name('asset');
+    Route::get('/asset/information/', [AssetController::class, 'assetInformation'])->name('asset.information');
+    Route::get('/asset/information/table', [AssetController::class, 'assetInformationTable'])->name('asset.information.table');
     Route::get('/computer', [AssetController::class, 'computer'])->name('computer');
     Route::get('/windows', [AssetController::class, 'windows'])->name('windows');
     Route::get('/office', [AssetController::class, 'office'])->name('office');

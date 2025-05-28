@@ -29,7 +29,7 @@ class MaterialLive extends Component
     public $material_unit;
     public $product_type;
     public $material_min;
-
+    public $search = '';
     public bool $isLoading = false;
 
     public function initLoading()
@@ -70,7 +70,12 @@ class MaterialLive extends Component
 
     public function render()
     {
-        $materials = Material::OrderBy('material_name', 'asc')->paginate(10);
+
+        $query = Material::query()
+            ->when($this->search, function ($query) {
+                return $query->where('material_name', 'like', '%' . $this->search . '%');
+            });
+        $materials = $query->orderBy('material_name', 'asc')->paginate(10);
         $productTypes = ProductType::OrderBy('product_type', 'asc')->get();
         $stocks = StockCard::OrderBy('stock_volume', 'asc')->get();
 
