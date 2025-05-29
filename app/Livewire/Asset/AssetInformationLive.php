@@ -254,6 +254,17 @@ class AssetInformationLive extends Component
 
     public function updateAsset()
     {
+
+            $computer = Computer::where('asset_id', $this->asset_id)->first();
+            if ($computer) {
+                $computer->update([
+                    'code_com' => $this->asset_name,
+                ]);
+            } else {
+                $this->asset_model = null;
+            }
+
+
         $rules = $this->rules;
 
         if ($this->editId) {
