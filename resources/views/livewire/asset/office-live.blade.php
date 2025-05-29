@@ -302,7 +302,7 @@
                                 </span>
                                 @else
                                 <span
-                                    class="inline-flex items-center justify-center gap-1.5 py-1.5  rounded-full text-xs ">
+                                    class="inline-flex items-center justify-center gap-1.5 py-1.5   text-xs text-blue-900">
 
                                     ใช้งาน
                                 </span>

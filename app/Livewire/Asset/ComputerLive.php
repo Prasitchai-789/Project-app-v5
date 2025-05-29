@@ -10,13 +10,17 @@ use Livewire\WithPagination;
 use App\Models\Asset\Windows;
 use Livewire\WithFileUploads;
 use App\Models\Asset\Computer;
+use App\Models\Asset\AssetInformation;
 use Illuminate\Support\Facades\Storage;
 
 class ComputerLive extends Component
 {
     use WithFileUploads;
     use WithPagination;
-    protected $listeners = ['deleteConfirmed' => 'deleteItem'];
+    protected $listeners = [
+        'deleteConfirmed' => 'deleteItem',
+        'loadEditData' => 'loadEditData'
+    ];
     public $edit = false;
     public $showModal = false;
     public $code_com;
@@ -41,16 +45,20 @@ class ComputerLive extends Component
     public $remark;
     public Computer $computer;
     public $windows;
-    // public $offices;
+    public $offices;
     public $deleteId;
     public $updateId;
     public $currentPath;
     public $oldPhoto;
     public $filter;
+    public $assets;
+    public $asset;
+    public $asset_id;
     public $page = 6;
     public $errorMessage = '';
 
     public bool $isLoading = false;
+
 
     public function initLoading()
     {
@@ -62,6 +70,8 @@ class ComputerLive extends Component
     }
     public function closeModal()
     {
+        $this->resetErrorBag();
+        $this->resetValidation();
         $this->resetInputFields();
         $this->showModal = false;
     }
@@ -86,6 +96,12 @@ class ComputerLive extends Component
         $this->computer = $computer;
         $this->currentPath = request()->path();
         $this->windows = Windows::where('status', 1)->get();
+        $this->offices = Office::where('status', 1)->get();
+        $this->assets = AssetInformation::select('id', 'asset_id', 'asset_name', 'status', 'asset_model', 'serial_number', 'image_path')
+            ->where('asset_type', 'Computer')
+            ->where('status', '1')
+            ->get();
+
         // $this->offices = Office::where('status', 1)->get();
     }
     public function render()
@@ -106,6 +122,24 @@ class ComputerLive extends Component
 
     public function saveComputer()
     {
+        if (!empty($this->code_com)) {
+            $asset = AssetInformation::where('asset_name', $this->code_com)
+                ->where('asset_type', 'Computer')
+                ->where('status', '1') // ตรวจสอบว่า Asset ว่างอยู่ก่อนอัปเดต
+                ->first();
+
+            if ($asset) {
+                try {
+                    $asset->update([
+                        'status' => '2',
+                    ]);
+                } catch (\Exception $e) {
+                    session()->flash('error', 'อัปเดตสถานะ Asset ไม่สำเร็จ');
+                }
+            } else {
+                session()->flash('warning', 'ไม่พบ Asset ที่ตรงกับเงื่อนไขหรือถูกใช้งานไปแล้ว');
+            }
+        }
         try {
             $validatedData = $this->validate(
                 [
@@ -116,66 +150,58 @@ class ComputerLive extends Component
                     'storage' => 'required|string|max:255',
                     'cd_rom' => 'required|string|max:255',
                     'graphic' => 'nullable|string|max:255',
+                    'monitor' => 'nullable|string|max:255',
                     'mainboard' => 'required|string|max:255',
-                    'model' => 'required|string|max:255',
-                    'service_tag' => 'nullable',
-                    // 'monitor' => 'nullable',
+                    'model' => 'nullable|string|max:255',
+                    'service_tag' => 'nullable|string|max:255',
                     'os' => 'nullable',
                     'office' => 'nullable',
-                    // 'user' => 'nullable',
                     'status' => 'nullable',
-                    'photo' => 'image|max:4096',
+                    'photo' => 'nullable|image|max:2048',
                     'remark' => 'nullable',
+                    'asset_id' => 'nullable',
                 ]
             );
 
-            if ($this->photo) {
-                if ($this->photo instanceof \Illuminate\Http\UploadedFile) {
-                    // Get original filename without extension
-                    $originalName = pathinfo($this->photo->getClientOriginalName(), PATHINFO_FILENAME);
-                    $extension = $this->photo->getClientOriginalExtension();
+            if ($asset) {
+                $validatedData['model'] = $validatedData['model'] ?? $asset->asset_model;
+                $validatedData['service_tag'] = $validatedData['service_tag'] ?? $asset->serial_number;
 
-                    // Create timestamp suffix
-                    $timestamp = now()->format('Ymd_His');
-
-                    // Create new filename with timestamp
-                    $fileName = "{$originalName}_{$timestamp}.{$extension}";
-
-                    // Store the file
-                    $filePath = $this->photo->storeAs('Image_computer', $fileName, 'public');
-
-                    $validatedData['photo'] = $filePath;
-                } else {
-                    $validatedData['photo'] = $this->photo;
+                if (!isset($validatedData['photo'])) {
+                    $validatedData['photo'] = $asset->image_path;
                 }
+
+                $validatedData['asset_id'] = $validatedData['asset_id'] ?? $asset->asset_id;
             }
 
-            //    if (($validatedData['user']) == '') {
-            //         $validatedData['status'] = '';
-            //     } else {
-            //         $validatedData['status'] = 1;
-            //     }
+            // จัดการ Office
+            if (!empty($this->office)) {
+                $office = Office::find($this->office);
+                if ($office) {
+                    $office->update(['status' => 2]); // 2 = สถานะใช้งาน
+                } else {
+                    $validatedData['office'] = null;
+                    $this->addError('office', 'ไม่พบข้อมูล Office ที่เลือก');
+                }
+            } else {
+                $validatedData['office'] = null;
+            }
+
+            // จัดการ Windows
+            if (!empty($this->os)) {
+                $windows = Windows::find($this->os);
+                if ($windows) {
+                    $windows->update(['status' => 2]); // 2 = สถานะใช้งาน
+                } else {
+                    $validatedData['os'] = null;
+                    $this->addError('os', 'ไม่พบข้อมูล Windows ที่เลือก');
+                }
+            } else {
+                $validatedData['os'] = null;
+            }
+
 
             Computer::create($validatedData);
-
-            // $computer = Computer::latest('id')->first();
-            // $this->idLast = $computer ? $computer->id : null;
-
-            // if ($validatedData['os'] == '') {
-            // } else {
-            //     $windows = Windows::findOrFail($validatedData['os']);
-            //     $windows->status = 2;
-            //     $windows->code_com = $this->idLast++;
-            //     $windows->save();
-            // }
-
-            // if ($validatedData['office'] == '') {
-            // } else {
-            //     $office = Office::findOrFail($validatedData['office']);
-            //     $office->status = 2;
-            //     $office->code_com = $this->idLast++;
-            //     $office->save();
-            // }
 
             $this->dispatch(
                 'alert',
@@ -209,6 +235,7 @@ class ComputerLive extends Component
         $this->storage = '';
         $this->cd_rom = '';
         $this->graphic = '';
+        $this->monitor = '';
         $this->mainboard = '';
         $this->model = '';
         $this->service_tag = '';
@@ -220,28 +247,58 @@ class ComputerLive extends Component
 
     public function confirmEdit($id)
     {
-        $this->edit = 1;
+        $this->resetErrorBag();
+        $this->resetValidation();
+
+        $this->edit = true;
         $this->showModal = true;
         $this->updateId = $id;
-        $computer = Computer::find($id);
+
+        $computer = Computer::findOrFail($id);
+
+        // ตั้งค่า code_com ก่อนโหลด assets
         $this->code_com = $computer->code_com;
+
+        // ตั้งค่าอื่นๆ
         $this->cpu = $computer->cpu;
         $this->socket = $computer->socket;
         $this->ram = $computer->ram;
         $this->storage = $computer->storage;
         $this->cd_rom = $computer->cd_rom;
         $this->graphic = $computer->graphic;
+        $this->monitor = $computer->monitor;
         $this->mainboard = $computer->mainboard;
         $this->model = $computer->model;
         $this->service_tag = $computer->service_tag;
-        $this->osOld = $computer->os;
         $this->os = $computer->os;
-        $this->officeOld = $computer->office;
         $this->office = $computer->office;
         $this->remark = $computer->remark;
-        $this->user = $computer->user;
-        $this->oldPhoto = $computer->photo;
-        if (! $this->windows->contains('id', $this->os)) {
+        // จัดการข้อมูล Windows OS
+        if ($computer->windows) {
+            $this->os = $computer->os;
+            $this->osOld = $computer->os; // เก็บค่าเดิมสำหรับการเปรียบเทียบ
+        }
+
+        // จัดการข้อมูล Office
+        if ($computer->office) {
+            $this->office = $computer->office;
+            $this->officeOld = $computer->office; // เก็บค่าเดิมสำหรับการเปรียบเทียบ
+        }
+
+        // โหลด assets หลังจากตั้งค่า code_com แล้ว
+        $this->assets = AssetInformation::where('asset_type', 'Computer')
+            ->where(function ($query) use ($computer) {
+                $query->Where('asset_name', $computer->code_com);
+            })
+            ->orderBy('asset_name')
+            ->get();
+
+        // โหลดข้อมูล Windows และ Office ที่ใช้งานได้
+        $this->windows = Windows::where('status', 1)->get();
+        $this->offices = Office::where('status', 1)->get();
+
+        // เพิ่ม Windows ที่ถูกเลือกอยู่แล้วหากไม่มีในรายการ
+        if ($this->os && !$this->windows->contains('id', $this->os)) {
             $selectedOs = Windows::find($this->os);
             if ($selectedOs) {
                 $this->windows->push($selectedOs);
@@ -249,49 +306,49 @@ class ComputerLive extends Component
         }
     }
 
+
     public function updateComputer()
     {
+        if (!empty($this->code_com)) {
+            $asset = AssetInformation::where('asset_name', $this->code_com)
+                ->where('asset_type', 'Computer')
+                ->first();
+            if ($asset) {
+                try {
+                    $asset->update([
+                        'status' => '2',
+                    ]);
+                } catch (\Exception $e) {
+                    session()->flash('error', 'อัปเดตสถานะ Asset ไม่สำเร็จ');
+                }
+            } else {
+                session()->flash('warning', 'ไม่พบ Asset ที่ตรงกับเงื่อนไขหรือถูกใช้งานไปแล้ว');
+            }
+        }
+
         try {
             $validatedData = $this->validate(
                 [
-                    'code_com' => 'required|string|max:255',
+                    'code_com' => 'nullable|string|max:255',
                     'cpu' => 'required|string|max:255',
                     'socket' => 'required|string|max:255',
                     'ram' => 'required|string|max:255',
                     'storage' => 'required|string|max:255',
                     'cd_rom' => 'required|string|max:255',
                     'graphic' => 'nullable|string|max:255',
+                    'monitor' => 'nullable|string|max:255',
                     'mainboard' => 'required|string|max:255',
-                    'model' => 'required|string|max:255',
+                    'model' => 'nullable|string|max:255',
                     'service_tag' => 'nullable',
-                    // 'monitor' => 'nullable',
                     'os' => 'nullable',
                     'office' => 'nullable',
                     'status' => 'nullable',
-                    // 'user' => 'nullable',
-                    'photo' => 'nullable',
                     'remark' => 'nullable',
+                    'asset_id' => 'nullable',
                 ]
             );
 
             $computer = Computer::findOrFail($this->updateId);
-
-            if ($this->photo instanceof \Illuminate\Http\UploadedFile) {
-                $oldPhoto = $this->oldPhoto;
-                if ($oldPhoto && Storage::disk('public')->exists($oldPhoto)) {
-                    Storage::disk('public')->delete($oldPhoto);
-                }
-                // Generate filename with timestamp
-                $originalName = pathinfo($this->photo->getClientOriginalName(), PATHINFO_FILENAME);
-                $extension = $this->photo->getClientOriginalExtension();
-                $timestamp = now()->format('Ymd_His');
-                $fileName = Str::slug($originalName) . '_' . $timestamp . '.' . $extension;
-
-                $filePath = $this->photo->storeAs('Image_computer', $fileName, 'public');
-                $validatedData['photo'] = $filePath;
-            } else {
-                $validatedData['photo'] = $this->oldPhoto;
-            }
 
 
             if (!empty($validatedData['os'])) {
@@ -300,14 +357,12 @@ class ComputerLive extends Component
                     $windows = Windows::findOrFail($validatedData['os']);
                     $windows->update([
                         'status' => 2,
-                        'code_com' => $this->updateId
                     ]);
 
                     // Reset old OS record if exists
                     if ($this->osOld) {
                         Windows::where('id', $this->osOld)->update([
                             'status' => 1,
-                            'code_com' => null
                         ]);
                     }
                 }
@@ -315,7 +370,6 @@ class ComputerLive extends Component
                 // If OS was removed, reset the old one
                 Windows::where('id', $this->osOld)->update([
                     'status' => 1,
-                    'code_com' => null
                 ]);
             }
 
@@ -324,26 +378,33 @@ class ComputerLive extends Component
                     $office = Office::findOrFail($validatedData['office']);
                     $office->update([
                         'status' => 2,
-                        'code_com' => $this->updateId
                     ]);
 
                     if ($this->officeOld) {
                         Office::where('id', $this->officeOld)->update([
                             'status' => 1,
-                            'code_com' => null
                         ]);
                     }
                 }
             } elseif ($this->officeOld) {
                 Office::where('id', $this->officeOld)->update([
                     'status' => 1,
-                    'code_com' => null
                 ]);
             }
 
-            $validatedData['status'] = empty($validatedData['user']) ? null : 1;
+            if ($asset) {
+                $validatedData['code_com'] = $validatedData['code_com'] ?? $asset->asset_name;
+                $validatedData['model'] = $validatedData['model'] ?? $asset->asset_model;
+                $validatedData['service_tag'] = $validatedData['service_tag'] ?? $asset->serial_number;
+                $validatedData['photo'] = $validatedData['photo'] ?? $asset->image_path;
+                $validatedData['asset_id'] = $validatedData['asset_id'] ?? $asset->asset_id;
+            }
 
+            $validatedData['status'] =  2;
             $computer->update($validatedData);
+
+            $this->closeModal();
+            $this->resetInputFields();
 
             $this->dispatch(
                 'alert',
@@ -353,8 +414,8 @@ class ComputerLive extends Component
                 showConfirmButton: false,
                 timer: 1500
             );
-            $this->closeModal();
         } catch (\Exception $e) {
+            dd($e);
             $this->dispatch(
                 'alert',
                 position: "center",
@@ -379,7 +440,6 @@ class ComputerLive extends Component
                 ]
             );
         } else {
-            // จัดการกรณีที่ไม่พบผู้ใช้
             session()->flash('error', 'User not found.');
         }
     }

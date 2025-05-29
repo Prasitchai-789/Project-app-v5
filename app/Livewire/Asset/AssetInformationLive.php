@@ -3,11 +3,16 @@
 namespace App\Livewire\Asset;
 
 use Livewire\Component;
+use Illuminate\Support\Str;
 use App\Models\HRE\Employee;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Asset\AssetInformation;
+use App\Models\Asset\Computer;
+use App\Models\Asset\Office;
+use App\Models\Asset\Windows;
+use Illuminate\Support\Facades\Storage;
 
 class AssetInformationLive extends Component
 {
@@ -15,13 +20,14 @@ class AssetInformationLive extends Component
     use WithPagination;
 
     public $asset_id, $asset_name, $asset_type, $owner, $location, $serial_number;
-    public $acquisition_date, $status = 'ใช้งาน', $estimated_value;
+    public $acquisition_date, $status = '1', $estimated_value;
     public $cia_rating = ['confidentiality' => '', 'integrity' => '', 'availability' => ''];
     public $additional_details, $record_responsible, $remarks;
 
     protected $listeners = ['deleteConfirmed' => 'deleteItem'];
     public $image;
     public $existingImage;
+    public $asset_model;
 
     public $editId = null;
     public $deleteId;
@@ -130,7 +136,7 @@ class AssetInformationLive extends Component
         return $rules;
     }
 
-     public function mount()
+    public function mount()
     {
         $employeeUser = Auth::user();
         if ($employeeUser) {
@@ -160,12 +166,23 @@ class AssetInformationLive extends Component
         $this->validate($rules);
 
         if ($this->image) {
-            $imageName = $this->image->store('assets', 'public');
-        } else {
-            $imageName = $this->existingImage;
+            if ($this->image instanceof \Illuminate\Http\UploadedFile) {
+                $originalName = pathinfo($this->image->getClientOriginalName(), PATHINFO_FILENAME);
+                $extension = $this->image->getClientOriginalExtension();
+
+                $timestamp = now()->format('Ymd_His');
+
+                $fileName = "{$originalName}_{$timestamp}.{$extension}";
+
+                $filePath = $this->image->storeAs('Image_assets', $fileName, 'public');
+
+                $imageName = $filePath;
+            } else {
+                $imageName = $this->existingImage;
+            }
         }
+
         try {
-            // สร้างหรืออัพเดทข้อมูล AssetInformation
 
             $data = [
                 'asset_id' => $this->asset_id,
@@ -174,6 +191,7 @@ class AssetInformationLive extends Component
                 'owner' => $this->owner,
                 'location' => $this->location,
                 'serial_number' => $this->serial_number,
+                'asset_model' => $this->asset_model,
                 'acquisition_date' => $this->acquisition_date,
                 'status' => $this->status,
                 'estimated_value' => $this->estimated_value,
@@ -223,6 +241,7 @@ class AssetInformationLive extends Component
         $this->owner = $asset->owner;
         $this->location = $asset->location;
         $this->serial_number = $asset->serial_number;
+        $this->asset_model = $asset->asset_model;
         $this->acquisition_date = $asset->acquisition_date ? $asset->acquisition_date->format('Y-m-d') : null;
         $this->status = $asset->status;
         $this->estimated_value = $asset->estimated_value;
@@ -244,8 +263,18 @@ class AssetInformationLive extends Component
 
         $this->validate($rules);
 
-        if ($this->image) {
-            $imageName = $this->image->store('assets', 'public');
+        if ($this->image instanceof \Illuminate\Http\UploadedFile) {
+            $oldImage = $this->existingImage;
+            if ($oldImage && Storage::disk('public')->exists($oldImage)) {
+                Storage::disk('public')->delete($oldImage);
+            }
+            $originalName = pathinfo($this->image->getClientOriginalName(), PATHINFO_FILENAME);
+            $extension = $this->image->getClientOriginalExtension();
+            $timestamp = now()->format('Ymd_His');
+            $fileName = Str::slug($originalName) . '_' . $timestamp . '.' . $extension;
+
+            $filePath = $this->image->storeAs('Image_assets', $fileName, 'public');
+            $imageName = $filePath;
         } else {
             $imageName = $this->existingImage;
         }
@@ -258,6 +287,7 @@ class AssetInformationLive extends Component
                 'owner' => $this->owner,
                 'location' => $this->location,
                 'serial_number' => $this->serial_number,
+                'asset_model' => $this->asset_model,
                 'acquisition_date' => $this->acquisition_date,
                 'status' => $this->status,
                 'estimated_value' => $this->estimated_value,
@@ -311,9 +341,46 @@ class AssetInformationLive extends Component
 
     public function deleteItem()
     {
-        $asset = AssetInformation::find($this->deleteId);
-        if ($asset) {
+        try {
+            // ค้นหา Asset ที่ต้องการลบ
+            $asset = AssetInformation::find($this->deleteId);
+
+            if (!$asset) {
+                throw new \Exception('ไม่พบข้อมูล Asset ที่ต้องการลบ');
+            }
+
+            if ($asset->image_path) {
+                Storage::disk('public')->delete($asset->image_path);
+            }
+            // ค้นหา Computer ที่เกี่ยวข้อง
+            $computer = Computer::where('asset_id', $asset->asset_id)->first();
+
+            if ($computer) {
+                // อัปเดตสถานะ Windows ถ้ามี
+                if (!empty($computer->os)) {
+                    $windows = Windows::where('id', $computer->os)->first();
+                    if ($windows) {
+                        $windows->update(['status' => 1]); // เปลี่ยนสถานะเป็นว่าง
+                    }
+                }
+
+                // อัปเดตสถานะ Office ถ้ามี
+                if (!empty($computer->office)) {
+                    $office = Office::where('id', $computer->office)->first();
+                    if ($office) {
+                        $office->update(['status' => 1]); // เปลี่ยนสถานะเป็นว่าง
+                    }
+                }
+
+                // ลบ Computer
+                $computer->delete();
+            }
+
+            // ลบ Asset
             $asset->delete();
+
+
+            // แสดงข้อความสำเร็จ
             $this->dispatch(
                 'alert',
                 position: "center",
@@ -322,16 +389,27 @@ class AssetInformationLive extends Component
                 showConfirmButton: false,
                 timer: 1500
             );
-        } else {
-            session()->flash('error', 'Computer not found.');
+
+            // รีเฟรชข้อมูล
+            $this->dispatch('refreshComponent');
+        } catch (\Exception $e) {
+            $this->dispatch(
+                'alert',
+                position: "center",
+                icon: "error",
+                title: "เกิดข้อผิดพลาด: " . $e->getMessage(),
+                showConfirmButton: true
+            );
         }
     }
     public function render()
     {
         return view(
-            'livewire.asset.asset-information-live',[
+            'livewire.asset.asset-information-live',
+            [
                 'assets' => AssetInformation::orderBy('created_at', 'desc')->paginate(10)
-            ]);
+            ]
+        );
     }
 
     public function resetInputFields()

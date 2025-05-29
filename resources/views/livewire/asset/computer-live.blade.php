@@ -176,17 +176,23 @@
             class="p-6 space-y-6 font-anuphan">
             <!-- Document Information -->
             <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
-                <!-- รหัสเครื่อง -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-700 ph ph-desktop-tower"
+                        <i class="text-blue-500 ph ph-desktop-tower"
                             style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="code_com" name="code_com" wire:model="code_com" required
-                            class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
+                        <select id="code_com" name="code_com" wire:model="code_com" required
+                            class="form-select-floating  h-[42px] rounded-s-none rounded-md block px-2.5 pb-2.5 pt-2.5 w-full text-sm text-gray-900 bg-transparent
+                                         border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer">
+                            <option selected value="">เลือก...</option>
+                            @foreach ( $assets as $item )
+                            <option value="{{ $item->asset_name }}" @selected($item->asset_name == $code_com)>
+                                {{ $item->asset_name.' ( '.$item->asset_id.' )' }}
+                            </option>
+                            @endforeach
+                        </select>
                         <label for="code_com"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
@@ -376,54 +382,35 @@
                     @error('mainboard') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
+
             </div>
 
             <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
-                <!-- Model -->
+
+                <!-- monitor -->
                 <div class="flex items-stretch">
                     <div
                         class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 ph ph-list-numbers"
-                            style="font-size: 20px; vertical-align: middle;"></i>
+                        <i class="text-blue-500 ph ph-monitor" style="font-size: 20px; vertical-align: middle;"></i>
                     </div>
                     <div class="relative flex-1">
-                        <input type="text" id="model" name="model" wire:model="model" required
+                        <input type="text" id="monitor" name="monitor" wire:model="monitor"
                             class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
                                 border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
-                        <label for="model"
+                        <label for="monitor"
                             class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
                                 scale-75 top-2 z-10 origin-[0] bg-white px-2
                                 peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
                                 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
                                 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            Model <span class="text-red-500">*</span>
+                            monitor
                         </label>
                     </div>
-                    @error('model') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
+                    @error('monitor') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
                     @enderror
                 </div>
-                <!-- Service Tag -->
-                <div class="flex items-stretch">
-                    <div
-                        class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
-                        <i class="text-blue-500 ph ph-hash" style="font-size: 20px; vertical-align: middle;"></i>
-                    </div>
-                    <div class="relative flex-1">
-                        <input type="text" id="service_tag" name="service_tag" wire:model="service_tag" required
-                            class="rounded-s-none rounded-md block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent form-select-floating
-                                border border-gray-300 appearance-none focus:outline-none focus:ring-0.5 focus:border-blue-600 peer" placeholder=" " />
-                        <label for="service_tag"
-                            class="absolute text-sm text-gray-500 duration-300 transform -translate-y-4
-                                scale-75 top-2 z-10 origin-[0] bg-white px-2
-                                peer-focus:px-2 peer-focus:text-blue-600 peer-placeholder-shown:scale-100
-                                peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75
-                                peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
-                            Service Tag <span class="text-red-500">*</span>
-                        </label>
-                    </div>
-                    @error('service_tag') <span class="absolute text-xs text-red-500 mt-11">{{ $message }}</span>
-                    @enderror
-                </div>
+
+
             </div>
 
             <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 font-anuphan">
@@ -496,82 +483,6 @@
                     @error('remark') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
                 </div>
             </div>
-
-            <div class="mb-6 font-anuphan">
-                <!-- File Upload Container -->
-                <div class="space-y-2">
-                    <label for="photo" class="block text-sm font-medium text-gray-700">
-                        อัปโหลดไฟล์รูปภาพประกอบ
-                    </label>
-
-                    <!-- Custom File Input -->
-                    <div class="relative">
-                        <label
-                            class="flex flex-col items-center px-6 py-4 transition-colors duration-200 ease-in-out border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
-                            <!-- Upload Icon -->
-                            <div class="mb-3 text-blue-500 rounded-full bg-blue-50">
-                                <i class="text-xl fa-solid fa-cloud-arrow-up"></i>
-                            </div>
-
-                            <!-- Instruction Text -->
-                            <div class="text-center">
-                                <p class="font-medium text-gray-700">
-                                    คลิกเพื่ออัปโหลดหรือลากไฟล์มาวางที่นี่
-                                </p>
-                            </div>
-
-                            <!-- Hidden File Input -->
-                            <input type="file" id="photo" wire:model="photo" accept="image/jpeg,image/png"
-                                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" x-on:change="const file = $event.target.files[0];
-                                if (file) {
-                                    $dispatch('file-selected', {name: file.name});
-                                }" />
-                        </label>
-                    </div>
-
-                    <!-- Selected File Name -->
-                    <div x-data="{ fileName: '' }" x-on:file-selected.window="fileName = $event.detail.name"
-                        x-show="fileName || $wire.photo"
-                        class="flex items-center px-3 py-2 mt-2 text-sm text-gray-700 bg-gray-100 rounded-md">
-                        <i class="mr-2 text-green-500 fa-solid fa-file-image"></i>
-                        <span x-text="fileName || ($wire.photo && $wire.photo.name) || ''" class="truncate"></span>
-                        <button x-show="fileName" @click="fileName = ''; document.getElementById('photo').value = ''"
-                            class="ml-auto text-gray-400 hover:text-gray-600">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </div>
-
-                    <!-- Error Message -->
-                    @error('photo')
-                    <div class="flex items-center mt-1 text-sm text-red-600">
-                        <i class="mr-1 fa-solid fa-circle-exclamation"></i>
-                        <span>{{ $message }}</span>
-                    </div>
-                    @enderror
-                </div>
-
-                <!-- Uploading Indicator -->
-                <div wire:loading wire:target="photo" class="mt-3">
-                    <div class="flex items-center text-sm text-blue-600">
-                        <div
-                            class="w-4 h-4 mr-2 border-2 border-blue-600 rounded-full border-t-transparent animate-spin">
-                        </div>
-                        <span>กำลังอัปโหลด...</span>
-                    </div>
-                </div>
-
-                <!-- Preview Uploaded File (after successful upload) -->
-                @if($photo && is_string($photo))
-                <div class="flex items-center px-3 py-2 mt-2 text-sm text-gray-700 bg-gray-100 rounded-md">
-                    <i class="mr-2 text-green-500 fa-solid fa-file-image"></i>
-                    <span class="truncate">{{ basename($photo) }}</span>
-                    <button wire:click="removePhoto" class="ml-auto text-gray-400 hover:text-gray-600">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-                @endif
-            </div>
-
 
             <!-- Form Actions -->
             <div class="flex justify-end pt-6 space-x-3 border-t">

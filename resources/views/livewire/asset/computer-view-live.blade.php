@@ -120,22 +120,24 @@
                         <div class="flex items-center gap-2">
                             <i class="w-4 text-blue-500 ph ph-windows-logo"></i>
                             <span class="w-32 ">Operation System</span>
-                            <span class="text-gray-800">: {{ $computer->os }}</span>
+                            <span class="text-gray-800">: {{ $computer->windowsID->licensed ?? 'N/A' }}</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <i class="w-4 text-blue-500 ph ph-dropbox-logo"></i>
                             <span class="w-32 ">Microsoft Office</span>
-                            <span class="text-gray-800">: {{ $computer->office }}</span>
+                            <span class="text-gray-800">:  {{ $computer->officeID->licensed ?? 'N/A' }} </span>
                         </div>
                         <div class="flex items-center gap-2">
                             <i class="w-4 text-blue-400 ph ph-user-circle"></i>
                             <span class="w-32 ">ผู้ใช้งาน</span>
-                            <span class="text-gray-800">: </span>
+                            <span class="text-gray-800">: {{ $computer->asset->owner ?? 'N/A' }}</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <i class="w-4 text-purple-500 ph ph-shopping-cart"></i>
                             <span class="w-32 ">รับเข้า</span>
-                            <span class="text-gray-800">: </span>
+                            <span class="text-gray-800">:
+                                {{\Carbon\Carbon::parse($computer->asset->acquisition_date)->locale('th')->translatedFormat('d F Y') ?? 'N/A'}}
+                            </span>
                         </div>
                         <div class="flex items-center gap-2">
                             <i class="w-4 text-purple-500 ph ph-medal"></i>

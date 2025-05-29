@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Computer extends Model
 {
-     use HasFactory;
+    use HasFactory;
     protected $table = 'Webapp_computers';
-    protected $fillable =[
+    protected $fillable = [
         'code_com',
         'cpu',
         'socket',
@@ -28,12 +28,13 @@ class Computer extends Model
         'user',
         'remark',
         'photo',
+        'asset_id',
     ];
-    public function windows()
+    public function windowsID()
     {
         return $this->belongsTo(Windows::class, 'os', 'id');
     }
-    public function office()
+    public function officeID()
     {
         return $this->belongsTo(Office::class, 'office', 'id');
     }
@@ -42,5 +43,10 @@ class Computer extends Model
     public function userID()
     {
         return $this->belongsTo(Employee::class, 'user', 'EmpID');
+    }
+
+    public function asset()
+    {
+        return $this->belongsTo(AssetInformation::class, 'code_com', 'asset_name');
     }
 }

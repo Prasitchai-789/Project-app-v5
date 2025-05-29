@@ -20,7 +20,7 @@ class AssetController extends Controller
         return view('asset.windows-index');
     }
     public function office() {
-
+        return view('asset.office-index');
     }
 
     public function assetView($assetId)

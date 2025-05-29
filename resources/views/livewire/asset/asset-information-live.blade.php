@@ -20,19 +20,20 @@
     <x-modal title="กรอกข้อมูล" wire:model="showModal" maxWidth="4xl" zIndex="20" closeModal="closeModal">
         <form wire:submit.prevent="{{ $edit ? 'updateAsset' : 'saveAsset' }}" class="">
             <div class="flex justify-between px-10 py-3 mb-2 border-b border-default-200 font-anuphan">
-                <div class="flex items-center space-x-2">
+                <div class="flex items-center justify-center w-1/2 space-x-2">
                     <button type="button"
                         class="px-2.5 py-1 text-sm rounded-full {{ $currentStep === 1 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
                         wire:click="goToStep(1)">1</button>
                     <span>ข้อมูลทรัพย์สิน</span>
                 </div>
-                <div class="flex items-center space-x-2">
+                <div class="flex items-center justify-center w-1/2 space-x-2">
                     <button type="button"
                         class="px-2.5 py-1 text-sm rounded-full {{ $currentStep === 2 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
                         wire:click="goToStep(2)">2</button>
                     <span>ความสำคัญ (CIA Rating)</span>
                 </div>
             </div>
+
 
             <!-- Step 1: Personal Information -->
             <div x-show="$wire.currentStep === 1" class="p-4">
@@ -56,11 +57,20 @@
                         <label class="block mb-1 font-semibold">ประเภทสินทรัพย์ (Asset Type)</label>
                         <select wire:model.defer="asset_type" class="w-full px-3 py-2 border border-gray-300 rounded">
                             <option value="">-- เลือกประเภท --</option>
+                            <option value="Computer">Computer</option>
                             <option value="Hardware">Hardware</option>
                             <option value="Software">Software</option>
-                            <option value="Data">Data</option>
-                            <option value="System">System</option>
-                            <option value="Service">Service</option>
+                            <option value="Licensed">Licensed</option>
+                            <option value="Monitor">จอภาพ (Monitor)</option>
+                            <option value="CCTV">กล้องวงจรปิด (CCTV)</option>
+                            <option value="Network">ระบบเครือข่าย (Network)</option>
+                            <option value="Router">เราเตอร์ (Router)</option>
+                            <option value="Switch">สวิตช์ (Switch)</option>
+                            <option value="Firewall">ไฟร์วอลล์ (Firewall)</option>
+                            <option value="Server">เครื่องแม่ข่าย (Server)</option>
+                            <option value="UPS">เครื่องสำรองไฟ (UPS)</option>
+                            <option value="Printer">เครื่องพิมพ์ (Printer)</option>
+                            <option value="Projector">โปรเจคเตอร์ (Projector)</option>
                         </select>
                         @error('asset_type') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
                     </div>
@@ -85,6 +95,12 @@
                     </div>
 
                     <div>
+                        <label class="block mb-1 font-semibold">ชื่อรุ่น (Model)</label>
+                        <input type="text" wire:model.defer="asset_model"
+                            class="w-full px-3 py-2 border border-gray-300 rounded" />
+                    </div>
+
+                    <div>
                         <label class="block mb-1 font-semibold">วันที่ได้มา (Acquisition Date)</label>
                         <input type="date" wire:model.defer="acquisition_date"
                             class="w-full px-3 py-2 border border-gray-300 rounded" />
@@ -93,17 +109,14 @@
                     <div>
                         <label class="block mb-1 font-semibold">สถานะ (Status)</label>
                         <select wire:model.defer="status" class="w-full px-3 py-2 border border-gray-300 rounded">
-                            <option value="ใช้งาน">ใช้งาน</option>
-                            <option value="เสีย">เสีย</option>
-                            <option value="รอจำหน่าย">รอจำหน่าย</option>
+                            <option value="1">พร้อมใช้งาน</option>
+                            <option value="2">ใช้งาน</option>
+                            <option value="3">เสีย</option>
+                            <option value="4">รอจำหน่าย</option>
                         </select>
                     </div>
 
-                    <div>
-                        <label class="block mb-1 font-semibold">มูลค่าสินทรัพย์โดยประมาณ (บาท)</label>
-                        <input type="number" step="0.01" wire:model.defer="estimated_value"
-                            class="w-full px-3 py-2 border border-gray-300 rounded" />
-                    </div>
+
 
                 </div>
 
@@ -149,6 +162,16 @@
                             <option value="กลาง">กลาง</option>
                             <option value="สูง">สูง</option>
                         </select>
+                    </div>
+                    <div>
+                        <label class="block mb-1 font-semibold">มูลค่าสินทรัพย์โดยประมาณ (บาท)</label>
+                        <input type="number" step="0.01" wire:model.defer="estimated_value"
+                            class="w-full px-3 py-2 border border-gray-300 rounded" />
+                    </div>
+                    <div class="">
+                        <label class="block mb-1 font-semibold">ผู้บันทึก</label>
+                        <input type="text" wire:model="record_responsible"
+                            class="w-full px-3 py-2 border border-gray-300 rounded" />
                     </div>
 
                     <div class="md:col-span-3">
@@ -212,8 +235,8 @@
                             <img src="{{ $image->temporaryUrl() }}" class="object-contain w-full h-full"
                                 alt="Preview" />
                             @elseif($existingImage)
-                            <img src="{{ asset('storage/' . $existingImage) }}"
-                                class="object-contain w-full h-full" alt="Current Image" />
+                            <img src="{{ asset('storage/' . $existingImage) }}" class="object-contain w-full h-full"
+                                alt="Current Image" />
                             @else
                             <div class="p-4 text-center text-gray-400">
                                 <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -231,14 +254,6 @@
                     @error('image') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
                 </div>
 
-                <div class="grid grid-cols-1 gap-6 mt-4 md:grid-cols-2">
-                    <div class="">
-                        <label class="block mb-1 font-semibold">ผู้บันทึก</label>
-                        <input type="text" wire:model="record_responsible"
-                            class="w-full px-3 py-2 border border-gray-300 rounded" />
-                    </div>
-                </div>
-
 
                 <div class="flex justify-between mt-4 font-anuphan">
                     <button type="button"
@@ -252,9 +267,6 @@
                     </button>
                 </div>
             </div>
-
-
-
 
         </form>
     </x-modal>
@@ -277,30 +289,36 @@
                 <tbody class="text-sm text-gray-700 bg-white">
                     @foreach($assets as $item)
                     <tr>
-                        <td class="px-3 py-2 border border-gray-300">{{ $item->asset_id }}</td>
-                        <td class="px-3 py-2 border border-gray-300">{{ $item->asset_name }}</td>
-                        <td class="px-3 py-2 border border-gray-300">{{ $item->asset_type }}</td>
-                        <td class="px-3 py-2 border border-gray-300">{{ $item->owner }}</td>
+                        <td class="px-3 py-2 text-center border border-gray-300">{{ $item->asset_id }}</td>
+                        <td class="px-3 py-2 text-center border border-gray-300">{{ $item->asset_name }}</td>
+                        <td class="px-3 py-2 text-center border border-gray-300">{{ $item->asset_type }}</td>
+                        <td class="px-3 py-2 text-center border border-gray-300">{{ $item->owner }}</td>
                         <td class="px-3 py-2 text-center border border-gray-300">
-                             @if ($item->status == 'ใช้งาน')
-                                <span
-                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[90px] max-w-[90px]">
-                                    <span class="w-1.5 h-1.5 inline-block bg-green-400 rounded-full"></span>
-                                    ใช้งาน
-                                </span>
-                                @elseif ($item->status == 'เสีย')
-                                <span
-                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-red-100 text-red-800 min-w-[90px] max-w-[90px]">
-                                    <span class="w-1.5 h-1.5 inline-block bg-red-400 rounded-full"></span>
-                                    เสีย
-                                </span>
-                                @elseif ($item->status == 'รอจำหน่าย')
-                                <span
-                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-gray-100 text-gray-800 min-w-[90px] max-w-[90px]">
-                                    <span class="w-1.5 h-1.5 inline-block bg-gray-400 rounded-full"></span>
-                                    รอจำหน่าย
-                                </span>
-                                @endif
+                            @if ($item->status == '2')
+                            <span
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[100px] max-w-[100px]">
+                                <span class="w-1.5 h-1.5 inline-block bg-green-400 rounded-full"></span>
+                                ใช้งาน
+                            </span>
+                            @elseif ($item->status == '3')
+                            <span
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-red-100 text-red-800 min-w-[100px] max-w-[100px]">
+                                <span class="w-1.5 h-1.5 inline-block bg-red-400 rounded-full"></span>
+                                เสีย
+                            </span>
+                            @elseif ($item->status == '4')
+                            <span
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-gray-100 text-gray-800 min-w-[100px] max-w-[100px]">
+                                <span class="w-1.5 h-1.5 inline-block bg-gray-400 rounded-full"></span>
+                                รอจำหน่าย
+                            </span>
+                            @elseif ($item->status == '1')
+                            <span
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-blue-100 text-blue-800 min-w-[100px] max-w-[100px]">
+                                <span class="w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                                พร้อมใช้งาน
+                            </span>
+                            @endif
                         </td>
                         <td class="px-3 py-2 text-center border border-gray-300">
                             @if($item->image_path)
@@ -311,10 +329,6 @@
                             @endif
                         </td>
                         <td class="px-3 py-2 text-center border border-gray-300">
-                            <a href="{{ route('asset.information', ['assetId' => $item->id]) }}">
-                                <i class="me-4 fa-regular fa-eye text-primary hover:text-blue-700 hover:scale-110"
-                                    style="font-size: 16px; vertical-align: middle;"></i>
-                            </a>
                             <a href="javascript:void(0)" wire:click='confirmEdit({{ $item->id }})'>
                                 <i class="me-4 fa-regular fa-pen-to-square text-warning hover:text-yellow-700 hover:scale-110"
                                     style="font-size: 16px; vertical-align: middle;"></i>
