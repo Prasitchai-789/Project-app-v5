@@ -68,17 +68,17 @@
                             <td class="text-center">{{ $computer->os }}</td>
 
                             <td class="text-center">
-                                @if ($computer->status == null)
+                                @if ($computer->status == 2)
                                 <span
                                     class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[80px] max-w-[80px]">
                                     <span class="w-1.5 h-1.5 inline-block bg-green-400 rounded-full"></span>
-                                    ว่าง
+                                    ใช้งาน
                                 </span>
-                                @else
+                                @elseif ($computer->status == 3)
                                 <span
                                     class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-red-100 text-red-800 min-w-[80px] max-w-[80px]">
                                     <span class="w-1.5 h-1.5 inline-block bg-red-400 rounded-full"></span>
-                                    ซ่อม
+                                    เสีย
                                 </span>
                                 @endif
                             </td>
