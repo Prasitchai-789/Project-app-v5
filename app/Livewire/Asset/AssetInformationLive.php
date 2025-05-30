@@ -261,6 +261,7 @@ class AssetInformationLive extends Component
             if ($computer) {
                 $computer->update([
                     'code_com' => $this->asset_name,
+                    'model' => $this->asset_model,
                 ]);
             } else {
 
@@ -313,6 +314,7 @@ class AssetInformationLive extends Component
 
 
             AssetInformation::find($this->editId)->update($data);
+
             $this->dispatch(
                 'alert',
                 position: "center",
