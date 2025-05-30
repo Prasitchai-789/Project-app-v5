@@ -5,7 +5,20 @@
 
         <!-- Card 1 -->
         <div class="px-4">
-             <div class="p-4 mb-4 bg-white border-l-4 border-green-500 rounded-lg shadow-md">
+            <div class="p-4 bg-white border-l-4 border-red-500 rounded-lg shadow-md">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-medium text-gray-700 font-anuphan">สถิติการผลิตสูงสุด </h3>
+                    <div class="px-2 py-1 text-xs font-semibold text-red-800 bg-red-100 rounded-full"></div>
+                </div>
+                <div class="flex items-center">
+                    <i class="mt-1 text-3xl text-red-600 fa-solid fa-industry"></i>
+                    <div class="pl-6">
+                        <p class="mt-2 text-3xl font-bold text-red-600">{{number_format($maxValue,2)}}<span class="text-xl">
+                                Ton.</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 mt-4 mb-4 bg-white border-l-4 border-green-500 rounded-lg shadow-md">
                 <div class="flex items-center justify-between">
                     <h3 class="text-lg font-medium text-gray-700 font-anuphan">ปริมาณการผลิตประจำเดือน {{
                         \Carbon\Carbon::parse($Date)->locale('th')->translatedFormat('F Y')
@@ -16,16 +29,18 @@
                 <div class="flex items-center">
                     <i class="mt-1 text-3xl text-green-600 fa-solid fa-industry"></i>
                     <div class="pl-6">
-                        <p class="mt-2 text-3xl font-bold text-green-600">{{$totalFFBGoodQty}}<span class="text-xl"> Ton.</span></p>
+                        <p class="mt-2 text-3xl font-bold text-green-600">{{$totalFFBGoodQty}}<span class="text-xl">
+                                Ton.</span></p>
                     </div>
                 </div>
             </div>
 
-            <x-card.card-body-sc title="ปริมาณการผลิตประจำเดือน {{
-                        \Carbon\Carbon::parse($Date)->locale('th')->translatedFormat('F Y')
-                        }} " value="{{$totalFFBGoodQty}}" icon="fa-solid fa-industry" unit=" Ton." textColor="blue"
-                titleLeft="จำนวนกะบะ" valueLeft="{{$totalShiftAll}} " titleRight="ค่าเฉลี่ย"
-                valueRight="{{ number_format($avgPickupMonth,2)}} " />
+            <x-card.card-body-sc title="ปริมาณการผลิตประจำเดือน
+            {{\Carbon\Carbon::parse($Date)->locale('th')->translatedFormat('F Y')}}" value="{{$totalFFBGoodQty}}"
+                icon="fa-solid fa-industry" unit=" Ton." textColor="blue" titleLeft="จำนวนกะบะ"
+                valueLeft="{{ number_format($totalShiftAll,0)}} " titleRight="ค่าเฉลี่ย"
+                valueRight="{{ number_format($avgPickupMonth,2)}} " bar="{{$percentage}}" />
+
 
 
         </div>
@@ -182,8 +197,8 @@
 
 </div>
 
- <script>
-        document.addEventListener('DOMContentLoaded', function () {
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
 
         var options = {
             chart: {
@@ -209,4 +224,4 @@
         var chart = new ApexCharts(document.querySelector("#productionChart"), options);
         chart.render();
     });
-    </script>
+</script>

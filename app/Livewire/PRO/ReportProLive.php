@@ -43,6 +43,8 @@ class ReportProLive extends Component
     public $totalShift_b;
     public $totalShift_3;
     public $totalShiftAll;
+    public $percentage;
+    public $maxValue;
     public $avgPickupMonth;
     public function sumPickUpRemain()
     {
@@ -144,6 +146,15 @@ class ReportProLive extends Component
         $service = new ProductionReportService(null, 'range', '2025-01-01', $this->Date);
         $rangeReport = $service->getRangeReport();
 
+        // Custom date range max value
+        $serviceMax = new ProductionReportService(null, 'range', '2023-10-01', $this->Date);
+        $rangeReportMax = $serviceMax->getRangeReport();
+        $this->maxValue = collect($rangeReportMax['data'])
+            ->map(function ($item) {
+                // แปลงสตริงที่มี comma เป็น float
+                return floatval(str_replace(',', '', $item['ffb_good_qty']));
+            })
+            ->max();
         // Change date range after instantiation
         $service->setDateRange($this->Date, 'month');
         $newReport = $service->getRangeReport();
@@ -226,7 +237,7 @@ class ReportProLive extends Component
             $this->totalShift_a = ($newReport['summary']['total_shift_a']);
             $this->totalShift_b = ($newReport['summary']['total_shift_b']);
             $this->totalShift_3 = ($newReport['summary']['total_shift_3']);
-            $this->totalShiftAll = ($newReport['summary']['total_shift_all']);
+            $this->totalShiftAll = floatval(str_replace(',', '',($newReport['summary']['total_shift_all'])));
             $this->avgPickupMonth = ($newReport['summary']['avgPickupMonth']);
         } else {
             $this->tonShiftA = '';
@@ -234,6 +245,9 @@ class ReportProLive extends Component
             $this->tonShiftB = '';
             $this->FFBGoodQty = '';
         }
+
+        $strFFBGoodQty = floatval(str_replace(',', '', $this->FFBGoodQty));
+        $this->percentage = $this->maxValue != 0 ? round(($strFFBGoodQty / $this->maxValue) * 100, 2) : 0;
         return view('livewire.pro.report-pro-live', [
             'chartData' => $chartData['values']
         ]);

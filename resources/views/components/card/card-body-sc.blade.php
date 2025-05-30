@@ -1,4 +1,4 @@
-@props(['title','titleLeft' =>'','titleRight' => '', 'value','valueLeft'=>'','valueRight'=>'', 'icon', 'bgColor' => 'bg-white', 'borderColor' => 'border-blue-500','unit','textColor' => 'default'])
+@props(['title','titleLeft' =>'','titleRight' => '', 'value','valueLeft'=>'','valueRight'=>'', 'icon', 'bgColor' => 'bg-white', 'borderColor' => 'border-blue-500','unit','textColor' => 'default','bar' => '70'])
 
 <div class="card">
     <div class="card-body">
@@ -29,8 +29,8 @@
 
         <div class="flex w-full h-1.5 bg-default-200 rounded-full overflow-hidden shadow-sm">
             <div class="flex flex-col justify-center overflow-hidden rounded-full bg-{{$textColor}}" role="progressbar"
-                aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"
-                style="width: 70%;">
+                aria-valuenow="{{ $bar }}" aria-valuemin="0" aria-valuemax="100"
+                style="width: {{ $bar }}%;">
             </div>
         </div>
     </div>
