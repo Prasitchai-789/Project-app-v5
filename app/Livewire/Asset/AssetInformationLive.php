@@ -202,7 +202,6 @@ class AssetInformationLive extends Component
                 'image_path' => $imageName,
             ];
 
-
             AssetInformation::create($data);
             $this->dispatch(
                 'alert',
@@ -312,6 +311,8 @@ class AssetInformationLive extends Component
                 'image_path' => $imageName,
             ];
 
+            dd($data);
+            
             AssetInformation::find($this->editId)->update($data);
             $this->dispatch(
                 'alert',
