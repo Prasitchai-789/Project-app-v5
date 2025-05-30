@@ -263,7 +263,7 @@ class AssetInformationLive extends Component
                     'code_com' => $this->asset_name,
                 ]);
             } else {
-                $this->asset_model = null;
+
             }
 
 
@@ -311,8 +311,7 @@ class AssetInformationLive extends Component
                 'image_path' => $imageName,
             ];
 
-            dd($data);
-            
+
             AssetInformation::find($this->editId)->update($data);
             $this->dispatch(
                 'alert',
