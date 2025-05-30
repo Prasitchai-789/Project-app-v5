@@ -4,7 +4,7 @@
     <div class="w-full h-auto bg-white rounded-lg shadow">
         <div class="p-6 ">
             <div class="flex justify-end">
-                <a href="{{ route('computer') }}"
+                <a href="{{ url()->previous() }}"
                     class="flex items-center px-4 py-2 text-white bg-red-500 rounded-md hover:bg-red-600">
                     <i class="mr-1 bi bi-arrow-left-short"></i> Back
                 </a>
