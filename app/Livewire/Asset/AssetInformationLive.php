@@ -212,7 +212,10 @@ class AssetInformationLive extends Component
                 showConfirmButton: false,
                 timer: 1500
             );
+
             $this->closeModal();
+            $this->mount();
+
         } catch (\Exception $e) {
             dd($e);
             $this->dispatch(
@@ -318,7 +321,11 @@ class AssetInformationLive extends Component
                 showConfirmButton: false,
                 timer: 1500
             );
+
             $this->closeModal();
+            $this->mount();
+
+
         } catch (\Exception $e) {
             dd($e);
             $this->dispatch(
@@ -425,23 +432,23 @@ class AssetInformationLive extends Component
 
     public function resetInputFields()
     {
-        $this->reset([
-            'asset_id',
-            'asset_name',
-            'asset_type',
-            'owner',
-            'location',
-            'serial_number',
-            'acquisition_date',
-            'status',
-            'estimated_value',
-            'cia_rating',
-            'additional_details',
-            'record_responsible',
-            'remarks',
-            'image',
-            'existingImage'
-        ]);
+        $this->asset_id = '';
+        $this->asset_name = '';
+        $this->asset_type = '';
+        $this->owner = '';
+        $this->location = '';
+        $this->serial_number = '';
+        $this->acquisition_date = '';
+        $this->status = '1';
+        $this->estimated_value = '';
+        $this->cia_rating = ['confidentiality' => '', 'integrity' => '', 'availability' => ''];
+        $this->additional_details = '';
+        $this->record_responsible = '';
+        $this->remarks = '';
+        $this->image = null;
+        $this->existingImage = null;
+        $this->asset_model = null;
+        $this->edit = false;
         $this->editId = null;
         $this->showModal = false;
     }
