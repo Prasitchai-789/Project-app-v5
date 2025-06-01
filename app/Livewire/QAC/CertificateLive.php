@@ -154,7 +154,7 @@ class CertificateLive extends Component
             ->whereNull('Status_coa')
             ->whereIn('GoodID', ['2147'])
             ->orderBy('SOPID', 'desc')
-            ->paginate(10);
+            ->paginate(15);
 
         $certificates = Certificate::whereDate('date_coa', $this->selectedDate)
             ->whereIn('SOPID', SalesPlan::where('GoodID', '2147')->whereYear('SOPDate', now()->year)->pluck('SOPID'))
