@@ -26,8 +26,8 @@
     const { degrees, PDFDocument, rgb, StandardFonts } = PDFLib;
 
     async function modifyPdf(leaveData) {
-        const loadingElement = document.getElementById("loading");
-        loadingElement.style.display = "block"; // แสดง Loading
+        // const loadingElement = document.getElementById("loading");
+        // loadingElement.style.display = "block"; // แสดง Loading
 
             function formatThaiDate(dateString) {
             const date = new Date(dateString);
@@ -85,7 +85,7 @@
         alert("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF");
     }
     finally {
-        loadingElement.style.display = "none"; // ซ่อน Loading
+        // loadingElement.style.display = "none"; // ซ่อน Loading
         }
 }
 

@@ -106,36 +106,36 @@
                             {{ $request->TotalLeave }} วัน
                         </td>
                         <td class="px-6 py-4 text-center whitespace-nowrap">
-                                @if($request->DocStatus == '1000')
-                                @if(Auth::user()->hasAnyRole(['developer', 'admin',
-                                'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR','admin-SEC','admin-PUR','admin-QAC']))
-                                <button
-                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
-                                    wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
-                                    <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
-                                    รออนุมัติ
-                                </button>
-                                @else
-                                <span
-                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px]  transition-transform duration-200">
-                                    <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
-                                    รออนุมัติ
-                                </span>
+                            @if($request->DocStatus == '1000')
+                            @if(Auth::user()->hasAnyRole(['developer', 'admin',
+                            'admin-HRE','admin-ACC','admin-QMR','admin-PRO','admin-RPO','admin-MAR','admin-SEC','admin-PUR','admin-QAC']))
+                            <button
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px] scale-100 hover:scale-105 transition-transform duration-200 hover:shadow-md"
+                                wire:click.prevent='confirmApprove({{$request->DocLeaveID}})'>
+                                <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                                รออนุมัติ
+                            </button>
+                            @else
+                            <span
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-primary-100 text-blue-800 min-w-[80px] max-w-[80px]  transition-transform duration-200">
+                                <span class="animate-ping w-1.5 h-1.5 inline-block bg-blue-400 rounded-full"></span>
+                                รออนุมัติ
+                            </span>
 
-                                @endif
-                                @elseif($request->DocStatus == '1001')
-                                <span
-                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[80px] max-w-[80px]">
-                                    <span class="w-1.5 h-1.5 inline-block bg-green-400 rounded-full"></span>
-                                    อนุมัติ
-                                </span>
-                                @else
-                                <span
-                                    class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-red-100 text-red-800 min-w-[80px] max-w-[80px]">
-                                    <span class="w-1.5 h-1.5 inline-block bg-danger rounded-full"></span>
-                                    ปฏิเสธ
-                                </span>
-                                @endif
+                            @endif
+                            @elseif($request->DocStatus == '1001')
+                            <span
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-green-100 text-green-800 min-w-[80px] max-w-[80px]">
+                                <span class="w-1.5 h-1.5 inline-block bg-green-400 rounded-full"></span>
+                                อนุมัติ
+                            </span>
+                            @else
+                            <span
+                                class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-red-100 text-red-800 min-w-[80px] max-w-[80px]">
+                                <span class="w-1.5 h-1.5 inline-block bg-danger rounded-full"></span>
+                                ปฏิเสธ
+                            </span>
+                            @endif
 
                         </td>
                         <td class="px-6 py-4 text-sm text-gray-900 whitespace-nowrap text-start">
@@ -143,13 +143,13 @@
                         </td>
                         <td class="px-6 py-4 text-sm text-center text-gray-900 whitespace-nowrap">
                             @if($request->Status == 1)
-                                เปลี่ยนวัน
+                            เปลี่ยนวัน
                             @elseif($request->Status == 2)
-                                เปลี่ยนการลา
+                            เปลี่ยนการลา
                             @elseif($request->Status == 3)
-                                <span class="text-sm font-semibold text-red-700">ยกเลิก</span>
+                            <span class="text-sm font-semibold text-red-700">ยกเลิก</span>
                             @else
-                                -
+                            -
                             @endif
                         </td>
                         <td class="px-6 py-3 text-sm text-center whitespace-nowrap">
@@ -333,7 +333,7 @@
                                 </div>
                                 <input type="text" placeholder=""
                                     class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
-                                    value="{{ $EmpName}}"/>
+                                    value="{{ $EmpName}}" />
                                 @error('EmpID') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
                             </div>
                             {{-- <div
@@ -463,5 +463,19 @@
             </form>
         </x-modal>
         <!-- End Model ADD  -->
+    </div>
+
+    <div id="loading" wire:click="generatePDF" wire:loading wire:loading.attr="disabled" class="font-prompt" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7); color: white; padding: 15px 20px;
+    border-radius: 15px; font-size: 16px; font-weight: bold; z-index: 9999;">
+        กำลังสร้างเอกสาร
+        <button type="button"
+            class="inline-flex items-center justify-center gap-3 px-5 py-2 text-base font-semibold tracking-wide text-center align-middle duration-500 rounded-full cursor-default border-primary/10 text-primary hover:text-white">
+            <div class="animate-spin w-5 h-5 border-[3px] border-current border-t-transparent rounded-full"
+                role="status" aria-label="loading">
+                <span class="sr-only">Loading...</span>
+            </div>
+            Loading...
+        </button>
     </div>
 </div>
