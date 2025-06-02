@@ -159,7 +159,8 @@ class CertificateLive extends Component
         $certificates = Certificate::whereDate('date_coa', $this->selectedDate)
             ->whereIn('SOPID', SalesPlan::where('GoodID', '2147')->whereYear('SOPDate', now()->year)->pluck('SOPID'))
             ->orderBy('date_coa', 'desc')
-            ->paginate(10);
+            ->orderBy('coa_number', 'asc')
+            ->paginate(15);
 
         return view('livewire.qac.certificate-live', [
             'salesPlans' => $salesPlans,
