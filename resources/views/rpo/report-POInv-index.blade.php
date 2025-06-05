@@ -7,12 +7,13 @@
 @section('content')
 
 <livewire:rpo.report-POInv-live/>
+<livewire:charts.palm-purchase-chart-daily />
 
 @endsection
 
 
 @section('script')
 
-@vite(['resources/js/pages/report-purchase.js'])
+@vite(['resources/js/pages/report-purchase.js','resources/js/charts/palm-purchase-chart-daily.js'])
 
 @endsection

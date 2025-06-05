@@ -13,6 +13,7 @@ use App\Models\WIN\POInvDTCar;
 use App\Models\WIN\WebappPOInv;
 use App\Models\RPO\SetPriceScaler;
 use Rap2hpoutre\FastExcel\FastExcel;
+use App\Services\PalmPurchaseReportService;
 
 class ReportPOInvLive extends Component
 {
@@ -93,6 +94,7 @@ class ReportPOInvLive extends Component
     public $totalItemOfYear;
     public $totalPalmOfAmnt2Year;
     public $AvgPriceYear;
+    public $chartData = [];
 
 
     public function initLoading()
@@ -124,6 +126,7 @@ class ReportPOInvLive extends Component
         $this->selectedYear = $now->year;   // ค่าเริ่มต้นเป็นปีปัจจุบัน
         $this->selectedMonth = $now->month;
         $this->setDate();
+        $this->loadData();
     }
 
     public function setDate()
@@ -140,6 +143,35 @@ class ReportPOInvLive extends Component
                 timer: 2500
             );
         }
+    }
+
+     public function loadData()
+    {
+        $month = now()->month;
+        $year = now()->year;
+
+        $date = Carbon::createFromDate($year, $month, 1);
+
+        $startDate = $date->startOfMonth()->format('Y-m-d');
+        $endDate = $date->endOfMonth()->format('Y-m-d');
+        $service = new PalmPurchaseReportService();
+        $palmPurchaseDaily = $service->getDailyBreakdown($startDate, $endDate);
+
+        $labels = [];
+        $series = [];
+
+        foreach ($palmPurchaseDaily as $data) {
+            $parts = explode(' ', $data['period_label']);
+            $labels[] = $parts[0]; // วันที่
+            $series[] = $data['total_palm'] ?? 0; // ใช้ 0 ถ้าเป็น null
+        }
+
+        $this->chartData = [
+            'labels' => $labels,
+            'series' => $series
+        ];
+
+        $this->dispatch('chart-updated', $this->chartData);
     }
     public function render()
     {

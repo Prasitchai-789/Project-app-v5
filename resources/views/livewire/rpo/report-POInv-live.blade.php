@@ -363,7 +363,7 @@
             กราฟแสดงปริมาณการรับซื้อผลปาล์มประจำเดือน <span class="text-blue-500">
                 {{ \Carbon\Carbon::parse($selectedDate)->locale('th')->translatedFormat('F Y') }}
             </span> (ตัน)</h1>
-        <div id="graph-palm-date" class="m-2 mt-4 apex-charts" dir="ltr"></div>
+        <div id="palm-purchase-chart-daily" class="m-2 mt-4 apex-charts" dir="ltr"></div>
     </div>
 
     <div>
@@ -436,6 +436,9 @@
 <script>
     const categories = @json($formattedDates);
     const dataSeries = @json($avgPrices);
+
+    const categoriesGraph = @json($chartData['labels']);
+    const dataSeriesGraph = @json($chartData['series']);
 
     const categoriesGD = @json($categoriesGD);
     const rawData = @json($dataSeriesGD);

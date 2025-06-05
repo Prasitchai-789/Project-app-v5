@@ -17,6 +17,7 @@ export default defineConfig({
                 "resources/js/charts/product-charts-apex.js",
                 "resources/js/pages/graph-employee-dashboard.js",
                 "resources/css/gradient/css/style.css",
+                "resources/js/charts/palm-purchase-chart-daily.js",
             ],
             refresh: true,
         }),
