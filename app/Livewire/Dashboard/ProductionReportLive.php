@@ -95,7 +95,6 @@ class ProductionReportLive extends Component
             }
         }
 
-
         $productionSummary7Days = [];
 
         foreach ($goodMap as $goodID => $stockField) {

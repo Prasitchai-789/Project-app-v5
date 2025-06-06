@@ -29,7 +29,6 @@ class TableTotalPalmLive extends Component
     ")->first();
 
 
-
         $manualData2021 = [
             1 => 2662670,
             2 => 2834180,

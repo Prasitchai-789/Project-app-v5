@@ -38,6 +38,7 @@ use App\Http\Controllers\Dashboard\ReportAllController;
 use App\Http\Controllers\Technician\WorkOrderController;
 use App\Http\Controllers\Dashboard\GraphTotalPalmController;
 use App\Http\Controllers\Dashboard\TableTotalPalmController;
+use App\Http\Controllers\Learning\VideoController;
 use App\Http\Controllers\QMR\DocumentActionRequestController;
 use App\Http\Controllers\Technician\MachineryReportController;
 use App\Models\Asset\Asset;
@@ -218,6 +219,14 @@ Route::group(['middleware' => ['auth', 'role:developer|admin']], function () {
     Route::get('/office', [AssetController::class, 'office'])->name('office');
     Route::get('/asset/view/{assetId}', [AssetController::class, 'assetView'])->name('asset.view');
     Route::get('/computer/view/{comId}', [AssetController::class, 'comView'])->name('computer.view');
+
+});
+
+
+Route::group(['middleware' => ['auth', 'role:developer|admin']], function () {
+    Route::get('/learning', [VideoController::class, 'learning'])->name('learning');
+    Route::get('/learning/form', [VideoController::class, 'learningForm'])->name('learning.form');
+    Route::get('/learning/{assetId}', [VideoController::class, 'learningView'])->name('learning.view');
 
 });
 
