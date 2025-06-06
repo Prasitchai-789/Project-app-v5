@@ -34,6 +34,26 @@
                         @error('embed_id') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
+                <div class="">
+                    <label for="thumbnail_url"
+                        class="block mb-2 text-sm font-medium text-gray-900 font-anuphan">
+                        แหล่งที่มาวิดีโอ
+                    </label>
+
+                    <div class="flex">
+                        <div
+                            class="flex items-center justify-center px-3 font-semibold border border-default-200 bg-default-100 rounded-s-md border-e-0">
+                            <i class="text-xl ph ph-link"></i>
+                        </div>
+                        <select type="text"
+                            class="font-semibold text-blue-900 form-select rounded-s-none focus:ring-blue-500 focus:border-blue-500"
+                            id="thumbnail_url" name="thumbnail_url" wire:model="thumbnail_url" required>
+                            <option selected value="">เลือก...</option>
+                                <option value="youtube">Youtube</option>
+                                <option value="google">Google Drive</option>
+                        </select>
+                    </div>
+                </div>
 
             </div>
 

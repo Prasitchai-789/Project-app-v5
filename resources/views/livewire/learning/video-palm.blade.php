@@ -9,6 +9,7 @@
 
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 font-anuphan">
         @foreach ($videos as $video)
+        @if ($video->thumbnail_url == 'youtube')
         <div class="overflow-hidden transition-shadow duration-300 bg-white rounded-lg shadow-md hover:shadow-lg">
             <iframe width="100%" height="250" src="https://www.youtube.com/embed/{{ $video->embed_id }}"
                 title="YouTube video player" frameborder="0"
@@ -22,6 +23,7 @@
                 </div>
             </div>
         </div>
+        @endif
         @endforeach
     </div>
 

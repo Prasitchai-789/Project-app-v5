@@ -14,6 +14,7 @@ class VideoForm extends Component
     public $title;
     public $embed_id;
     public $description;
+    public $thumbnail_url = 'youtube';
 
 
     public function saveVideo()
@@ -24,6 +25,7 @@ class VideoForm extends Component
                     'title' => 'required|string|max:255',
                     'embed_id' => 'required|string|max:255',
                     'description' => 'nullable',
+                    'thumbnail_url' => 'nullable',
                 ]
             );
 
@@ -37,6 +39,8 @@ class VideoForm extends Component
                 showConfirmButton: false,
                 timer: 1500
             );
+
+            $this->reset(['title', 'embed_id', 'description', 'thumbnail_url']);
 
         } catch (\Exception $e) {
             dd($e);

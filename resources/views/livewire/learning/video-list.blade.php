@@ -8,86 +8,21 @@
 
 
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 font-anuphan">
+        @foreach ($videos as $video)
+        @if ($video->thumbnail_url == 'google')
         <div class="overflow-hidden transition-shadow duration-300 bg-white rounded-lg shadow-md hover:shadow-lg">
-            <video controls class="w-full rounded shadow max-h-96">
-                <source src="{{ asset('storage/videos/hre_1.mp4') }}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+            <iframe src="https://drive.google.com/file/d/{{ $video->embed_id }}/preview" width="100%" height="250" allow="autoplay"></iframe>
+
             <div class="p-4">
-                <h3 class="mb-1 text-lg font-semibold line-clamp-2">กฎระเบียบบริษัท</h3>
-                <p class="text-sm text-gray-600 line-clamp-2">ฝ่ายทรัพยากรบุคคล</p>
+                <h3 class="mb-1 text-lg font-semibold line-clamp-2">{{ $video->title }}</h3>
+                <p class="text-sm text-gray-600 line-clamp-2">{{ $video->description }}</p>
                 <div class="flex items-center mt-2 text-sm text-gray-500">
-                    <span>6 มิถุนายน 2025</span>
+                    <span>เมื่อ {{ $video->created_at->diffForHumans() }}</span>
                 </div>
             </div>
         </div>
-        <div class="overflow-hidden transition-shadow duration-300 bg-white rounded-lg shadow-md hover:shadow-lg">
-            <video controls class="w-full rounded shadow max-h-96">
-                <source src="{{ asset('storage/videos/hre_2.mp4') }}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <div class="p-4">
-                <h3 class="mb-1 text-lg font-semibold line-clamp-2">วันหยุดและวันลา</h3>
-                <p class="text-sm text-gray-600 line-clamp-2">ฝ่ายทรัพยากรบุคคล</p>
-                <div class="flex items-center mt-2 text-sm text-gray-500">
-                    <span>6 มิถุนายน 2025</span>
-                </div>
-            </div>
-        </div>
-        <div class="overflow-hidden transition-shadow duration-300 bg-white rounded-lg shadow-md hover:shadow-lg">
-            <video controls class="w-full rounded shadow max-h-96">
-                <source src="{{ asset('storage/videos/hre_3.mp4') }}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <div class="p-4">
-                <h3 class="mb-1 text-lg font-semibold line-clamp-2">วินัย และบทลงโทษ</h3>
-                <p class="text-sm text-gray-600 line-clamp-2">ฝ่ายทรัพยากรบุคคล</p>
-                <div class="flex items-center mt-2 text-sm text-gray-500">
-                    <span>6 มิถุนายน 2025</span>
-                </div>
-            </div>
-        </div>
-        <div class="overflow-hidden transition-shadow duration-300 bg-white rounded-lg shadow-md hover:shadow-lg">
-            <video controls class="w-full rounded shadow max-h-96">
-                <source src="{{ asset('storage/videos/hre_4.mp4') }}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <div class="p-4">
-                <h3 class="mb-1 text-lg font-semibold line-clamp-2">สิทธิวันลา และสวัสดิการ</h3>
-                <p class="text-sm text-gray-600 line-clamp-2">ฝ่ายทรัพยากรบุคคล</p>
-                <div class="flex items-center mt-2 text-sm text-gray-500">
-                    <span>6 มิถุนายน 2025</span>
-                </div>
-            </div>
-        </div>
-        <div class="overflow-hidden transition-shadow duration-300 bg-white rounded-lg shadow-md hover:shadow-lg">
-            <video controls class="w-full rounded shadow max-h-96">
-                <source src="{{ asset('storage/videos/hre_5.mp4') }}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <div class="p-4">
-                <h3 class="mb-1 text-lg font-semibold line-clamp-2">สิทธิประกันสังคม</h3>
-                <p class="text-sm text-gray-600 line-clamp-2">ฝ่ายทรัพยากรบุคคล</p>
-                <div class="flex items-center mt-2 text-sm text-gray-500">
-                    <span>6 มิถุนายน 2025</span>
-                </div>
-            </div>
-        </div>
-        <div class="overflow-hidden transition-shadow duration-300 bg-white rounded-lg shadow-md hover:shadow-lg">
-            <video controls class="w-full rounded shadow max-h-96">
-                <source src="{{ asset('storage/videos/safety_1.mp4') }}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <div class="p-4">
-                <h3 class="mb-1 text-lg font-semibold line-clamp-2">ความปลอดภัยในการทำงาน</h3>
-                <p class="text-sm text-gray-600 line-clamp-2">ฝ่ายแผนพัฒนาคุณภาพ</p>
-                <div class="flex items-center mt-2 text-sm text-gray-500">
-                    <span>6 มิถุนายน 2025</span>
-                </div>
-            </div>
-        </div>
+        @endif
+        
+        @endforeach
     </div>
-
-
-
 </div>
