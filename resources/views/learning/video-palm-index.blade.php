@@ -6,7 +6,7 @@
 
 @section('content')
 
-<livewire:learning.video-player/>
+<livewire:learning.video-palm/>
 
 @endsection
 

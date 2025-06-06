@@ -1,5 +1,5 @@
 <div>
-    @include('layouts.root/page-title', ['subtitle' => 'สื่อการเรียนรู้', 'title' => 'แบบฟอร์มสื่อการเรียนรู้'])
+    @include('layouts.root/page-title', ['subtitle' => 'ฝ่ายเทคโนโลยีสารสนเทศ', 'title' => 'แบบฟอร์มสื่อการเรียนรู้'])
 
     <div class="p-6 bg-white rounded-lg shadow-md">
         <form class="form " wire:submit.prevent="saveVideo" id="myFormVideo">
@@ -15,7 +15,7 @@
                         </div>
                         <input type="text" placeholder=""
                             class="font-semibold text-blue-900 form-input rounded-s-none focus:ring-blue-500 focus:border-blue-500"
-                            id="title" name="title" wire:model="title" required />
+                            id="title" name="title" wire:model="title" />
                         @error('title') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
                     </div>
                 </div>
@@ -46,14 +46,6 @@
                         class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
                     @error('description') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
                 </div>
-            </div>
-
-            <div class="mt-1 md:col-span-3">
-                <label class="block mb-1 font-semibold font-anuphan">อัพโหลดวิดีโอสื่อการเรียนรู้</label>
-                <div class="p-2 border rounded-md shadow-sm border-default-200">
-                    <input type="file" wire:model="file_path" class="w-full">
-                </div>
-                @error('file_path') <span class="text-sm text-red-500">{{ $message }}</span> @enderror
             </div>
 
             <div class="grid grid-cols-1 gap-4 m-2 md:grid-cols-1 font-anuphan">

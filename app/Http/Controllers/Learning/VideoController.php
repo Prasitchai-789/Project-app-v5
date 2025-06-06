@@ -16,8 +16,8 @@ class VideoController extends Controller
         return view('learning.video-form-index');
     }
 
-    public function learningView($id)
+    public function learningPalm()
     {
-        return view('learning.video-player-index', ['videoId' => $id]);
+        return view('learning.video-palm-index');
     }
 }
