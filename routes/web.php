@@ -223,7 +223,7 @@ Route::group(['middleware' => ['auth', 'role:developer|admin']], function () {
 });
 
 
-Route::group(['middleware' => ['auth', 'role:developer|admin']], function () {
+Route::group(['middleware' => ['auth', 'role:developer|admin|GM|admin-HRE|user-HRE|user']], function () {
     Route::get('/learning', [VideoController::class, 'learning'])->name('learning');
     Route::get('/learning/form', [VideoController::class, 'learningForm'])->name('learning.form');
     Route::get('/learning/palm', [VideoController::class, 'learningPalm'])->name('learning.palm');
