@@ -63,9 +63,9 @@ class PermissionController extends Controller
         return redirect('permissions')->with('status','Permission Updated Successfully');
     }
 
-    public function destrory($permissionId)
+    public function destroy($permissionId)
     {
-        $permission = Permission::find($permissionId);
+        $permission = Permission::findOrFail($permissionId);
         $permission->delete();
         return redirect('permissions')->with('status','Permission Delete Successfully');
     }

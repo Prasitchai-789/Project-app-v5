@@ -51,7 +51,7 @@
                             <i class="mr-3 text-3xl text-white fa-solid fa-person-walking-luggage"></i>
                             <div>
                                 <p class="font-bold text-white">ลากิจ</p>
-                                <p class="text-sm text-white">{{ $sum1009 }} วัน</p>
+                                <p class="text-sm text-white">วัน</p>
                             </div>
                         </div>
 
@@ -60,7 +60,7 @@
                             <i class="mr-3 text-3xl text-white fa-solid fa-lungs-virus"></i>
                             <div>
                                 <p class="font-bold text-white">ลาป่วย</p>
-                                <p class="text-sm text-white">{{ $sum1004 }} วัน</p>
+                                <p class="text-sm text-white"> วัน</p>
                             </div>
                         </div>
 
@@ -69,7 +69,7 @@
                             <i class="mr-3 text-3xl text-white fa-solid fa-umbrella-beach"></i>
                             <div>
                                 <p class="font-bold text-white">ลาพักร้อน</p>
-                                <p class="text-sm text-white">{{ $sum1008 }} วัน</p>
+                                <p class="text-sm text-white">วัน</p>
                             </div>
                         </div>
 
@@ -285,7 +285,7 @@
             </div>
 
             <!-- สถิติการลา -->
-            <div class="grid grid-cols-2 gap-2 mt-4">
+            {{-- <div class="grid grid-cols-2 gap-2 mt-4">
                 <!-- ลากิจ -->
                 <div class="flex items-center p-2 bg-blue-600 rounded-lg shadow">
                     <i class="mr-2 text-2xl text-white fa-solid fa-person-walking-luggage"></i>
@@ -321,7 +321,7 @@
                         <p class="text-xs text-white">- วัน</p>
                     </div>
                 </div>
-            </div>
+            </div> --}}
 
             <!-- ข้อมูลทั่วไป -->
             <div class="p-4 mt-4 bg-white border border-gray-100 rounded-lg shadow">

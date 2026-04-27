@@ -4,13 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
-use App\Models\HRE\Emp;
+use App\Models\HRE\Employee;
 use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    
+
 
 
     public function index()
@@ -53,7 +53,7 @@ class UserController extends Controller
     {
         $roles = Role::pluck('name', 'name')->all();
         $userRoles = $user->roles->pluck('name', 'name')->all();
-        $emps = Emp::orderBy('EmpName', 'asc')->get();
+        $emps = Employee::orderBy('EmpName', 'asc')->get();
         $emp_id = $user->emp_id;
 
         return view('role-permission.user.edit', [

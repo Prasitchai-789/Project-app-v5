@@ -4,8 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="/images/favicon.ico">
 
-    <title>Laravel</title>
+    <title>PHETKASEM</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -1210,15 +1211,14 @@
     @endif
 </head>
 
-<body class="flex items-center justify-center min-h-screen bg-skyline from-blue-600 to-purple-700">
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-br from-red-600 to-red-800">
 
     <div class="space-y-6 text-center text-white">
         <!-- โลโก้ -->
-        <img src="{{ asset('images/isp-touch-icon.png') }}" alt="ISANPALM Logo"
-            class="w-32 mx-auto md:w-40 lg:w-48 animate-fade-in">
-        <h1 class="text-4xl font-bold md:text-6xl animate-fade-in">Welcome to ISANPALM</h1>
-        <p class="text-lg font-semibold md:text-xl opacity-80 animate-fade-in font-anuphan">ทำงานอย่างมีความสุข
-            สนุกกับการทำงาน</p>
+        {{-- <img src="{{ asset('images/apple-touch-icon.png') }}" alt="Logo"
+            class="w-32 mx-auto md:w-40 lg:w-48 animate-fade-in"> --}}
+        <h1 class="text-4xl font-bold md:text-6xl animate-fade-in">Welcome to PHETKASEM FOUNDATION</h1>
+        <p class="text-lg font-semibold md:text-3xl opacity-80 animate-fade-in font-anuphan">แรงกาย แรงใจ <span>รับใช้สังคม</span></p>
 
         @if (Route::has('login'))
         <div class="flex justify-center space-x-4">
@@ -1235,7 +1235,7 @@
 
             @if (Route::has('register'))
             <a href="{{ route('register') }}"
-                class="px-6 py-3 text-lg font-semibold text-white transition bg-pink-500 rounded-lg shadow-lg hover:bg-pink-600">
+                class="px-6 py-3 text-lg font-semibold text-white transition bg-blue-500 rounded-lg shadow-lg hover:bg-blue-600">
                 Register
             </a>
             @endif

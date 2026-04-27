@@ -12,7 +12,7 @@ $maxWidth = [
 '4xl' => 'sm:max-w-4xl',
 '6xl' => 'sm:max-w-6xl',
 ][$maxWidth ?? '2xl'];
-$bg = $bg ?? 'bg-primary';
+$bg = $bg ?? 'bg-red-600';
 $text_font = $text_font ?? 'text-xl font-semibold text-white font-prompt';
 @endphp
 
@@ -42,7 +42,7 @@ $text_font = $text_font ?? 'text-xl font-semibold text-white font-prompt';
                         {{ $title ?? ''}}
                     </h3>
                     <button type="button" x-on:click="show = false" wire:click="closeModal"
-                        class="inline-flex items-center justify-center w-8 h-8 text-sm text-red-600 bg-transparent rounded-lg hover:bg-red-500 hover:text-white ms-auto dark:hover:bg-gray-600 dark:hover:text-white">
+                        class="inline-flex items-center justify-center w-8 h-8 text-sm text-white bg-transparent rounded-lg hover:bg-red-500 hover:text-white ms-auto dark:hover:bg-gray-600 dark:hover:text-white">
                         <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
                             viewBox="0 0 14 14">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

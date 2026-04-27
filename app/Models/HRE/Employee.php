@@ -14,9 +14,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Employee extends Model
 {
-    protected $connection = 'sqlsrv2';
-    use HasFactory;
-    protected $table = 'Webapp_Emp';
+     use HasFactory;
+    protected $table = 'employees';
     protected $primaryKey = 'EmpID'; // ระบุชื่อคอลัมน์ที่เป็น Primary Key ของตาราง
     public $timestamps = false; // ปิดการใช้งานคุณสมบัติ timestamps
     protected $fillable = [
@@ -173,11 +172,6 @@ class Employee extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
-    }
-
-    public function leaveRequests()
-    {
-        return $this->hasMany(LeaveRequest::class, 'EmpID');
     }
 
 

@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use App\Models\HRE\Attendance;
 use App\Http\Controllers\Controller;
+use App\Support\Http\ApiResponse;
 
 class AttendanceController extends Controller
 {
@@ -22,7 +23,7 @@ class AttendanceController extends Controller
         $user = User::where('employee_id', $validated['employee_id'])->first();
 
         if (!$user) {
-            return response()->json(['message' => 'User not found'], 404);
+            return ApiResponse::error('User not found', 404);
         }
 
         $attendance = Attendance::create([
@@ -33,6 +34,6 @@ class AttendanceController extends Controller
             'status' => $validated['status'],
         ]);
 
-        return response()->json(['message' => 'Attendance recorded', 'data' => $attendance], 201);
+        return ApiResponse::success($attendance, 'Attendance recorded', 201);
     }
 }

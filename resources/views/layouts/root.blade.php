@@ -2,6 +2,7 @@
 
 <head>
     @include('layouts.root/title-meta')
+    
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">

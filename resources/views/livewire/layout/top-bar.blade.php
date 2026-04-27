@@ -14,10 +14,10 @@
                         </path>
                     </svg>
                 </button>
-                <a href="http://isanpalm.com" class="flex ms-2 md:me-24">
-                    <img src="/images/apple-touch-icon.png" alt="logo" class="flex h-8">
+                <a href="https://phetkasemfoundation.or.th/" class="flex ms-2 md:me-24">
+                    <img src="/images/phetkasem_logo.png" alt="logo" class="flex h-8">
                     <span
-                        class="self-center ml-4 text-xl font-semibold sm:text-2xl whitespace-nowrap dark:text-white">ISANPALM</span>
+                        class="self-center ml-4 text-xl font-semibold text-red-700 sm:text-2xl whitespace-nowrap">PHETKASEM FOUNDATION</span>
                 </a>
             </div>
             <div class="flex items-center">
@@ -25,19 +25,28 @@
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
                             <button type="button"
-                            class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600">
-                            <span class="sr-only">Open user menu</span>
-                            <img class="w-8 h-8 rounded-full"
-                                src="{{ $employee->Image ? asset('storage/'.$employee->Image) : asset('images/users/avatar-7.jpg') }}" alt="user photo">
-                        </button>
+                                class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600">
+                                <span class="sr-only">Open user menu</span>
+                                @isset($employee)
+                                <img class="w-8 h-8 rounded-full"
+                                    src="{{ $employee->Image ? asset('storage/'.$employee->Image) : asset('images/users/avatar-7.jpg') }}"
+                                    alt="user photo">
+                                @else
+                                <img class="w-8 h-8 rounded-full" src="{{ asset('images/users/avatar-7.jpg') }}"
+                                    alt="user photo">
+                                @endisset
+                            </button>
                         </x-slot>
 
 
                         <x-slot name="content">
                             <div class="px-4 py-3" role="none">
-                                    <div class="text-sm text-blue-900" x-data="{{ json_encode(['name' => auth()->user()->name]) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
+                                <div class="text-sm text-blue-900"
+                                    x-data="{{ json_encode(['name' => auth()->user()->name]) }}" x-text="name"
+                                    x-on:profile-updated.window="name = $event.detail.name"></div>
 
-                                    <div x-data="{{ json_encode(['name' => auth()->user()->email]) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
+                                <div x-data="{{ json_encode(['name' => auth()->user()->email]) }}" x-text="name"
+                                    x-on:profile-updated.window="name = $event.detail.name"></div>
 
                             </div>
                             <hr>

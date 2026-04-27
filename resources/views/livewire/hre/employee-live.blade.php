@@ -59,7 +59,7 @@
 
             <!-- Create Button -->
             <button type="button"
-                class="px-4 py-2 text-sm text-white transition rounded-lg bg-primary hover:bg-blue-500 whitespace-nowrap"
+                class="px-4 py-2 text-sm text-white transition bg-red-500 rounded-lg hover:bg-red-600 whitespace-nowrap"
                 wire:click="openModal" @click="show = true">
                 CREATE
             </button>
@@ -371,25 +371,25 @@
             <div class="flex justify-between px-4 py-3 mb-4 border-b border-default-200 font-anuphan">
                 <div class="flex items-center space-x-2">
                     <button type="button"
-                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 1 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
+                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 1 ? 'bg-red-500 text-white' : 'bg-gray-200' }}"
                         wire:click="goToStep(1)">1</button>
                     <span>ข้อมูลส่วนตัว</span>
                 </div>
                 <div class="flex items-center space-x-2">
                     <button type="button"
-                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 2 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
+                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 2 ? 'bg-red-500 text-white' : 'bg-gray-200' }}"
                         wire:click="goToStep(2)">2</button>
                     <span>ข้อมูลการทำงาน</span>
                 </div>
                 <div class="flex items-center space-x-2">
                     <button type="button"
-                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 3 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
+                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 3 ? 'bg-red-500 text-white' : 'bg-gray-200' }}"
                         wire:click="goToStep(3)">3</button>
                     <span>ที่อยู่</span>
                 </div>
                 <div class="flex items-center space-x-2">
                     <button type="button"
-                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 4 ? 'bg-blue-500 text-white' : 'bg-gray-200' }}"
+                        class="px-3 py-1 text-sm rounded-full {{ $currentStep === 4 ? 'bg-red-500 text-white' : 'bg-gray-200' }}"
                         wire:click="goToStep(4)">4</button>
                     <span>ข้อมูลติดต่อ</span>
                 </div>
@@ -658,7 +658,7 @@
                 <!-- ปุ่มถัดไป -->
                 <div class="flex justify-end mt-6 font-anuphan">
                     <button type="button"
-                        class="px-6 py-2 text-white bg-blue-500 rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+                        class="px-6 py-2 text-white bg-red-500 rounded-lg hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
                         wire:click="nextStep">
                         ถัดไป <i class="ml-1 fas fa-arrow-right"></i>
                     </button>
@@ -825,7 +825,7 @@
                     <button type="button" class="px-4 py-2 text-gray-700 bg-gray-200 rounded" wire:click="prevStep">
                         <i class="mr-1 fas fa-arrow-left"></i> ย้อนกลับ
                     </button>
-                    <button type="button" class="px-4 py-2 text-white bg-blue-500 rounded" wire:click="nextStep">
+                    <button type="button" class="px-4 py-2 text-white bg-red-500 rounded" wire:click="nextStep">
                         ถัดไป <i class="ml-1 fas fa-arrow-right"></i>
                     </button>
                 </div>
@@ -1004,7 +1004,7 @@
                     <button type="button" class="px-4 py-2 text-gray-700 bg-gray-200 rounded" wire:click="prevStep">
                         <i class="mr-1 fas fa-arrow-left"></i> ย้อนกลับ
                     </button>
-                    <button type="button" class="px-4 py-2 text-white bg-blue-500 rounded" wire:click="nextStep">
+                    <button type="button" class="px-4 py-2 text-white bg-red-500 rounded" wire:click="nextStep">
                         ถัดไป <i class="ml-1 fas fa-arrow-right"></i>
                     </button>
                 </div>

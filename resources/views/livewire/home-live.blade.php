@@ -2,11 +2,11 @@
 
     <div>
         <!-- โลโก้ -->
-        <img src="{{ asset('images/isp-touch-icon.png') }}" alt="ISANPALM Logo"
+        <img src="{{ asset('images/phetkasem_logo.png') }}" alt="ISANPALM Logo"
             class="w-32 mx-auto md:w-40 lg:w-48 animate-fade-in">
-        <h1 class="text-4xl font-bold text-center md:text-6xl animate-fade-in">Welcome to <span class="text-blue-700">  ISANPALM </span></h1>
-        <p class="text-lg font-semibold text-center md:text-xl opacity-80 animate-fade-in font-anuphan">
-            ทำงานอย่างมีความสุข สนุกกับการทำงาน</p>
+        <h1 class="mt-4 text-4xl font-bold text-center md:text-6xl animate-fade-in">Welcome to <span class="text-red-700">  PHETKASEM FOUNDATION </span></h1>
+        <h1 class="mt-6 text-2xl font-semibold text-center text-blue-800 md:text-4xl opacity-80 animate-fade-in font-anuphan">
+            แรงกาย แรงใจ <span class="text-red-700">รับใช้สังคม</span></h1>
     </div>
     <div id="default-carousel" class="relative w-full" data-carousel="slide">
 
@@ -14,7 +14,7 @@
         <div class="relative h-56 mt-4 overflow-hidden rounded-lg md:h-96">
             <!-- Item 1 -->
             <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                <img src="{{ asset('images/isp/1_0.jpg') }}"
+                <img src="{{ asset('images/pks/pks_1.jpg') }}"
                     class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
             </div>
             <!-- Item 2 -->
